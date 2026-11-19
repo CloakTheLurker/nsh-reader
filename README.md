@@ -8,6 +8,8 @@ Latest Version: 2.0
 Coded in C#, Requires .NET 3.5
  ----
 
+<img width="632" height="616" alt="image" src="https://github.com/user-attachments/assets/b0488fb8-e226-40c1-98c4-8eba5723b5dd" />
+
 This utility will:
 
     read NES ROM info based on the iNES Header (mapper, mirroring, etc)
