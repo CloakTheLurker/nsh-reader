@@ -13,6 +13,8 @@ Header) version 1 and version 2 images.
 
 - ROMVault-inspired split layout: action sidebar, header preview, prep controls
   and aligned information grids with clear validation status.
+- Light and dark themes, selectable from **View > Dark Mode** or with
+  `Ctrl+Shift+D`; the choice is remembered between sessions.
 - Read NES ROM information from iNES, NES 2.0 and NSH headers.
 - Parse and validate the 32-byte NSH version 1 cartridge header and the 48-byte
   NSH version 2 standalone system header.

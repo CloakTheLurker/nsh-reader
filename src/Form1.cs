@@ -22,6 +22,7 @@ namespace NshReader
         {
             InitializeComponent();
             BuildRomVaultLayout();
+            LoadThemePreference();
         }
 
         #region global variables
@@ -696,11 +697,11 @@ namespace NshReader
             }
             if (!result.IsValid)
             {
-                SetStatus("NSH validation failed - " + result.Errors.Count + " error(s)", StatusError);
+                SetStatus("NSH validation failed - " + result.Errors.Count + " error(s)", StatusTone.Error);
             }
             else if (result.Warnings.Count > 0)
             {
-                SetStatus("NSH valid with " + result.Warnings.Count + " warning(s)", StatusWarning);
+                SetStatus("NSH valid with " + result.Warnings.Count + " warning(s)", StatusTone.Warning);
             }
             else if (result.Header != null)
             {
@@ -708,7 +709,7 @@ namespace NshReader
                     result.Header.Version == NshFormat.Version2
                         ? "NSH v2 standalone system - VALID"
                         : "NSH v1 cartridge - VALID",
-                    StatusSuccess);
+                    StatusTone.Success);
             }
 
             detailsSectionTitle.Text = "NSH HEADER DETAILS";
@@ -3513,7 +3514,7 @@ namespace NshReader
                 submapperInfoTextBox.Text = "NES 2.0 Header was not found.";
             }
             #endregion
-            SetStatus("iNES / NES 2.0 header analyzed - " + filename, AccentBlue);
+            SetStatus("iNES / NES 2.0 header analyzed - " + filename, StatusTone.Info);
         }
 
         public string hexStringToBinary(string hex)
@@ -3654,6 +3655,7 @@ namespace NshReader
         private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AboutBox1 aboutBox = new AboutBox1();
+            aboutBox.ApplyTheme(darkMode);
 
             aboutBox.ShowDialog();
         }

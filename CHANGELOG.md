@@ -15,6 +15,8 @@
 - Removed repository images and the About box photo.
 - Redesigned the interface with a ROMVault-inspired sidebar and readable
   information grids, with color-coded validation status in the footer.
+- Added a dark mode option under View > Dark Mode (`Ctrl+Shift+D`), with
+  the selected theme remembered between sessions.
 
 ## Previous nesmapperprogram releases
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -6,20 +7,68 @@ namespace NshReader
 {
     public partial class mainForm
     {
-        private static readonly Color AppBackground = Color.FromArgb(237, 242, 248);
-        private static readonly Color CardBackground = Color.White;
-        private static readonly Color CardHeaderBackground = Color.FromArgb(232, 240, 252);
-        private static readonly Color CardBorder = Color.FromArgb(207, 219, 234);
-        private static readonly Color HeaderBackground = Color.FromArgb(23, 54, 93);
-        private static readonly Color AccentBlue = Color.FromArgb(37, 99, 235);
-        private static readonly Color AccentBlueLight = Color.FromArgb(59, 130, 246);
-        private static readonly Color SecondaryButtonBackground = Color.FromArgb(232, 239, 249);
-        private static readonly Color TextPrimary = Color.FromArgb(23, 34, 48);
-        private static readonly Color TextMuted = Color.FromArgb(88, 104, 124);
-        private static readonly Color FieldBackground = Color.FromArgb(247, 249, 252);
-        private static readonly Color StatusSuccess = Color.FromArgb(21, 128, 61);
-        private static readonly Color StatusWarning = Color.FromArgb(180, 83, 9);
-        private static readonly Color StatusError = Color.FromArgb(185, 28, 28);
+        private enum StatusTone
+        {
+            Info,
+            Success,
+            Warning,
+            Error
+        }
+
+        private sealed class UiPalette
+        {
+            public Color AppBackground;
+            public Color CardBackground;
+            public Color CardHeaderBackground;
+            public Color CardBorder;
+            public Color HeaderBackground;
+            public Color HeaderAccent;
+            public Color HeaderTitle;
+            public Color HeaderSubtitle;
+            public Color AccentText;
+            public Color PrimaryButtonBackground;
+            public Color PrimaryButtonHover;
+            public Color SecondaryButtonBackground;
+            public Color SecondaryButtonHover;
+            public Color SecondaryButtonDisabledBackground;
+            public Color SecondaryButtonDisabledForeground;
+            public Color SecondaryButtonDisabledBorder;
+            public Color PrimaryDisabledBackground;
+            public Color PrimaryDisabledForeground;
+            public Color PrimaryDisabledBorder;
+            public Color TextPrimary;
+            public Color TextMuted;
+            public Color FieldBackground;
+            public Color InputBackground;
+            public Color StatusBackground;
+            public Color StatusInfo;
+            public Color StatusSuccess;
+            public Color StatusWarning;
+            public Color StatusError;
+            public Color MenuBackground;
+            public Color MenuForeground;
+            public Color MenuSelectedBackground;
+            public Color MenuBorder;
+            public Color MenuImageMargin;
+        }
+
+        private static readonly UiPalette LightPalette = CreateLightPalette();
+        private static readonly UiPalette DarkPalette = CreateDarkPalette();
+
+        private UiPalette palette = LightPalette;
+        private bool darkMode;
+
+        private readonly List<Panel> themedCards = new List<Panel>();
+        private readonly List<Label> sectionTitleLabels = new List<Label>();
+        private readonly List<Panel> cardBodies = new List<Panel>();
+        private readonly List<TableLayoutPanel> infoGrids = new List<TableLayoutPanel>();
+        private readonly List<Label> smallLabels = new List<Label>();
+        private readonly List<KeyValuePair<Control, bool>> infoGridControls = new List<KeyValuePair<Control, bool>>();
+        private readonly List<TextBox> fieldTextBoxes = new List<TextBox>();
+        private readonly List<TextBox> hexTextBoxes = new List<TextBox>();
+        private readonly List<TextBox> splitTextBoxes = new List<TextBox>();
+        private readonly List<Control> choiceControls = new List<Control>();
+        private Panel summaryHost;
 
         private TableLayoutPanel rootLayout;
         private Panel headerPanel;
@@ -31,6 +80,115 @@ namespace NshReader
         private Label summarySectionTitle;
         private Label detailsSectionTitle;
         private Label infoValueLabel;
+        private ToolStripMenuItem viewToolStripMenuItem;
+        private ToolStripMenuItem darkModeToolStripMenuItem;
+        private StatusTone currentStatusTone = StatusTone.Info;
+
+        private static UiPalette CreateLightPalette()
+        {
+            UiPalette p = new UiPalette();
+            p.AppBackground = Color.FromArgb(237, 242, 248);
+            p.CardBackground = Color.White;
+            p.CardHeaderBackground = Color.FromArgb(232, 240, 252);
+            p.CardBorder = Color.FromArgb(207, 219, 234);
+            p.HeaderBackground = Color.FromArgb(23, 54, 93);
+            p.HeaderAccent = Color.FromArgb(59, 130, 246);
+            p.HeaderTitle = Color.White;
+            p.HeaderSubtitle = Color.FromArgb(199, 216, 237);
+            p.AccentText = Color.FromArgb(37, 99, 235);
+            p.PrimaryButtonBackground = Color.FromArgb(37, 99, 235);
+            p.PrimaryButtonHover = Color.FromArgb(59, 130, 246);
+            p.SecondaryButtonBackground = Color.FromArgb(232, 239, 249);
+            p.SecondaryButtonHover = Color.FromArgb(217, 229, 246);
+            p.SecondaryButtonDisabledBackground = Color.FromArgb(239, 243, 248);
+            p.SecondaryButtonDisabledForeground = Color.FromArgb(148, 163, 184);
+            p.SecondaryButtonDisabledBorder = Color.FromArgb(220, 227, 236);
+            p.PrimaryDisabledBackground = Color.FromArgb(203, 213, 225);
+            p.PrimaryDisabledForeground = Color.FromArgb(86, 101, 120);
+            p.PrimaryDisabledBorder = Color.FromArgb(186, 198, 214);
+            p.TextPrimary = Color.FromArgb(23, 34, 48);
+            p.TextMuted = Color.FromArgb(88, 104, 124);
+            p.FieldBackground = Color.FromArgb(247, 249, 252);
+            p.InputBackground = Color.White;
+            p.StatusBackground = Color.FromArgb(248, 250, 252);
+            p.StatusInfo = Color.FromArgb(37, 99, 235);
+            p.StatusSuccess = Color.FromArgb(21, 128, 61);
+            p.StatusWarning = Color.FromArgb(180, 83, 9);
+            p.StatusError = Color.FromArgb(185, 28, 28);
+            p.MenuBackground = Color.White;
+            p.MenuForeground = Color.FromArgb(23, 34, 48);
+            p.MenuSelectedBackground = Color.FromArgb(232, 239, 249);
+            p.MenuBorder = Color.FromArgb(207, 219, 234);
+            p.MenuImageMargin = Color.FromArgb(245, 248, 252);
+            return p;
+        }
+
+        private static UiPalette CreateDarkPalette()
+        {
+            UiPalette p = new UiPalette();
+            p.AppBackground = Color.FromArgb(15, 23, 42);
+            p.CardBackground = Color.FromArgb(22, 32, 50);
+            p.CardHeaderBackground = Color.FromArgb(26, 43, 67);
+            p.CardBorder = Color.FromArgb(44, 61, 86);
+            p.HeaderBackground = Color.FromArgb(10, 24, 46);
+            p.HeaderAccent = Color.FromArgb(59, 130, 246);
+            p.HeaderTitle = Color.FromArgb(244, 248, 255);
+            p.HeaderSubtitle = Color.FromArgb(166, 190, 220);
+            p.AccentText = Color.FromArgb(125, 179, 255);
+            p.PrimaryButtonBackground = Color.FromArgb(37, 99, 235);
+            p.PrimaryButtonHover = Color.FromArgb(59, 130, 246);
+            p.SecondaryButtonBackground = Color.FromArgb(30, 47, 73);
+            p.SecondaryButtonHover = Color.FromArgb(40, 62, 95);
+            p.SecondaryButtonDisabledBackground = Color.FromArgb(24, 36, 56);
+            p.SecondaryButtonDisabledForeground = Color.FromArgb(96, 115, 142);
+            p.SecondaryButtonDisabledBorder = Color.FromArgb(43, 61, 86);
+            p.PrimaryDisabledBackground = Color.FromArgb(38, 54, 78);
+            p.PrimaryDisabledForeground = Color.FromArgb(105, 124, 150);
+            p.PrimaryDisabledBorder = Color.FromArgb(52, 71, 98);
+            p.TextPrimary = Color.FromArgb(228, 236, 247);
+            p.TextMuted = Color.FromArgb(149, 166, 190);
+            p.FieldBackground = Color.FromArgb(25, 39, 61);
+            p.InputBackground = Color.FromArgb(15, 28, 47);
+            p.StatusBackground = Color.FromArgb(13, 24, 41);
+            p.StatusInfo = Color.FromArgb(125, 179, 255);
+            p.StatusSuccess = Color.FromArgb(74, 222, 128);
+            p.StatusWarning = Color.FromArgb(251, 191, 36);
+            p.StatusError = Color.FromArgb(248, 113, 113);
+            p.MenuBackground = Color.FromArgb(22, 32, 50);
+            p.MenuForeground = Color.FromArgb(228, 236, 247);
+            p.MenuSelectedBackground = Color.FromArgb(37, 56, 86);
+            p.MenuBorder = Color.FromArgb(44, 61, 86);
+            p.MenuImageMargin = Color.FromArgb(18, 29, 46);
+            return p;
+        }
+
+        private sealed class ThemeColorTable : ProfessionalColorTable
+        {
+            private readonly UiPalette colors;
+
+            public ThemeColorTable(UiPalette colors)
+            {
+                this.colors = colors;
+            }
+
+            public override Color ToolStripDropDownBackground { get { return colors.MenuBackground; } }
+            public override Color MenuBorder { get { return colors.MenuBorder; } }
+            public override Color MenuItemBorder { get { return colors.MenuSelectedBackground; } }
+            public override Color MenuItemSelected { get { return colors.MenuSelectedBackground; } }
+            public override Color MenuItemSelectedGradientBegin { get { return colors.MenuSelectedBackground; } }
+            public override Color MenuItemSelectedGradientEnd { get { return colors.MenuSelectedBackground; } }
+            public override Color MenuItemPressedGradientBegin { get { return colors.MenuBackground; } }
+            public override Color MenuItemPressedGradientEnd { get { return colors.MenuBackground; } }
+            public override Color ImageMarginGradientBegin { get { return colors.MenuImageMargin; } }
+            public override Color ImageMarginGradientMiddle { get { return colors.MenuImageMargin; } }
+            public override Color ImageMarginGradientEnd { get { return colors.MenuImageMargin; } }
+            public override Color ToolStripBorder { get { return colors.MenuBorder; } }
+            public override Color SeparatorDark { get { return colors.MenuBorder; } }
+            public override Color SeparatorLight { get { return colors.MenuBorder; } }
+            public override Color CheckBackground { get { return colors.MenuSelectedBackground; } }
+            public override Color CheckSelectedBackground { get { return colors.MenuSelectedBackground; } }
+            public override Color CheckPressedBackground { get { return colors.MenuSelectedBackground; } }
+        }
 
         private void BuildRomVaultLayout()
         {
@@ -42,24 +200,25 @@ namespace NshReader
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.Sizable;
             this.MaximizeBox = true;
-            this.BackColor = AppBackground;
+            this.BackColor = palette.AppBackground;
             this.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
 
             // Detach the controls that are still parented to the original designer groups.
             menuStrip1.Dock = DockStyle.Fill;
-            menuStrip1.BackColor = CardBackground;
-            menuStrip1.ForeColor = TextPrimary;
+            menuStrip1.BackColor = palette.MenuBackground;
+            menuStrip1.ForeColor = palette.MenuForeground;
             menuStrip1.Margin = new Padding(0);
             menuStrip1.Padding = new Padding(8, 2, 0, 2);
+            BuildViewMenu();
 
             // ------- Application header / quick actions -------
             headerPanel = new Panel();
             headerPanel.Dock = DockStyle.Fill;
-            headerPanel.BackColor = HeaderBackground;
+            headerPanel.BackColor = palette.HeaderBackground;
             headerPanel.Margin = new Padding(0);
             headerPanel.Paint += delegate(object sender, PaintEventArgs e)
             {
-                using (Pen pen = new Pen(AccentBlueLight, 3F))
+                using (Pen pen = new Pen(palette.HeaderAccent, 3F))
                 {
                     e.Graphics.DrawLine(pen, 0, headerPanel.Height - 2, headerPanel.Width, headerPanel.Height - 2);
                 }
@@ -67,16 +226,16 @@ namespace NshReader
 
             appTitleLabel = new Label();
             appTitleLabel.AutoSize = true;
-            appTitleLabel.BackColor = HeaderBackground;
-            appTitleLabel.ForeColor = Color.White;
+            appTitleLabel.BackColor = palette.HeaderBackground;
+            appTitleLabel.ForeColor = palette.HeaderTitle;
             appTitleLabel.Font = new Font("Segoe UI", 16.5F, FontStyle.Bold);
             appTitleLabel.Location = new Point(20, 4);
             appTitleLabel.Text = "NSH READER";
 
             appSubtitleLabel = new Label();
             appSubtitleLabel.AutoSize = true;
-            appSubtitleLabel.BackColor = HeaderBackground;
-            appSubtitleLabel.ForeColor = Color.FromArgb(199, 216, 237);
+            appSubtitleLabel.BackColor = palette.HeaderBackground;
+            appSubtitleLabel.ForeColor = palette.HeaderSubtitle;
             appSubtitleLabel.Font = new Font("Segoe UI", 8.75F, FontStyle.Regular);
             appSubtitleLabel.Location = new Point(22, 29);
             appSubtitleLabel.Text = "Version 0.9  |  NES / Famicom header inspector and EPROM prep";
@@ -112,9 +271,9 @@ namespace NshReader
             splitContainer.FixedPanel = FixedPanel.Panel1;
             splitContainer.IsSplitterFixed = true;
             splitContainer.SplitterWidth = 6;
-            splitContainer.BackColor = AppBackground;
-            splitContainer.Panel1.BackColor = AppBackground;
-            splitContainer.Panel2.BackColor = AppBackground;
+            splitContainer.BackColor = palette.AppBackground;
+            splitContainer.Panel1.BackColor = palette.AppBackground;
+            splitContainer.Panel2.BackColor = palette.AppBackground;
             splitContainer.Panel1.AutoScroll = true;
             splitContainer.Panel2.AutoScroll = true;
 
@@ -124,19 +283,19 @@ namespace NshReader
             // ------- Status footer -------
             statusPanel = new Panel();
             statusPanel.Dock = DockStyle.Fill;
-            statusPanel.BackColor = Color.FromArgb(248, 250, 252);
+            statusPanel.BackColor = palette.StatusBackground;
             statusPanel.Margin = new Padding(0);
             statusPanel.Paint += delegate(object sender, PaintEventArgs e)
             {
-                using (Pen pen = new Pen(CardBorder))
+                using (Pen pen = new Pen(palette.CardBorder))
                 {
                     e.Graphics.DrawLine(pen, 0, 0, statusPanel.Width, 0);
                 }
             };
             statusLabel.AutoSize = false;
             statusLabel.Dock = DockStyle.Fill;
-            statusLabel.BackColor = statusPanel.BackColor;
-            statusLabel.ForeColor = AccentBlue;
+            statusLabel.BackColor = palette.StatusBackground;
+            statusLabel.ForeColor = palette.StatusInfo;
             statusLabel.Font = new Font("Segoe UI", 8.75F, FontStyle.Regular);
             statusLabel.TextAlign = ContentAlignment.MiddleLeft;
             statusLabel.Padding = new Padding(14, 0, 0, 0);
@@ -147,7 +306,7 @@ namespace NshReader
             rootLayout.Dock = DockStyle.Fill;
             rootLayout.ColumnCount = 1;
             rootLayout.RowCount = 4;
-            rootLayout.BackColor = AppBackground;
+            rootLayout.BackColor = palette.AppBackground;
             rootLayout.Margin = new Padding(0);
             rootLayout.Padding = new Padding(0);
             rootLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -180,7 +339,33 @@ namespace NshReader
                 splitContainer.SplitterDistance = 350;
                 SetHeaderButtonPositions();
             };
+            ApplyTheme();
             this.ResumeLayout(true);
+        }
+
+        private void BuildViewMenu()
+        {
+            viewToolStripMenuItem = new ToolStripMenuItem();
+            viewToolStripMenuItem.Name = "viewToolStripMenuItem";
+            viewToolStripMenuItem.Text = "&View";
+
+            darkModeToolStripMenuItem = new ToolStripMenuItem();
+            darkModeToolStripMenuItem.Name = "darkModeToolStripMenuItem";
+            darkModeToolStripMenuItem.Text = "&Dark Mode";
+            darkModeToolStripMenuItem.CheckOnClick = true;
+            darkModeToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.Shift | Keys.D;
+            darkModeToolStripMenuItem.Click += delegate(object sender, EventArgs e)
+            {
+                SetDarkMode(darkModeToolStripMenuItem.Checked, true);
+            };
+            viewToolStripMenuItem.DropDownItems.Add(darkModeToolStripMenuItem);
+
+            int insertIndex = menuStrip1.Items.IndexOf(helpToolStripMenuItem);
+            if (insertIndex < 0)
+            {
+                insertIndex = menuStrip1.Items.Count;
+            }
+            menuStrip1.Items.Insert(insertIndex, viewToolStripMenuItem);
         }
 
         private void BuildLeftSidebar()
@@ -236,7 +421,7 @@ namespace NshReader
             headerBody.Controls.Add(asciiTextBox);
 
             StyleSmallLabel(cleanRomLabel);
-            cleanRomLabel.BackColor = CardBackground;
+            cleanRomLabel.BackColor = palette.CardBackground;
             cleanRomLabel.Location = new Point(12, 52);
             cleanRomLabel.Size = new Size(180, 34);
             cleanRomLabel.Text = "Clean Rom Bytes 7 through 15:";
@@ -337,7 +522,7 @@ namespace NshReader
             rightLayout.AutoSize = false;
             rightLayout.ColumnCount = 1;
             rightLayout.RowCount = 3;
-            rightLayout.BackColor = AppBackground;
+            rightLayout.BackColor = palette.AppBackground;
             rightLayout.Margin = new Padding(0);
             rightLayout.Padding = new Padding(0);
             rightLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -355,16 +540,16 @@ namespace NshReader
             romInfoBody.Padding = new Padding(12, 8, 12, 8);
 
             TableLayoutPanel romInfoGrid = CreateInfoGrid(6);
-            AddInfoPair(romInfoGrid, 0, 0, mapperLabel, mapperTextBox, 3, CardBackground);
-            AddInfoPair(romInfoGrid, 1, 0, mirroringLabel, mirroringTextBox, 3, FieldBackground);
-            AddInfoPair(romInfoGrid, 2, 0, prgSizeLabel, prgSizeTextBox, 1, CardBackground);
-            AddInfoPair(romInfoGrid, 2, 2, chrSizeLabel, chrSizeTextBox, 1, CardBackground);
-            AddInfoPair(romInfoGrid, 3, 0, trainerLabel, trainerTextBox, 1, FieldBackground);
-            AddInfoPair(romInfoGrid, 3, 2, batteryLabel, batteryTextBox, 1, FieldBackground);
-            AddInfoPair(romInfoGrid, 4, 0, labelFourScreenMode, textBoxFourScreenMode, 1, CardBackground);
-            AddInfoPair(romInfoGrid, 4, 2, labelVsUnisystem, textBoxVSUnisystem, 1, CardBackground);
-            AddInfoPair(romInfoGrid, 5, 0, labelPlayChoice10, textBoxPlayChoice10, 1, FieldBackground);
-            AddInfoPair(romInfoGrid, 5, 2, tvSystemLabel, tvSystemTextBox, 1, FieldBackground);
+            AddInfoPair(romInfoGrid, 0, 0, mapperLabel, mapperTextBox, 3, false);
+            AddInfoPair(romInfoGrid, 1, 0, mirroringLabel, mirroringTextBox, 3, true);
+            AddInfoPair(romInfoGrid, 2, 0, prgSizeLabel, prgSizeTextBox, 1, false);
+            AddInfoPair(romInfoGrid, 2, 2, chrSizeLabel, chrSizeTextBox, 1, false);
+            AddInfoPair(romInfoGrid, 3, 0, trainerLabel, trainerTextBox, 1, true);
+            AddInfoPair(romInfoGrid, 3, 2, batteryLabel, batteryTextBox, 1, true);
+            AddInfoPair(romInfoGrid, 4, 0, labelFourScreenMode, textBoxFourScreenMode, 1, false);
+            AddInfoPair(romInfoGrid, 4, 2, labelVsUnisystem, textBoxVSUnisystem, 1, false);
+            AddInfoPair(romInfoGrid, 5, 0, labelPlayChoice10, textBoxPlayChoice10, 1, true);
+            AddInfoPair(romInfoGrid, 5, 2, tvSystemLabel, tvSystemTextBox, 1, true);
             romInfoBody.Controls.Add(romInfoGrid);
             rightLayout.Controls.Add(romInfoCard, 0, 0);
 
@@ -377,21 +562,21 @@ namespace NshReader
             detailsSectionTitle = detailsTitle;
 
             TableLayoutPanel detailsGrid = CreateInfoGrid(6);
-            AddInfoPair(detailsGrid, 0, 0, subMapperLabel, submapperTextBox, 1, CardBackground);
-            AddInfoPair(detailsGrid, 0, 2, planeLabel, planeTextBox, 1, CardBackground);
+            AddInfoPair(detailsGrid, 0, 0, subMapperLabel, submapperTextBox, 1, false);
+            AddInfoPair(detailsGrid, 0, 2, planeLabel, planeTextBox, 1, false);
 
             infoValueLabel = new Label();
             infoValueLabel.Text = "Details:";
-            AddInfoPair(detailsGrid, 1, 0, infoValueLabel, submapperInfoTextBox, 3, FieldBackground);
+            AddInfoPair(detailsGrid, 1, 0, infoValueLabel, submapperInfoTextBox, 3, true);
 
-            AddInfoPair(detailsGrid, 2, 0, prgExtendedLabel, prgExtendedTextBox, 1, CardBackground);
-            AddInfoPair(detailsGrid, 2, 2, chrExtendedLabel, chrExtendedTextBox, 1, CardBackground);
-            AddInfoPair(detailsGrid, 3, 0, prgRAMLabel, prgRAMTextBox, 1, FieldBackground);
-            AddInfoPair(detailsGrid, 3, 2, batteryBackedPRGRAMLabel, batteryBackedPRGRAMTextBox, 1, FieldBackground);
-            AddInfoPair(detailsGrid, 4, 0, chrRAMLabel, chrRAMTextBox, 1, CardBackground);
-            AddInfoPair(detailsGrid, 4, 2, batteryBackedCHRRAMLabel, batteryBackedCHRRAMTextBox, 1, CardBackground);
-            AddInfoPair(detailsGrid, 5, 0, vsPPULabel, vsPPUTextBox, 1, FieldBackground);
-            AddInfoPair(detailsGrid, 5, 2, vsModeLabel, vsModeTextBox, 1, FieldBackground);
+            AddInfoPair(detailsGrid, 2, 0, prgExtendedLabel, prgExtendedTextBox, 1, false);
+            AddInfoPair(detailsGrid, 2, 2, chrExtendedLabel, chrExtendedTextBox, 1, false);
+            AddInfoPair(detailsGrid, 3, 0, prgRAMLabel, prgRAMTextBox, 1, true);
+            AddInfoPair(detailsGrid, 3, 2, batteryBackedPRGRAMLabel, batteryBackedPRGRAMTextBox, 1, true);
+            AddInfoPair(detailsGrid, 4, 0, chrRAMLabel, chrRAMTextBox, 1, false);
+            AddInfoPair(detailsGrid, 4, 2, batteryBackedCHRRAMLabel, batteryBackedCHRRAMTextBox, 1, false);
+            AddInfoPair(detailsGrid, 5, 0, vsPPULabel, vsPPUTextBox, 1, true);
+            AddInfoPair(detailsGrid, 5, 2, vsModeLabel, vsModeTextBox, 1, true);
             detailsBody.Controls.Add(detailsGrid);
             rightLayout.Controls.Add(detailsCard, 0, 1);
 
@@ -403,13 +588,13 @@ namespace NshReader
             summaryBody.Padding = new Padding(12, 8, 12, 8);
             summarySectionTitle = summaryTitle;
 
-            Panel summaryHost = new Panel();
+            summaryHost = new Panel();
             summaryHost.Dock = DockStyle.Fill;
-            summaryHost.BackColor = FieldBackground;
+            summaryHost.BackColor = palette.FieldBackground;
             summaryHost.Padding = new Padding(1);
             summaryHost.Paint += delegate(object sender, PaintEventArgs e)
             {
-                using (Pen pen = new Pen(CardBorder))
+                using (Pen pen = new Pen(palette.CardBorder))
                 {
                     e.Graphics.DrawRectangle(pen, 0, 0, summaryHost.Width - 1, summaryHost.Height - 1);
                 }
@@ -419,7 +604,7 @@ namespace NshReader
             exampleRomsTextBox.ScrollBars = ScrollBars.Vertical;
             exampleRomsTextBox.Dock = DockStyle.Fill;
             exampleRomsTextBox.Margin = new Padding(0);
-            exampleRomsTextBox.BackColor = FieldBackground;
+            exampleRomsTextBox.BackColor = palette.FieldBackground;
             exampleRomsTextBox.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             exampleRomsTextBox.Text = "Load an iNES, NES 2.0 or NSH ROM to inspect its header.";
             summaryHost.Controls.Add(exampleRomsTextBox);
@@ -430,11 +615,12 @@ namespace NshReader
         private Panel CreateCard(string title, int height, out Label titleLabel, out Panel body)
         {
             Panel card = new Panel();
-            card.BackColor = CardBackground;
+            card.BackColor = palette.CardBackground;
             card.Padding = new Padding(1);
+            themedCards.Add(card);
             card.Paint += delegate(object sender, PaintEventArgs e)
             {
-                using (Pen pen = new Pen(CardBorder))
+                using (Pen pen = new Pen(palette.CardBorder))
                 {
                     e.Graphics.DrawRectangle(pen, 0, 0, card.Width - 1, card.Height - 1);
                 }
@@ -444,7 +630,7 @@ namespace NshReader
             shell.Dock = DockStyle.Fill;
             shell.ColumnCount = 1;
             shell.RowCount = 2;
-            shell.BackColor = CardBackground;
+            shell.BackColor = palette.CardBackground;
             shell.Margin = new Padding(0);
             shell.Padding = new Padding(0);
             shell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -454,18 +640,20 @@ namespace NshReader
             titleLabel = new Label();
             titleLabel.AutoSize = false;
             titleLabel.Dock = DockStyle.Fill;
-            titleLabel.BackColor = CardHeaderBackground;
-            titleLabel.ForeColor = AccentBlue;
+            titleLabel.BackColor = palette.CardHeaderBackground;
+            titleLabel.ForeColor = palette.AccentText;
             titleLabel.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             titleLabel.TextAlign = ContentAlignment.MiddleLeft;
             titleLabel.Padding = new Padding(12, 0, 0, 0);
             titleLabel.Margin = new Padding(0);
             titleLabel.Text = title;
+            sectionTitleLabels.Add(titleLabel);
 
             body = new Panel();
             body.Dock = DockStyle.Fill;
-            body.BackColor = CardBackground;
+            body.BackColor = palette.CardBackground;
             body.Margin = new Padding(0);
+            cardBodies.Add(body);
 
             shell.Controls.Add(titleLabel, 0, 0);
             shell.Controls.Add(body, 0, 1);
@@ -479,7 +667,7 @@ namespace NshReader
             grid.Dock = DockStyle.Fill;
             grid.ColumnCount = 4;
             grid.RowCount = rows;
-            grid.BackColor = CardBackground;
+            grid.BackColor = palette.CardBackground;
             grid.Margin = new Padding(0);
             grid.Padding = new Padding(0);
             grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 23F));
@@ -490,16 +678,21 @@ namespace NshReader
             {
                 grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             }
+            infoGrids.Add(grid);
             return grid;
         }
 
-        private void AddInfoPair(TableLayoutPanel grid, int row, int labelColumn, Label label, TextBox value, int valueSpan, Color rowBack)
+        private void AddInfoPair(TableLayoutPanel grid, int row, int labelColumn, Label label, TextBox value, int valueSpan, bool alternate)
         {
+            Color rowBack = alternate ? palette.FieldBackground : palette.CardBackground;
             StyleSmallLabel(label);
             label.Dock = DockStyle.Fill;
             label.BackColor = rowBack;
+            label.ForeColor = palette.TextMuted;
             label.Margin = new Padding(6, 0, 4, 0);
             styleValueColumn(value, rowBack);
+            infoGridControls.Add(new KeyValuePair<Control, bool>(label, alternate));
+            infoGridControls.Add(new KeyValuePair<Control, bool>(value, alternate));
             grid.Controls.Add(label, labelColumn, row);
             grid.Controls.Add(value, labelColumn + 1, row);
             if (valueSpan > 1)
@@ -514,7 +707,7 @@ namespace NshReader
             value.ReadOnly = true;
             value.TabStop = false;
             value.BackColor = backColor;
-            value.ForeColor = TextPrimary;
+            value.ForeColor = palette.TextPrimary;
             value.Font = new Font("Segoe UI", 9.25F, FontStyle.Regular);
             value.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             value.Margin = new Padding(4, 2, 6, 2);
@@ -525,8 +718,8 @@ namespace NshReader
             box.BorderStyle = BorderStyle.None;
             box.ReadOnly = true;
             box.TabStop = false;
-            box.BackColor = CardBackground;
-            box.ForeColor = TextPrimary;
+            box.BackColor = palette.FieldBackground;
+            box.ForeColor = palette.TextPrimary;
             box.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
             box.Margin = new Padding(0);
         }
@@ -536,9 +729,10 @@ namespace NshReader
             box.BorderStyle = BorderStyle.FixedSingle;
             box.ReadOnly = true;
             box.TabStop = false;
-            box.BackColor = FieldBackground;
-            box.ForeColor = TextPrimary;
+            box.BackColor = palette.FieldBackground;
+            box.ForeColor = palette.TextPrimary;
             box.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            fieldTextBoxes.Add(box);
         }
 
         private void StyleHexTextBox(TextBox box)
@@ -546,42 +740,47 @@ namespace NshReader
             box.BorderStyle = BorderStyle.FixedSingle;
             box.ReadOnly = true;
             box.TabStop = false;
-            box.BackColor = FieldBackground;
-            box.ForeColor = TextPrimary;
+            box.BackColor = palette.FieldBackground;
+            box.ForeColor = palette.TextPrimary;
             box.Font = new Font("Consolas", 8F, FontStyle.Regular);
+            hexTextBoxes.Add(box);
         }
 
         private void StyleSplitTextBox(TextBox box)
         {
             box.BorderStyle = BorderStyle.FixedSingle;
-            box.BackColor = Color.White;
-            box.ForeColor = TextPrimary;
+            box.BackColor = palette.InputBackground;
+            box.ForeColor = palette.TextPrimary;
             box.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             box.TextAlign = HorizontalAlignment.Right;
+            splitTextBoxes.Add(box);
         }
 
         private void StyleSmallLabel(Label label)
         {
             label.AutoSize = false;
-            label.BackColor = CardBackground;
-            label.ForeColor = TextMuted;
+            label.BackColor = palette.CardBackground;
+            label.ForeColor = palette.TextMuted;
             label.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold);
             label.TextAlign = ContentAlignment.MiddleLeft;
             label.Margin = new Padding(0);
+            smallLabels.Add(label);
         }
 
         private void StyleCheckBox(CheckBox box)
         {
-            box.BackColor = CardBackground;
-            box.ForeColor = TextPrimary;
+            box.BackColor = palette.CardBackground;
+            box.ForeColor = palette.TextPrimary;
             box.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            choiceControls.Add(box);
         }
 
         private void StyleRadio(RadioButton button)
         {
-            button.BackColor = CardBackground;
-            button.ForeColor = TextPrimary;
+            button.BackColor = palette.CardBackground;
+            button.ForeColor = palette.TextPrimary;
             button.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            choiceControls.Add(button);
         }
 
         private void StyleButton(Button button, bool primary)
@@ -593,17 +792,11 @@ namespace NshReader
             button.FlatAppearance.BorderSize = 1;
             if (primary)
             {
-                button.BackColor = AccentBlue;
-                button.ForeColor = Color.White;
-                button.FlatAppearance.BorderColor = AccentBlue;
-                button.FlatAppearance.MouseOverBackColor = AccentBlueLight;
+                ApplyPrimaryButtonState(button);
             }
             else
             {
-                button.BackColor = SecondaryButtonBackground;
-                button.ForeColor = TextPrimary;
-                button.FlatAppearance.BorderColor = CardBorder;
-                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(217, 229, 246);
+                ApplySecondaryButtonState(button);
             }
         }
 
@@ -611,17 +804,17 @@ namespace NshReader
         {
             if (button.Enabled)
             {
-                button.BackColor = SecondaryButtonBackground;
-                button.ForeColor = TextPrimary;
-                button.FlatAppearance.BorderColor = CardBorder;
-                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(217, 229, 246);
+                button.BackColor = palette.SecondaryButtonBackground;
+                button.ForeColor = palette.TextPrimary;
+                button.FlatAppearance.BorderColor = palette.CardBorder;
+                button.FlatAppearance.MouseOverBackColor = palette.SecondaryButtonHover;
             }
             else
             {
-                button.BackColor = Color.FromArgb(239, 243, 248);
-                button.ForeColor = Color.FromArgb(148, 163, 184);
-                button.FlatAppearance.BorderColor = Color.FromArgb(220, 227, 236);
-                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 243, 248);
+                button.BackColor = palette.SecondaryButtonDisabledBackground;
+                button.ForeColor = palette.SecondaryButtonDisabledForeground;
+                button.FlatAppearance.BorderColor = palette.SecondaryButtonDisabledBorder;
+                button.FlatAppearance.MouseOverBackColor = palette.SecondaryButtonDisabledBackground;
             }
         }
 
@@ -629,18 +822,219 @@ namespace NshReader
         {
             if (button.Enabled)
             {
-                button.BackColor = AccentBlue;
+                button.BackColor = palette.PrimaryButtonBackground;
                 button.ForeColor = Color.White;
-                button.FlatAppearance.BorderColor = AccentBlue;
-                button.FlatAppearance.MouseOverBackColor = AccentBlueLight;
+                button.FlatAppearance.BorderColor = palette.PrimaryButtonBackground;
+                button.FlatAppearance.MouseOverBackColor = palette.PrimaryButtonHover;
             }
             else
             {
-                button.BackColor = Color.FromArgb(203, 213, 225);
-                button.ForeColor = Color.FromArgb(86, 101, 120);
-                button.FlatAppearance.BorderColor = Color.FromArgb(186, 198, 214);
-                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(203, 213, 225);
+                button.BackColor = palette.PrimaryDisabledBackground;
+                button.ForeColor = palette.PrimaryDisabledForeground;
+                button.FlatAppearance.BorderColor = palette.PrimaryDisabledBorder;
+                button.FlatAppearance.MouseOverBackColor = palette.PrimaryDisabledBackground;
             }
+        }
+
+        private void ApplyTheme()
+        {
+            if (palette == null)
+            {
+                return;
+            }
+            this.BackColor = palette.AppBackground;
+            this.ForeColor = palette.TextPrimary;
+            if (rootLayout != null)
+            {
+                rootLayout.BackColor = palette.AppBackground;
+            }
+            if (splitContainer != null)
+            {
+                splitContainer.BackColor = palette.AppBackground;
+                splitContainer.Panel1.BackColor = palette.AppBackground;
+                splitContainer.Panel2.BackColor = palette.AppBackground;
+            }
+            if (rightLayout != null)
+            {
+                rightLayout.BackColor = palette.AppBackground;
+            }
+            if (headerPanel != null)
+            {
+                headerPanel.BackColor = palette.HeaderBackground;
+                headerPanel.Invalidate();
+            }
+            if (appTitleLabel != null)
+            {
+                appTitleLabel.BackColor = palette.HeaderBackground;
+                appTitleLabel.ForeColor = palette.HeaderTitle;
+            }
+            if (appSubtitleLabel != null)
+            {
+                appSubtitleLabel.BackColor = palette.HeaderBackground;
+                appSubtitleLabel.ForeColor = palette.HeaderSubtitle;
+            }
+
+            ApplyMenuTheme();
+
+            ApplyPrimaryButtonState(loadROMButton);
+            ApplyPrimaryButtonState(prepRomButton);
+            ApplySecondaryButtonState(analyzeRomButton);
+            ApplySecondaryButtonState(cleanRomButton);
+
+            for (int index = 0; index < themedCards.Count; index++)
+            {
+                themedCards[index].BackColor = palette.CardBackground;
+                themedCards[index].Invalidate();
+            }
+            for (int index = 0; index < sectionTitleLabels.Count; index++)
+            {
+                sectionTitleLabels[index].BackColor = palette.CardHeaderBackground;
+                sectionTitleLabels[index].ForeColor = palette.AccentText;
+            }
+            for (int index = 0; index < cardBodies.Count; index++)
+            {
+                cardBodies[index].BackColor = palette.CardBackground;
+            }
+            for (int index = 0; index < infoGrids.Count; index++)
+            {
+                infoGrids[index].BackColor = palette.CardBackground;
+            }
+            for (int index = 0; index < smallLabels.Count; index++)
+            {
+                smallLabels[index].BackColor = palette.CardBackground;
+                smallLabels[index].ForeColor = palette.TextMuted;
+            }
+            for (int index = 0; index < infoGridControls.Count; index++)
+            {
+                Control control = infoGridControls[index].Key;
+                bool alternate = infoGridControls[index].Value;
+                control.BackColor = alternate ? palette.FieldBackground : palette.CardBackground;
+                if (control is Label)
+                {
+                    control.ForeColor = palette.TextMuted;
+                }
+                else if (control is TextBox)
+                {
+                    control.ForeColor = palette.TextPrimary;
+                }
+            }
+            for (int index = 0; index < fieldTextBoxes.Count; index++)
+            {
+                fieldTextBoxes[index].BackColor = palette.FieldBackground;
+                fieldTextBoxes[index].ForeColor = palette.TextPrimary;
+            }
+            for (int index = 0; index < hexTextBoxes.Count; index++)
+            {
+                hexTextBoxes[index].BackColor = palette.FieldBackground;
+                hexTextBoxes[index].ForeColor = palette.TextPrimary;
+            }
+            for (int index = 0; index < splitTextBoxes.Count; index++)
+            {
+                splitTextBoxes[index].BackColor = palette.InputBackground;
+                splitTextBoxes[index].ForeColor = palette.TextPrimary;
+            }
+            for (int index = 0; index < choiceControls.Count; index++)
+            {
+                choiceControls[index].BackColor = palette.CardBackground;
+                choiceControls[index].ForeColor = palette.TextPrimary;
+            }
+            if (exampleRomsTextBox != null)
+            {
+                exampleRomsTextBox.BackColor = palette.FieldBackground;
+                exampleRomsTextBox.ForeColor = palette.TextPrimary;
+            }
+            if (summaryHost != null)
+            {
+                summaryHost.BackColor = palette.FieldBackground;
+                summaryHost.Invalidate();
+            }
+            if (statusPanel != null)
+            {
+                statusPanel.BackColor = palette.StatusBackground;
+                statusPanel.Invalidate();
+            }
+            if (statusLabel != null)
+            {
+                statusLabel.BackColor = palette.StatusBackground;
+            }
+            ApplyStatusTone();
+            this.Invalidate(true);
+        }
+
+        private void ApplyMenuTheme()
+        {
+            if (menuStrip1 == null)
+            {
+                return;
+            }
+            menuStrip1.BackColor = palette.MenuBackground;
+            menuStrip1.ForeColor = palette.MenuForeground;
+            menuStrip1.Renderer = new ToolStripProfessionalRenderer(new ThemeColorTable(palette));
+            ApplyMenuItems(menuStrip1.Items);
+        }
+
+        private void ApplyMenuItems(ToolStripItemCollection items)
+        {
+            for (int index = 0; index < items.Count; index++)
+            {
+                ToolStripItem item = items[index];
+                item.BackColor = palette.MenuBackground;
+                item.ForeColor = palette.MenuForeground;
+                ToolStripMenuItem menuItem = item as ToolStripMenuItem;
+                if (menuItem != null && menuItem.HasDropDownItems)
+                {
+                    menuItem.DropDown.BackColor = palette.MenuBackground;
+                    menuItem.DropDown.ForeColor = palette.MenuForeground;
+                    ApplyMenuItems(menuItem.DropDownItems);
+                }
+            }
+        }
+
+        private void LoadThemePreference()
+        {
+            bool savedDarkMode = false;
+            try
+            {
+                savedDarkMode = Properties.Settings.Default.DarkMode;
+            }
+            catch
+            {
+                savedDarkMode = false;
+            }
+            SetDarkMode(savedDarkMode, false);
+        }
+
+        private void SaveThemePreference(bool enabled)
+        {
+            try
+            {
+                Properties.Settings.Default.DarkMode = enabled;
+                Properties.Settings.Default.Save();
+            }
+            catch
+            {
+                // Theme still works for this session if the user settings file cannot be written.
+            }
+        }
+
+        public void SetDarkMode(bool enabled, bool savePreference)
+        {
+            darkMode = enabled;
+            palette = enabled ? DarkPalette : LightPalette;
+            if (darkModeToolStripMenuItem != null)
+            {
+                darkModeToolStripMenuItem.Checked = enabled;
+            }
+            ApplyTheme();
+            if (savePreference)
+            {
+                SaveThemePreference(enabled);
+            }
+        }
+
+        public bool IsDarkMode
+        {
+            get { return darkMode; }
         }
 
         private void SetHeaderButtonPositions()
@@ -654,14 +1048,38 @@ namespace NshReader
             analyzeRomButton.Location = new Point(loadROMButton.Left - 8 - analyzeRomButton.Width, 11);
         }
 
-        private void SetStatus(string text, Color color)
+        private void SetStatus(string text, StatusTone tone)
         {
+            currentStatusTone = tone;
             if (statusLabel == null)
             {
                 return;
             }
             statusLabel.Text = text;
-            statusLabel.ForeColor = color;
+            ApplyStatusTone();
+        }
+
+        private void ApplyStatusTone()
+        {
+            if (statusLabel == null)
+            {
+                return;
+            }
+            switch (currentStatusTone)
+            {
+                case StatusTone.Success:
+                    statusLabel.ForeColor = palette.StatusSuccess;
+                    break;
+                case StatusTone.Warning:
+                    statusLabel.ForeColor = palette.StatusWarning;
+                    break;
+                case StatusTone.Error:
+                    statusLabel.ForeColor = palette.StatusError;
+                    break;
+                default:
+                    statusLabel.ForeColor = palette.StatusInfo;
+                    break;
+            }
         }
     }
 }
