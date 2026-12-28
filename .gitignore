@@ -46,7 +46,10 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
-# Test and script build scratch
+# Test, script and local build scratch
 __pycache__/
+src/bin/
+src/obj/
+build/Debug/
 tests/NshTests/bin/
 tests/NshTests/obj/

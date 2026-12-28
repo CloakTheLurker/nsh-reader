@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("NES Mapper Reader / ROM Fixer / ROM Splitter 2.1 (NSH)")]
-[assembly: AssemblyDescription("This program analyzes NES ROMs using the iNES, NES 2.0 and NSH (NES Status Header) header formats and outputs information based on those results. It is also used to prep roms for eprom burning for use in dev carts and Vs. Systems. It can also be used for cleaning iNES/NES 2.0 rom headers.")]
+[assembly: AssemblyTitle("NSH Reader")]
+[assembly: AssemblyDescription("NSH Reader analyzes NES ROMs using the iNES, NES 2.0 and NSH (NES Status Header) formats, validates NSH images and registry keys, and prepares ROMs for EPROM burning.")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Shawn M. Crawford")]
-[assembly: AssemblyProduct("NES Mapper Reader / ROM Fixer / ROM Splitter 2.1 (NSH)")]
-[assembly: AssemblyCopyright("Copyright ©  2008-2017+ Shawn M. Crawford; NSH support 2026 CloakTheLurker")]
+[assembly: AssemblyProduct("NSH Reader")]
+[assembly: AssemblyCopyright("Copyright ©  2008-2017+ Shawn M. Crawford; NSH Reader 2026 CloakTheLurker")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -32,5 +32,5 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("2.1.0.0")]
-[assembly: AssemblyFileVersion("2.1.0.0")]
+[assembly: AssemblyVersion("0.9.0.0")]
+[assembly: AssemblyFileVersion("0.9.0.0")]

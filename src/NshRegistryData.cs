@@ -1,6 +1,6 @@
 // Generated from registry/mappers.tsv and registry/systems.tsv.
 // Do not edit by hand; run tools/generate_nsh_registry.py.
-namespace nesmapperprogram
+namespace NshReader
 {
     internal static class NshRegistryData
     {

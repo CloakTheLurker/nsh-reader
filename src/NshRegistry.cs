@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace nesmapperprogram
+namespace NshReader
 {
     /// <summary>
     /// A canonical NSH board entry from the NSH mapper registry.

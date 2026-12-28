@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "registry"
-OUTPUT = ROOT / "NshRegistryData.cs"
+OUTPUT = ROOT / "src" / "NshRegistryData.cs"
 
 MAPPER_COLUMNS = [
     "status",
@@ -77,7 +77,7 @@ def main() -> None:
     lines = [
         "// Generated from registry/mappers.tsv and registry/systems.tsv.",
         "// Do not edit by hand; run tools/generate_nsh_registry.py.",
-        "namespace nesmapperprogram",
+        "namespace NshReader",
         "{",
         "    internal static class NshRegistryData",
         "    {",

@@ -12,5 +12,5 @@ After changing either table, regenerate the C# lookup tables with:
 python tools/generate_nsh_registry.py
 ```
 
-The generator writes `NshRegistryData.cs`; the app also needs
-`NshRegistry.cs` (lookup helpers) and `NshSupport.cs` (parser/validator).
+The generator writes `src/NshRegistryData.cs`; the app also needs
+`src/NshRegistry.cs` (lookup helpers) and `src/NshSupport.cs` (parser/validator).

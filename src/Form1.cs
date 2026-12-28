@@ -13,7 +13,7 @@ using System.Collections.Generic;
 // NES ROM UTILITY 2.0
 // Programmed by: Shawn M. Crawford
 
-namespace nesmapperprogram
+namespace NshReader
 {
     public partial class mainForm : Form
     {
