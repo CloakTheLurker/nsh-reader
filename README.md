@@ -16,9 +16,9 @@ Header) version 1 and version 2 images.
 - Light and dark themes, selectable from **View > Dark Mode** or with
   `Ctrl+Shift+D`; the choice is remembered between sessions.
 - Read NES ROM information from iNES, NES 2.0 and NSH headers.
-- **Library tab:** scan a selected folder for `.nes` and `.nsh` files, with
+- **Library tab (default):** scan a selected folder for `.nes` and `.nsh` files, with
   optional subfolder recursion, then review format, validation status,
-  mapper/board, PRG/CHR/header sizes and error details in a clear list.
+  mapper/board, PRG/CHR/header sizes and error details in a clear grid.
   Double-click a row (or use **Open in Inspector**) to load it into the
   Inspector tab.
 - Parse and validate the 32-byte NSH version 1 cartridge header and the 48-byte

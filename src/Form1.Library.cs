@@ -18,7 +18,7 @@ namespace NshReader
         private ThemedButton libraryInspectButton;
         private ThemedCheckBox libraryRecursiveCheckBox;
         private Label libraryFolderLabel;
-        private ListView libraryListView;
+        private DataGridView libraryGrid;
         private Panel librarySelectionPanel;
         private Label librarySelectionLabel;
         private Font libraryHeaderFont;
@@ -148,43 +148,56 @@ namespace NshReader
             listBody.Padding = new Padding(6, 6, 6, 6);
             listBody.BackColor = palette.CardBackground;
 
-            libraryListView = new ListView();
-            libraryListView.Dock = DockStyle.Fill;
-            libraryListView.View = View.Details;
-            libraryListView.FullRowSelect = true;
-            libraryListView.HideSelection = false;
-            libraryListView.MultiSelect = false;
-            libraryListView.OwnerDraw = true;
-            libraryListView.BorderStyle = BorderStyle.None;
-            libraryListView.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
-            libraryListView.BackColor = palette.CardBackground;
-            libraryListView.ForeColor = palette.TextPrimary;
-            libraryListView.ShowItemToolTips = true;
-            libraryListView.Columns.Add("File", 230, HorizontalAlignment.Left);
-            libraryListView.Columns.Add("Format", 76, HorizontalAlignment.Left);
-            libraryListView.Columns.Add("Status", 82, HorizontalAlignment.Left);
-            libraryListView.Columns.Add("Mapper / Board", 280, HorizontalAlignment.Left);
-            libraryListView.Columns.Add("PRG", 82, HorizontalAlignment.Left);
-            libraryListView.Columns.Add("CHR", 82, HorizontalAlignment.Left);
-            libraryListView.Columns.Add("Header", 58, HorizontalAlignment.Left);
-            libraryListView.Columns.Add("Size", 82, HorizontalAlignment.Left);
-            libraryListView.Columns.Add("Details", 230, HorizontalAlignment.Left);
-            libraryListView.Resize += delegate(object sender, EventArgs e)
-            {
-                FitLibraryColumns();
-            };
-            libraryListView.DrawColumnHeader += libraryListView_DrawColumnHeader;
-            libraryListView.DrawItem += libraryListView_DrawItem;
-            libraryListView.DrawSubItem += libraryListView_DrawSubItem;
-            libraryListView.SelectedIndexChanged += delegate(object sender, EventArgs e)
+            libraryGrid = new DataGridView();
+            libraryGrid.Dock = DockStyle.Fill;
+            libraryGrid.BackgroundColor = palette.CardBackground;
+            libraryGrid.BorderStyle = BorderStyle.None;
+            libraryGrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            libraryGrid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            libraryGrid.EnableHeadersVisualStyles = false;
+            libraryGrid.RowHeadersVisible = false;
+            libraryGrid.AllowUserToAddRows = false;
+            libraryGrid.AllowUserToDeleteRows = false;
+            libraryGrid.AllowUserToResizeRows = false;
+            libraryGrid.AllowUserToOrderColumns = false;
+            libraryGrid.MultiSelect = false;
+            libraryGrid.ReadOnly = true;
+            libraryGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            libraryGrid.AutoGenerateColumns = false;
+            libraryGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            libraryGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            libraryGrid.ColumnHeadersHeight = 28;
+            libraryGrid.RowTemplate.Height = 24;
+            libraryGrid.ShowCellToolTips = true;
+            libraryGrid.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            libraryGrid.GridColor = palette.CardBorder;
+
+            libraryGrid.Columns.Add(CreateLibraryColumn("colFile", "File", 230));
+            libraryGrid.Columns.Add(CreateLibraryColumn("colFormat", "Format", 76));
+            libraryGrid.Columns.Add(CreateLibraryColumn("colStatus", "Status", 82));
+            libraryGrid.Columns.Add(CreateLibraryColumn("colMapper", "Mapper / Board", 280));
+            libraryGrid.Columns.Add(CreateLibraryColumn("colPrg", "PRG", 82));
+            libraryGrid.Columns.Add(CreateLibraryColumn("colChr", "CHR", 82));
+            libraryGrid.Columns.Add(CreateLibraryColumn("colHeader", "Header", 58));
+            libraryGrid.Columns.Add(CreateLibraryColumn("colSize", "Size", 82));
+            DataGridViewTextBoxColumn detailsColumn = CreateLibraryColumn("colDetails", "Details", 230);
+            detailsColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            detailsColumn.MinimumWidth = 200;
+            libraryGrid.Columns.Add(detailsColumn);
+
+            libraryGrid.CellFormatting += libraryGrid_CellFormatting;
+            libraryGrid.SelectionChanged += delegate(object sender, EventArgs e)
             {
                 UpdateLibrarySelection();
             };
-            libraryListView.DoubleClick += delegate(object sender, EventArgs e)
+            libraryGrid.CellDoubleClick += delegate(object sender, DataGridViewCellEventArgs e)
             {
-                InspectSelectedLibraryRom();
+                if (e.RowIndex >= 0)
+                {
+                    InspectSelectedLibraryRom();
+                }
             };
-            libraryListView.KeyDown += delegate(object sender, KeyEventArgs e)
+            libraryGrid.KeyDown += delegate(object sender, KeyEventArgs e)
             {
                 if (e.KeyCode == Keys.Enter)
                 {
@@ -192,7 +205,7 @@ namespace NshReader
                     InspectSelectedLibraryRom();
                 }
             };
-            listBody.Controls.Add(libraryListView);
+            listBody.Controls.Add(libraryGrid);
 
             // ---- Selection / details strip ----
             librarySelectionPanel = new Panel();
@@ -222,30 +235,50 @@ namespace NshReader
             libraryLayout.Controls.Add(librarySelectionPanel, 0, 2);
             libraryRootPanel.Controls.Add(libraryLayout);
             libraryHeaderFont = new Font("Segoe UI", 8.25F, FontStyle.Bold);
+            ApplyLibraryTheme();
             page.Controls.Add(libraryRootPanel);
         }
 
-        private void FitLibraryColumns()
+        private DataGridViewTextBoxColumn CreateLibraryColumn(string name, string header, int width)
         {
-            if (libraryListView == null || libraryListView.Columns.Count == 0)
+            DataGridViewTextBoxColumn column = new DataGridViewTextBoxColumn();
+            column.Name = name;
+            column.HeaderText = header;
+            column.Width = width;
+            column.SortMode = DataGridViewColumnSortMode.Automatic;
+            column.Resizable = DataGridViewTriState.True;
+            return column;
+        }
+
+        private void libraryGrid_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || libraryGrid == null)
             {
                 return;
             }
-            int fixedWidth = 0;
-            for (int index = 0; index < libraryListView.Columns.Count - 1; index++)
-            {
-                fixedWidth += libraryListView.Columns[index].Width;
-            }
-            int available = libraryListView.ClientSize.Width;
-            if (available <= 0)
+            LibraryRomEntry entry = libraryGrid.Rows[e.RowIndex].Tag as LibraryRomEntry;
+            if (entry == null)
             {
                 return;
             }
-            int detailsWidth = Math.Max(230, available - fixedWidth);
-            ColumnHeader details = libraryListView.Columns[libraryListView.Columns.Count - 1];
-            if (Math.Abs(details.Width - detailsWidth) > 1)
+            if (e.ColumnIndex == 2)
             {
-                details.Width = detailsWidth;
+                if (entry.Status == LibraryStatusLevel.Valid)
+                {
+                    e.CellStyle.ForeColor = palette.StatusSuccess;
+                }
+                else if (entry.Status == LibraryStatusLevel.Warning)
+                {
+                    e.CellStyle.ForeColor = palette.StatusWarning;
+                }
+                else
+                {
+                    e.CellStyle.ForeColor = palette.StatusError;
+                }
+            }
+            else if (e.ColumnIndex == 8)
+            {
+                e.CellStyle.ForeColor = palette.TextMuted;
             }
         }
 
@@ -266,11 +299,28 @@ namespace NshReader
                 libraryFolderTextBox.BackColor = palette.InputBackground;
                 libraryFolderTextBox.ForeColor = palette.TextPrimary;
             }
-            if (libraryListView != null)
+            if (libraryGrid != null)
             {
-                libraryListView.BackColor = palette.CardBackground;
-                libraryListView.ForeColor = palette.TextPrimary;
-                libraryListView.Invalidate();
+                libraryGrid.BackgroundColor = palette.CardBackground;
+                libraryGrid.GridColor = palette.CardBorder;
+                libraryGrid.DefaultCellStyle.BackColor = palette.CardBackground;
+                libraryGrid.DefaultCellStyle.ForeColor = palette.TextPrimary;
+                libraryGrid.DefaultCellStyle.SelectionBackColor = palette.PrimaryButtonBackground;
+                libraryGrid.DefaultCellStyle.SelectionForeColor = Color.White;
+                libraryGrid.AlternatingRowsDefaultCellStyle.BackColor = palette.FieldBackground;
+                libraryGrid.AlternatingRowsDefaultCellStyle.ForeColor = palette.TextPrimary;
+                libraryGrid.AlternatingRowsDefaultCellStyle.SelectionBackColor = palette.PrimaryButtonBackground;
+                libraryGrid.AlternatingRowsDefaultCellStyle.SelectionForeColor = Color.White;
+                libraryGrid.ColumnHeadersDefaultCellStyle.BackColor = palette.CardHeaderBackground;
+                libraryGrid.ColumnHeadersDefaultCellStyle.ForeColor = palette.AccentText;
+                libraryGrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = palette.CardHeaderBackground;
+                libraryGrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = palette.AccentText;
+                libraryGrid.ColumnHeadersDefaultCellStyle.Font = libraryHeaderFont;
+                libraryGrid.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+                libraryGrid.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 0, 0);
+                libraryGrid.EnableHeadersVisualStyles = false;
+                libraryGrid.ClearSelection();
+                libraryGrid.Invalidate();
             }
             if (librarySelectionPanel != null)
             {
@@ -344,7 +394,6 @@ namespace NshReader
                 Application.DoEvents();
                 LibraryScanResult result = RomLibraryScanner.Scan(folder, libraryRecursiveCheckBox.Checked);
                 PopulateLibrary(result);
-                FitLibraryColumns();
             }
             catch (Exception ex)
             {
@@ -364,36 +413,33 @@ namespace NshReader
 
         private void PopulateLibrary(LibraryScanResult result)
         {
-            libraryListView.BeginUpdate();
-            try
+            libraryGrid.Rows.Clear();
+            for (int index = 0; index < result.Entries.Count; index++)
             {
-                libraryListView.Items.Clear();
-                for (int index = 0; index < result.Entries.Count; index++)
+                LibraryRomEntry entry = result.Entries[index];
+                int rowIndex = libraryGrid.Rows.Add(
+                    entry.RelativePath,
+                    entry.Format,
+                    entry.StatusText,
+                    entry.MapperBoard,
+                    entry.PrgSizeText,
+                    entry.ChrSizeText,
+                    entry.HeaderSizeText,
+                    entry.FileSizeText,
+                    entry.StatusDetail);
+                DataGridViewRow row = libraryGrid.Rows[rowIndex];
+                row.Tag = entry;
+                if (entry.StatusDetail.Length > 0)
                 {
-                    LibraryRomEntry entry = result.Entries[index];
-                    ListViewItem item = new ListViewItem(entry.RelativePath);
-                    item.Tag = entry;
-                    item.SubItems.Add(entry.Format);
-                    item.SubItems.Add(entry.StatusText);
-                    item.SubItems.Add(entry.MapperBoard);
-                    item.SubItems.Add(entry.PrgSizeText);
-                    item.SubItems.Add(entry.ChrSizeText);
-                    item.SubItems.Add(entry.HeaderSizeText);
-                    item.SubItems.Add(entry.FileSizeText);
-                    item.SubItems.Add(entry.StatusDetail);
-                    item.ToolTipText = entry.FilePath +
-                        " | " + entry.Format +
-                        " | " + entry.StatusText +
-                        (entry.StatusDetail.Length > 0 ? " | " + entry.StatusDetail : "");
-                    libraryListView.Items.Add(item);
+                    row.Cells[8].ToolTipText = entry.FilePath + "\r\n" + entry.StatusDetail;
+                }
+                else
+                {
+                    row.Cells[8].ToolTipText = entry.FilePath;
                 }
             }
-            finally
-            {
-                libraryListView.EndUpdate();
-            }
-            libraryListView.Invalidate();
-            libraryInspectButton.Enabled = false;
+            libraryGrid.ClearSelection();
+            libraryGrid.Invalidate();
 
             if (result.Entries.Count == 0)
             {
@@ -432,21 +478,21 @@ namespace NshReader
 
         private void UpdateLibrarySelection()
         {
-            if (libraryListView == null || librarySelectionLabel == null || libraryInspectButton == null)
+            if (libraryGrid == null || librarySelectionLabel == null || libraryInspectButton == null)
             {
                 return;
             }
-            if (libraryListView.SelectedItems.Count == 0)
+            if (libraryGrid.SelectedRows.Count == 0)
             {
                 libraryInspectButton.Enabled = false;
                 librarySelectionLabel.ForeColor = palette.TextMuted;
-                if (libraryListView.Items.Count == 0)
+                if (libraryGrid.Rows.Count == 0)
                 {
                     librarySelectionLabel.Text = LibraryHintText;
                 }
                 return;
             }
-            LibraryRomEntry entry = libraryListView.SelectedItems[0].Tag as LibraryRomEntry;
+            LibraryRomEntry entry = libraryGrid.SelectedRows[0].Tag as LibraryRomEntry;
             if (entry == null)
             {
                 libraryInspectButton.Enabled = false;
@@ -477,90 +523,15 @@ namespace NshReader
 
         private void InspectSelectedLibraryRom()
         {
-            if (libraryListView == null || libraryListView.SelectedItems.Count == 0)
+            if (libraryGrid == null || libraryGrid.SelectedRows.Count == 0)
             {
                 return;
             }
-            LibraryRomEntry entry = libraryListView.SelectedItems[0].Tag as LibraryRomEntry;
+            LibraryRomEntry entry = libraryGrid.SelectedRows[0].Tag as LibraryRomEntry;
             if (entry != null)
             {
                 OpenRomInInspector(entry.FilePath);
             }
-        }
-
-        private void libraryListView_DrawColumnHeader(object sender, DrawListViewColumnHeaderEventArgs e)
-        {
-            Color headerBack = palette.CardHeaderBackground;
-            using (SolidBrush fill = new SolidBrush(headerBack))
-            {
-                e.Graphics.FillRectangle(fill, e.Bounds);
-            }
-            using (Pen border = new Pen(palette.CardBorder))
-            {
-                e.Graphics.DrawLine(border, e.Bounds.Right - 1, e.Bounds.Top + 4, e.Bounds.Right - 1, e.Bounds.Bottom - 4);
-                e.Graphics.DrawLine(border, e.Bounds.Left, e.Bounds.Bottom - 1, e.Bounds.Right, e.Bounds.Bottom - 1);
-            }
-            Rectangle textRect = new Rectangle(e.Bounds.X + 6, e.Bounds.Y, Math.Max(0, e.Bounds.Width - 8), e.Bounds.Height);
-            TextRenderer.DrawText(
-                e.Graphics,
-                e.Header.Text,
-                libraryHeaderFont,
-                textRect,
-                palette.AccentText,
-                headerBack,
-                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine);
-        }
-
-        private void libraryListView_DrawItem(object sender, DrawListViewItemEventArgs e)
-        {
-            bool selected = (e.State & ListViewItemStates.Selected) != 0;
-            Color rowBack = selected
-                ? palette.PrimaryButtonBackground
-                : (((e.ItemIndex & 1) == 0) ? palette.CardBackground : palette.FieldBackground);
-            using (SolidBrush fill = new SolidBrush(rowBack))
-            {
-                e.Graphics.FillRectangle(
-                    fill,
-                    new Rectangle(0, e.Bounds.Top, libraryListView.ClientSize.Width, e.Bounds.Height));
-            }
-            e.DrawDefault = false;
-        }
-
-        private void libraryListView_DrawSubItem(object sender, DrawListViewSubItemEventArgs e)
-        {
-            bool selected = e.Item.Selected;
-            Color rowBack = selected
-                ? palette.PrimaryButtonBackground
-                : (((e.ItemIndex & 1) == 0) ? palette.CardBackground : palette.FieldBackground);
-            using (SolidBrush fill = new SolidBrush(rowBack))
-            {
-                e.Graphics.FillRectangle(fill, e.Bounds);
-            }
-
-            Color textColor = selected ? Color.White : palette.TextPrimary;
-            LibraryRomEntry entry = e.Item.Tag as LibraryRomEntry;
-            if (!selected && entry != null)
-            {
-                if (e.ColumnIndex == 2)
-                {
-                    textColor = entry.Status == LibraryStatusLevel.Valid
-                        ? palette.StatusSuccess
-                        : (entry.Status == LibraryStatusLevel.Warning ? palette.StatusWarning : palette.StatusError);
-                }
-                else if (e.ColumnIndex == 8)
-                {
-                    textColor = palette.TextMuted;
-                }
-            }
-            Rectangle textRect = new Rectangle(e.Bounds.X + 6, e.Bounds.Y, Math.Max(0, e.Bounds.Width - 10), e.Bounds.Height);
-            TextRenderer.DrawText(
-                e.Graphics,
-                e.SubItem.Text,
-                libraryListView.Font,
-                textRect,
-                textColor,
-                rowBack,
-                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
         }
     }
 }

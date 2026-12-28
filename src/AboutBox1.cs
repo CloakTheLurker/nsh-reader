@@ -13,12 +13,22 @@ namespace NshReader
         public AboutBox1()
         {
             InitializeComponent();
-            this.Text = String.Format("About {0}", AssemblyTitle);
-            this.labelProductName.Text = AssemblyProduct;
-            this.labelVersion.Text = String.Format("Version {0}.{1}", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor);
-            this.labelCopyright.Text = AssemblyCopyright;
-            this.labelCompanyName.Text = AssemblyCompany;
-            this.textBoxDescription.Text = AssemblyDescription;
+            this.Text = "About NSH Reader";
+            this.labelProductName.Visible = false;
+            this.labelVersion.Visible = false;
+            this.labelCopyright.Visible = false;
+            this.labelCompanyName.Visible = false;
+            this.tableLayoutPanel.SetCellPosition(
+                this.textBoxDescription,
+                new TableLayoutPanelCellPosition(0, 0));
+            this.tableLayoutPanel.SetRowSpan(this.textBoxDescription, 5);
+            this.textBoxDescription.ScrollBars = ScrollBars.None;
+            this.textBoxDescription.Text =
+                "NSH Reader 0.9\r\n" +
+                "a fork of NES Mapper Reader/nesmapperprogram\r\n" +
+                "https://github.com/CloakTheLurker/nsh-reader\r\n" +
+                "Licensed under the MIT License\r\n" +
+                "\u00A9 2008-2019 Shawn M. Crawford";
         }
 
         #region Assembly Attribute Accessors

@@ -15,11 +15,16 @@
 - Removed repository images and the About box photo.
 - Redesigned the interface with a ROMVault-inspired sidebar and readable
   information grids, with color-coded validation status in the footer.
-- Added a tabbed workspace with **Inspector** and **Library** views.
+- Added a tabbed workspace with **Inspector** and **Library** views; Library
+  is the default first tab.
 - Added a folder library scanner showing format, validation status,
   mapper/board, sizes and error details for `.nes` and `.nsh` files, with
   double-click / Open in Inspector handoff.
+- Fixed library grid information disappearing on hover by replacing the
+  owner-drawn list with a themed grid control.
 - Removed the program subtitle from the main window header.
+- Updated the About dialog text with the project description, repository link
+  and license details.
 - Added a dark mode option under View > Dark Mode (`Ctrl+Shift+D`), with
   the selected theme remembered between sessions.
 - Fixed dark mode contrast for disabled checkbox, radio and button labels,

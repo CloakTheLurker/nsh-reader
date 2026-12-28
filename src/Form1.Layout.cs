@@ -384,12 +384,20 @@ namespace NshReader
             SetHeaderButtonPositions();
             this.Load += delegate(object sender, EventArgs e)
             {
-                splitContainer.SplitterDistance = 350;
+                if (!libraryTabSelected && splitContainer != null)
+                {
+                    try { splitContainer.SplitterDistance = 350; }
+                    catch { }
+                }
                 SetHeaderButtonPositions();
             };
             this.Shown += delegate(object sender, EventArgs e)
             {
-                splitContainer.SplitterDistance = 350;
+                if (!libraryTabSelected && splitContainer != null)
+                {
+                    try { splitContainer.SplitterDistance = 350; }
+                    catch { }
+                }
                 SetHeaderButtonPositions();
             };
             ApplyTheme();
@@ -423,7 +431,7 @@ namespace NshReader
 
             inspectorTabButton = new ThemedTabButton();
             inspectorTabButton.Text = "Inspector";
-            inspectorTabButton.Location = new Point(10, 4);
+            inspectorTabButton.Location = new Point(154, 4);
             inspectorTabButton.Size = new Size(142, 32);
             inspectorTabButton.Click += delegate(object sender, EventArgs e)
             {
@@ -432,15 +440,15 @@ namespace NshReader
 
             libraryTabButton = new ThemedTabButton();
             libraryTabButton.Text = "Library";
-            libraryTabButton.Location = new Point(154, 4);
+            libraryTabButton.Location = new Point(10, 4);
             libraryTabButton.Size = new Size(142, 32);
             libraryTabButton.Click += delegate(object sender, EventArgs e)
             {
                 SelectMainTab(true);
             };
 
-            tabStrip.Controls.Add(inspectorTabButton);
             tabStrip.Controls.Add(libraryTabButton);
+            tabStrip.Controls.Add(inspectorTabButton);
 
             tabContentHost = new Panel();
             tabContentHost.Dock = DockStyle.Fill;
@@ -464,7 +472,8 @@ namespace NshReader
             tabContentHost.Controls.Add(libraryTabPage);
             tabsRoot.Controls.Add(tabStrip, 0, 0);
             tabsRoot.Controls.Add(tabContentHost, 0, 1);
-            SelectMainTab(false);
+            libraryTabSelected = true;
+            SelectMainTab(true);
         }
 
         private void SelectMainTab(bool library)
@@ -477,6 +486,18 @@ namespace NshReader
             if (libraryTabPage != null)
             {
                 libraryTabPage.Visible = library;
+            }
+            if (!library && splitContainer != null)
+            {
+                splitContainer.PerformLayout();
+                try
+                {
+                    splitContainer.SplitterDistance = 350;
+                }
+                catch
+                {
+                    // The splitter may not have its final size until it is shown.
+                }
             }
             ApplyTabStripTheme();
         }
