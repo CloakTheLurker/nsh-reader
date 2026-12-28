@@ -73,6 +73,7 @@
     <Compile Include="NshRegistryData.cs" />
     <Compile Include="NshSupport.cs" />
     <Compile Include="Program.cs" />
+    <Compile Include="ThemedControls.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="AboutBox1.resx">
       <DependentUpon>AboutBox1.cs</DependentUpon>

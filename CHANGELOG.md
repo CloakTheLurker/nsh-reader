@@ -17,6 +17,9 @@
   information grids, with color-coded validation status in the footer.
 - Added a dark mode option under View > Dark Mode (`Ctrl+Shift+D`), with
   the selected theme remembered between sessions.
+- Fixed dark mode contrast for disabled checkbox/radio labels and menu
+  text/checkmarks.
+- Wired File > Exit so it closes the application.
 
 ## Previous nesmapperprogram releases
 

@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.remove16byteHeaderCheckBox = new System.Windows.Forms.CheckBox();
+            this.remove16byteHeaderCheckBox = new NshReader.ThemedCheckBox();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.openToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -45,18 +45,18 @@
             this.asciiTextBox = new System.Windows.Forms.TextBox();
             this.hexTextBox = new System.Windows.Forms.TextBox();
             this.statusLabel = new System.Windows.Forms.Label();
-            this.outputCHRPRGCheckBox = new System.Windows.Forms.CheckBox();
+            this.outputCHRPRGCheckBox = new NshReader.ThemedCheckBox();
             this.prepRomButton = new System.Windows.Forms.Button();
             this.mapperTextBox = new System.Windows.Forms.TextBox();
             this.analyzeRomButton = new System.Windows.Forms.Button();
             this.editRomGroupBox = new System.Windows.Forms.GroupBox();
-            this.eightKBSplitPrgChrRadioButton = new System.Windows.Forms.RadioButton();
+            this.eightKBSplitPrgChrRadioButton = new NshReader.ThemedRadioButton();
             this.chrSizeSplitLabel = new System.Windows.Forms.Label();
             this.prgSizeSplitLabel = new System.Windows.Forms.Label();
             this.chrSizeSplitTextBox = new System.Windows.Forms.TextBox();
             this.prgSizeSplitTextBox = new System.Windows.Forms.TextBox();
-            this.manualSplitPrgChrRadioButton = new System.Windows.Forms.RadioButton();
-            this.autoSplitChrPrgRadioButton = new System.Windows.Forms.RadioButton();
+            this.manualSplitPrgChrRadioButton = new NshReader.ThemedRadioButton();
+            this.autoSplitChrPrgRadioButton = new NshReader.ThemedRadioButton();
             this.mapperLabel = new System.Windows.Forms.Label();
             this.mapperToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.batteryTextBox = new System.Windows.Forms.TextBox();
@@ -178,6 +178,7 @@
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
             this.exitToolStripMenuItem.Size = new System.Drawing.Size(143, 22);
             this.exitToolStripMenuItem.Text = "&Exit";
+            this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
             // editToolStripMenuItem
             // 
@@ -923,7 +924,7 @@
 
         #endregion
 
-        private System.Windows.Forms.CheckBox remove16byteHeaderCheckBox;
+        private NshReader.ThemedCheckBox remove16byteHeaderCheckBox;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem openToolStripMenuItem;
@@ -937,7 +938,7 @@
         private System.Windows.Forms.TextBox asciiTextBox;
         private System.Windows.Forms.TextBox hexTextBox;
         private System.Windows.Forms.Label statusLabel;
-        private System.Windows.Forms.CheckBox outputCHRPRGCheckBox;
+        private NshReader.ThemedCheckBox outputCHRPRGCheckBox;
         private System.Windows.Forms.Button prepRomButton;
         private System.Windows.Forms.TextBox mapperTextBox;
         private System.Windows.Forms.Button analyzeRomButton;
@@ -959,8 +960,8 @@
         private System.Windows.Forms.TextBox exampleRomsTextBox;
         private System.Windows.Forms.TextBox chrSizeSplitTextBox;
         private System.Windows.Forms.TextBox prgSizeSplitTextBox;
-        private System.Windows.Forms.RadioButton manualSplitPrgChrRadioButton;
-        private System.Windows.Forms.RadioButton autoSplitChrPrgRadioButton;
+        private NshReader.ThemedRadioButton manualSplitPrgChrRadioButton;
+        private NshReader.ThemedRadioButton autoSplitChrPrgRadioButton;
         private System.Windows.Forms.Label chrSizeSplitLabel;
         private System.Windows.Forms.Label prgSizeSplitLabel;
         private System.Windows.Forms.ToolStripMenuItem analyzeRomToolStripMenuItem;
@@ -995,7 +996,7 @@
         private System.Windows.Forms.Label vsPPULabel;
         private System.Windows.Forms.TextBox tvSystemTextBox;
         private System.Windows.Forms.Label tvSystemLabel;
-        private System.Windows.Forms.RadioButton eightKBSplitPrgChrRadioButton;
+        private NshReader.ThemedRadioButton eightKBSplitPrgChrRadioButton;
         private System.Windows.Forms.TextBox chrExtendedTextBox;
         private System.Windows.Forms.TextBox prgExtendedTextBox;
         private System.Windows.Forms.Label chrExtendedLabel;

@@ -3674,6 +3674,11 @@ namespace NshReader
         {
             openToolStripMenuItem_Click(sender, e);
         }
+
+        private void exitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
         #endregion
         #endregion
 

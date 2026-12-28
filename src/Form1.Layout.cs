@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace NshReader
@@ -47,9 +48,11 @@ namespace NshReader
             public Color StatusError;
             public Color MenuBackground;
             public Color MenuForeground;
+            public Color MenuDisabledForeground;
             public Color MenuSelectedBackground;
             public Color MenuBorder;
             public Color MenuImageMargin;
+            public Color ChoiceDisabledForeground;
         }
 
         private static readonly UiPalette LightPalette = CreateLightPalette();
@@ -59,6 +62,7 @@ namespace NshReader
         private bool darkMode;
 
         private readonly List<Panel> themedCards = new List<Panel>();
+        private readonly List<TableLayoutPanel> cardShells = new List<TableLayoutPanel>();
         private readonly List<Label> sectionTitleLabels = new List<Label>();
         private readonly List<Panel> cardBodies = new List<Panel>();
         private readonly List<TableLayoutPanel> infoGrids = new List<TableLayoutPanel>();
@@ -117,9 +121,11 @@ namespace NshReader
             p.StatusError = Color.FromArgb(185, 28, 28);
             p.MenuBackground = Color.White;
             p.MenuForeground = Color.FromArgb(23, 34, 48);
+            p.MenuDisabledForeground = Color.FromArgb(148, 163, 184);
             p.MenuSelectedBackground = Color.FromArgb(232, 239, 249);
             p.MenuBorder = Color.FromArgb(207, 219, 234);
             p.MenuImageMargin = Color.FromArgb(245, 248, 252);
+            p.ChoiceDisabledForeground = Color.FromArgb(130, 142, 158);
             return p;
         }
 
@@ -156,9 +162,11 @@ namespace NshReader
             p.StatusError = Color.FromArgb(248, 113, 113);
             p.MenuBackground = Color.FromArgb(22, 32, 50);
             p.MenuForeground = Color.FromArgb(228, 236, 247);
+            p.MenuDisabledForeground = Color.FromArgb(118, 136, 160);
             p.MenuSelectedBackground = Color.FromArgb(37, 56, 86);
             p.MenuBorder = Color.FromArgb(44, 61, 86);
             p.MenuImageMargin = Color.FromArgb(18, 29, 46);
+            p.ChoiceDisabledForeground = Color.FromArgb(137, 156, 181);
             return p;
         }
 
@@ -188,6 +196,53 @@ namespace NshReader
             public override Color CheckBackground { get { return colors.MenuSelectedBackground; } }
             public override Color CheckSelectedBackground { get { return colors.MenuSelectedBackground; } }
             public override Color CheckPressedBackground { get { return colors.MenuSelectedBackground; } }
+        }
+
+        private sealed class ThemedMenuRenderer : ToolStripProfessionalRenderer
+        {
+            private readonly UiPalette colors;
+
+            public ThemedMenuRenderer(ThemeColorTable table, UiPalette colors)
+                : base(table)
+            {
+                this.colors = colors;
+            }
+
+            protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+            {
+                e.TextColor = e.Item.Enabled ? colors.MenuForeground : colors.MenuDisabledForeground;
+                base.OnRenderItemText(e);
+            }
+
+            protected override void OnRenderArrow(ToolStripArrowRenderEventArgs e)
+            {
+                e.ArrowColor = e.Item.Enabled ? colors.MenuForeground : colors.MenuDisabledForeground;
+                base.OnRenderArrow(e);
+            }
+
+            protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
+            {
+                Rectangle bounds = e.ImageRectangle;
+                if (bounds.Width <= 0 || bounds.Height <= 0)
+                {
+                    bounds = new Rectangle(4, 4, 16, 16);
+                }
+                int width = bounds.Width;
+                int height = bounds.Height;
+                Point[] points = new Point[]
+                {
+                    new Point(bounds.Left + width / 4, bounds.Top + height / 2),
+                    new Point(bounds.Left + width * 5 / 12, bounds.Top + height * 3 / 4),
+                    new Point(bounds.Left + width * 4 / 5, bounds.Top + height / 4)
+                };
+                using (Pen check = new Pen(colors.AccentText, 2F))
+                {
+                    check.LineJoin = LineJoin.Round;
+                    check.StartCap = LineCap.Round;
+                    check.EndCap = LineCap.Round;
+                    e.Graphics.DrawLines(check, points);
+                }
+            }
         }
 
         private void BuildRomVaultLayout()
@@ -449,31 +504,36 @@ namespace NshReader
 
             StyleCheckBox(remove16byteHeaderCheckBox);
             remove16byteHeaderCheckBox.Location = new Point(4, 4);
-            remove16byteHeaderCheckBox.AutoSize = true;
+            remove16byteHeaderCheckBox.AutoSize = false;
+            remove16byteHeaderCheckBox.Size = new Size(298, 20);
             remove16byteHeaderCheckBox.Text = "Remove 16 Byte Nes Header";
             prepBody.Controls.Add(remove16byteHeaderCheckBox);
 
             StyleCheckBox(outputCHRPRGCheckBox);
             outputCHRPRGCheckBox.Location = new Point(22, 28);
-            outputCHRPRGCheckBox.AutoSize = true;
+            outputCHRPRGCheckBox.AutoSize = false;
+            outputCHRPRGCheckBox.Size = new Size(276, 20);
             outputCHRPRGCheckBox.Text = "Output CHR / PRG";
             prepBody.Controls.Add(outputCHRPRGCheckBox);
 
             StyleRadio(autoSplitChrPrgRadioButton);
             autoSplitChrPrgRadioButton.Location = new Point(34, 54);
-            autoSplitChrPrgRadioButton.AutoSize = true;
+            autoSplitChrPrgRadioButton.AutoSize = false;
+            autoSplitChrPrgRadioButton.Size = new Size(264, 20);
             autoSplitChrPrgRadioButton.Text = "Auto Split CHR / PRG";
             prepBody.Controls.Add(autoSplitChrPrgRadioButton);
 
             StyleRadio(manualSplitPrgChrRadioButton);
             manualSplitPrgChrRadioButton.Location = new Point(34, 80);
-            manualSplitPrgChrRadioButton.AutoSize = true;
+            manualSplitPrgChrRadioButton.AutoSize = false;
+            manualSplitPrgChrRadioButton.Size = new Size(264, 20);
             manualSplitPrgChrRadioButton.Text = "Manual Split CHR / PRG";
             prepBody.Controls.Add(manualSplitPrgChrRadioButton);
 
             StyleRadio(eightKBSplitPrgChrRadioButton);
             eightKBSplitPrgChrRadioButton.Location = new Point(34, 106);
-            eightKBSplitPrgChrRadioButton.AutoSize = true;
+            eightKBSplitPrgChrRadioButton.AutoSize = false;
+            eightKBSplitPrgChrRadioButton.Size = new Size(264, 20);
             eightKBSplitPrgChrRadioButton.Text = "8KB Chunks (Vs. Hardware)";
             prepBody.Controls.Add(eightKBSplitPrgChrRadioButton);
 
@@ -636,6 +696,7 @@ namespace NshReader
             shell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             shell.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
             shell.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            cardShells.Add(shell);
 
             titleLabel = new Label();
             titleLabel.AutoSize = false;
@@ -772,6 +833,7 @@ namespace NshReader
             box.BackColor = palette.CardBackground;
             box.ForeColor = palette.TextPrimary;
             box.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            ApplyChoiceTheme(box);
             choiceControls.Add(box);
         }
 
@@ -780,7 +842,30 @@ namespace NshReader
             button.BackColor = palette.CardBackground;
             button.ForeColor = palette.TextPrimary;
             button.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            ApplyChoiceTheme(button);
             choiceControls.Add(button);
+        }
+
+        private void ApplyChoiceTheme(Control control)
+        {
+            ThemedCheckBox checkBox = control as ThemedCheckBox;
+            if (checkBox != null)
+            {
+                checkBox.DisabledTextColor = palette.ChoiceDisabledForeground;
+                checkBox.AccentColor = palette.AccentText;
+                checkBox.GlyphBackgroundColor = palette.InputBackground;
+                checkBox.GlyphBorderColor = palette.TextMuted;
+                checkBox.Invalidate();
+            }
+            ThemedRadioButton radioButton = control as ThemedRadioButton;
+            if (radioButton != null)
+            {
+                radioButton.DisabledTextColor = palette.ChoiceDisabledForeground;
+                radioButton.AccentColor = palette.AccentText;
+                radioButton.GlyphBackgroundColor = palette.InputBackground;
+                radioButton.GlyphBorderColor = palette.TextMuted;
+                radioButton.Invalidate();
+            }
         }
 
         private void StyleButton(Button button, bool primary)
@@ -886,6 +971,10 @@ namespace NshReader
                 themedCards[index].BackColor = palette.CardBackground;
                 themedCards[index].Invalidate();
             }
+            for (int index = 0; index < cardShells.Count; index++)
+            {
+                cardShells[index].BackColor = palette.CardBackground;
+            }
             for (int index = 0; index < sectionTitleLabels.Count; index++)
             {
                 sectionTitleLabels[index].BackColor = palette.CardHeaderBackground;
@@ -937,6 +1026,7 @@ namespace NshReader
             {
                 choiceControls[index].BackColor = palette.CardBackground;
                 choiceControls[index].ForeColor = palette.TextPrimary;
+                ApplyChoiceTheme(choiceControls[index]);
             }
             if (exampleRomsTextBox != null)
             {
@@ -969,7 +1059,7 @@ namespace NshReader
             }
             menuStrip1.BackColor = palette.MenuBackground;
             menuStrip1.ForeColor = palette.MenuForeground;
-            menuStrip1.Renderer = new ToolStripProfessionalRenderer(new ThemeColorTable(palette));
+            menuStrip1.Renderer = new ThemedMenuRenderer(new ThemeColorTable(palette), palette);
             ApplyMenuItems(menuStrip1.Items);
         }
 
