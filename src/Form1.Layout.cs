@@ -105,10 +105,10 @@ namespace NshReader
             p.SecondaryButtonBackground = Color.FromArgb(232, 239, 249);
             p.SecondaryButtonHover = Color.FromArgb(217, 229, 246);
             p.SecondaryButtonDisabledBackground = Color.FromArgb(239, 243, 248);
-            p.SecondaryButtonDisabledForeground = Color.FromArgb(148, 163, 184);
+            p.SecondaryButtonDisabledForeground = Color.FromArgb(120, 134, 153);
             p.SecondaryButtonDisabledBorder = Color.FromArgb(220, 227, 236);
             p.PrimaryDisabledBackground = Color.FromArgb(203, 213, 225);
-            p.PrimaryDisabledForeground = Color.FromArgb(86, 101, 120);
+            p.PrimaryDisabledForeground = Color.FromArgb(88, 104, 124);
             p.PrimaryDisabledBorder = Color.FromArgb(186, 198, 214);
             p.TextPrimary = Color.FromArgb(23, 34, 48);
             p.TextMuted = Color.FromArgb(88, 104, 124);
@@ -146,10 +146,10 @@ namespace NshReader
             p.SecondaryButtonBackground = Color.FromArgb(30, 47, 73);
             p.SecondaryButtonHover = Color.FromArgb(40, 62, 95);
             p.SecondaryButtonDisabledBackground = Color.FromArgb(24, 36, 56);
-            p.SecondaryButtonDisabledForeground = Color.FromArgb(96, 115, 142);
+            p.SecondaryButtonDisabledForeground = Color.FromArgb(160, 176, 198);
             p.SecondaryButtonDisabledBorder = Color.FromArgb(43, 61, 86);
             p.PrimaryDisabledBackground = Color.FromArgb(38, 54, 78);
-            p.PrimaryDisabledForeground = Color.FromArgb(105, 124, 150);
+            p.PrimaryDisabledForeground = Color.FromArgb(172, 188, 210);
             p.PrimaryDisabledBorder = Color.FromArgb(52, 71, 98);
             p.TextPrimary = Color.FromArgb(228, 236, 247);
             p.TextMuted = Color.FromArgb(149, 166, 190);
@@ -887,6 +887,20 @@ namespace NshReader
 
         private void ApplySecondaryButtonState(Button button)
         {
+            ThemedButton themed = button as ThemedButton;
+            if (themed != null)
+            {
+                themed.NormalBackColor = palette.SecondaryButtonBackground;
+                themed.HoverBackColor = palette.SecondaryButtonHover;
+                themed.PressedBackColor = palette.SecondaryButtonHover;
+                themed.BorderColor = palette.CardBorder;
+                themed.TextColor = palette.TextPrimary;
+                themed.DisabledBackColor = palette.SecondaryButtonDisabledBackground;
+                themed.DisabledTextColor = palette.SecondaryButtonDisabledForeground;
+                themed.DisabledBorderColor = palette.SecondaryButtonDisabledBorder;
+                themed.Invalidate();
+                return;
+            }
             if (button.Enabled)
             {
                 button.BackColor = palette.SecondaryButtonBackground;
@@ -905,6 +919,20 @@ namespace NshReader
 
         private void ApplyPrimaryButtonState(Button button)
         {
+            ThemedButton themed = button as ThemedButton;
+            if (themed != null)
+            {
+                themed.NormalBackColor = palette.PrimaryButtonBackground;
+                themed.HoverBackColor = palette.PrimaryButtonHover;
+                themed.PressedBackColor = palette.PrimaryButtonHover;
+                themed.BorderColor = palette.PrimaryButtonBackground;
+                themed.TextColor = Color.White;
+                themed.DisabledBackColor = palette.PrimaryDisabledBackground;
+                themed.DisabledTextColor = palette.PrimaryDisabledForeground;
+                themed.DisabledBorderColor = palette.PrimaryDisabledBorder;
+                themed.Invalidate();
+                return;
+            }
             if (button.Enabled)
             {
                 button.BackColor = palette.PrimaryButtonBackground;

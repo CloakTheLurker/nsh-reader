@@ -196,4 +196,121 @@ namespace NshReader
             Invalidate();
         }
     }
+
+    /// <summary>
+    /// Owner-painted button so disabled text remains readable in dark mode.
+    /// Standard WinForms disabled button text ignores ForeColor.
+    /// </summary>
+    public sealed class ThemedButton : Button
+    {
+        public Color NormalBackColor { get; set; }
+        public Color HoverBackColor { get; set; }
+        public Color PressedBackColor { get; set; }
+        public Color DisabledBackColor { get; set; }
+        public Color TextColor { get; set; }
+        public Color DisabledTextColor { get; set; }
+        public Color BorderColor { get; set; }
+        public Color DisabledBorderColor { get; set; }
+
+        private bool hovered;
+        private bool pressed;
+
+        public ThemedButton()
+        {
+            NormalBackColor = SystemColors.Control;
+            HoverBackColor = SystemColors.ControlLight;
+            PressedBackColor = SystemColors.ControlDark;
+            DisabledBackColor = SystemColors.Control;
+            TextColor = SystemColors.ControlText;
+            DisabledTextColor = SystemColors.GrayText;
+            BorderColor = SystemColors.ControlDark;
+            DisabledBorderColor = SystemColors.ControlDark;
+            SetStyle(
+                ControlStyles.UserPaint |
+                ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.OptimizedDoubleBuffer |
+                ControlStyles.ResizeRedraw,
+                true);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            Color backColor = Enabled
+                ? (pressed ? PressedBackColor : (hovered ? HoverBackColor : NormalBackColor))
+                : DisabledBackColor;
+            Color borderColor = Enabled ? BorderColor : DisabledBorderColor;
+            Color textColor = Enabled ? TextColor : DisabledTextColor;
+
+            using (SolidBrush fill = new SolidBrush(backColor))
+            {
+                g.FillRectangle(fill, ClientRectangle);
+            }
+            using (Pen border = new Pen(borderColor, 1F))
+            {
+                g.DrawRectangle(border, 0, 0, ClientSize.Width - 1, ClientSize.Height - 1);
+            }
+            TextRenderer.DrawText(
+                g,
+                Text,
+                Font,
+                ClientRectangle,
+                textColor,
+                backColor,
+                TextFormatFlags.HorizontalCenter |
+                TextFormatFlags.VerticalCenter |
+                TextFormatFlags.EndEllipsis |
+                TextFormatFlags.NoPrefix |
+                TextFormatFlags.SingleLine);
+
+            if (Focused && ShowFocusCues)
+            {
+                Rectangle focus = new Rectangle(4, 4, Math.Max(0, ClientSize.Width - 8), Math.Max(0, ClientSize.Height - 8));
+                ControlPaint.DrawFocusRectangle(g, focus, textColor, backColor);
+            }
+        }
+
+        protected override void OnMouseEnter(EventArgs e)
+        {
+            base.OnMouseEnter(e);
+            hovered = true;
+            Invalidate();
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            hovered = false;
+            pressed = false;
+            Invalidate();
+        }
+
+        protected override void OnMouseDown(MouseEventArgs mevent)
+        {
+            base.OnMouseDown(mevent);
+            if (mevent.Button == MouseButtons.Left)
+            {
+                pressed = true;
+                Invalidate();
+            }
+        }
+
+        protected override void OnMouseUp(MouseEventArgs mevent)
+        {
+            base.OnMouseUp(mevent);
+            pressed = false;
+            Invalidate();
+        }
+
+        protected override void OnEnabledChanged(EventArgs e)
+        {
+            base.OnEnabledChanged(e);
+            if (!Enabled)
+            {
+                hovered = false;
+                pressed = false;
+            }
+            Invalidate();
+        }
+    }
 }

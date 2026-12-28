@@ -46,9 +46,9 @@
             this.hexTextBox = new System.Windows.Forms.TextBox();
             this.statusLabel = new System.Windows.Forms.Label();
             this.outputCHRPRGCheckBox = new NshReader.ThemedCheckBox();
-            this.prepRomButton = new System.Windows.Forms.Button();
+            this.prepRomButton = new NshReader.ThemedButton();
             this.mapperTextBox = new System.Windows.Forms.TextBox();
-            this.analyzeRomButton = new System.Windows.Forms.Button();
+            this.analyzeRomButton = new NshReader.ThemedButton();
             this.editRomGroupBox = new System.Windows.Forms.GroupBox();
             this.eightKBSplitPrgChrRadioButton = new NshReader.ThemedRadioButton();
             this.chrSizeSplitLabel = new System.Windows.Forms.Label();
@@ -61,7 +61,7 @@
             this.mapperToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.batteryTextBox = new System.Windows.Forms.TextBox();
             this.textBoxFourScreenMode = new System.Windows.Forms.TextBox();
-            this.cleanRomButton = new System.Windows.Forms.Button();
+            this.cleanRomButton = new NshReader.ThemedButton();
             this.cleanRomLabel = new System.Windows.Forms.Label();
             this.mirroringTextBox = new System.Windows.Forms.TextBox();
             this.mirroringLabel = new System.Windows.Forms.Label();
@@ -73,7 +73,7 @@
             this.trainerTextBox = new System.Windows.Forms.TextBox();
             this.batteryLabel = new System.Windows.Forms.Label();
             this.exampleRomsTextBox = new System.Windows.Forms.TextBox();
-            this.loadROMButton = new System.Windows.Forms.Button();
+            this.loadROMButton = new NshReader.ThemedButton();
             this.romPathGroupBox = new System.Windows.Forms.GroupBox();
             this.romNameTextBox = new System.Windows.Forms.TextBox();
             this.romNameLabel = new System.Windows.Forms.Label();
@@ -939,13 +939,13 @@
         private System.Windows.Forms.TextBox hexTextBox;
         private System.Windows.Forms.Label statusLabel;
         private NshReader.ThemedCheckBox outputCHRPRGCheckBox;
-        private System.Windows.Forms.Button prepRomButton;
+        private NshReader.ThemedButton prepRomButton;
         private System.Windows.Forms.TextBox mapperTextBox;
-        private System.Windows.Forms.Button analyzeRomButton;
+        private NshReader.ThemedButton analyzeRomButton;
         private System.Windows.Forms.GroupBox editRomGroupBox;
         private System.Windows.Forms.Label mapperLabel;
         private System.Windows.Forms.ToolTip mapperToolTip;
-        private System.Windows.Forms.Button cleanRomButton;
+        private NshReader.ThemedButton cleanRomButton;
         private System.Windows.Forms.Label cleanRomLabel;
         private System.Windows.Forms.TextBox mirroringTextBox;
         private System.Windows.Forms.Label mirroringLabel;
@@ -966,7 +966,7 @@
         private System.Windows.Forms.Label prgSizeSplitLabel;
         private System.Windows.Forms.ToolStripMenuItem analyzeRomToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem copyToolStripMenuItem;
-        private System.Windows.Forms.Button loadROMButton;
+        private NshReader.ThemedButton loadROMButton;
         private System.Windows.Forms.GroupBox romPathGroupBox;
         private System.Windows.Forms.TextBox romNameTextBox;
         private System.Windows.Forms.Label romNameLabel;
