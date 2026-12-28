@@ -21,6 +21,9 @@ Header) version 1 and version 2 images.
   mapper/board, PRG/CHR/header sizes and error details in a clear grid.
   Double-click a row (or use **Open in Inspector**) to load it into the
   Inspector tab.
+- **Inspector tab:** file/header details and a larger NSH summary view.
+- **EPROM Burning tab:** header stripping and PRG/CHR split controls for
+  preparing valid NSH v1 or iNES cartridges.
 - Parse and validate the 32-byte NSH version 1 cartridge header and the 48-byte
   NSH version 2 standalone system header.
 - Resolve NSH lane/board keys against the embedded NSH registry.

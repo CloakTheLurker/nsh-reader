@@ -84,9 +84,11 @@ namespace NshReader
         private Panel tabContentHost;
         private ThemedTabButton inspectorTabButton;
         private ThemedTabButton libraryTabButton;
+        private ThemedTabButton epromTabButton;
         private Panel inspectorTabPage;
         private Panel libraryTabPage;
-        private bool libraryTabSelected;
+        private Panel epromTabPage;
+        private int selectedTabIndex;
         private Label appTitleLabel;
         private Label summarySectionTitle;
         private Label detailsSectionTitle;
@@ -384,7 +386,7 @@ namespace NshReader
             SetHeaderButtonPositions();
             this.Load += delegate(object sender, EventArgs e)
             {
-                if (!libraryTabSelected && splitContainer != null)
+                if (selectedTabIndex == 1 && splitContainer != null)
                 {
                     try { splitContainer.SplitterDistance = 350; }
                     catch { }
@@ -393,7 +395,7 @@ namespace NshReader
             };
             this.Shown += delegate(object sender, EventArgs e)
             {
-                if (!libraryTabSelected && splitContainer != null)
+                if (selectedTabIndex == 1 && splitContainer != null)
                 {
                     try { splitContainer.SplitterDistance = 350; }
                     catch { }
@@ -435,7 +437,7 @@ namespace NshReader
             inspectorTabButton.Size = new Size(142, 32);
             inspectorTabButton.Click += delegate(object sender, EventArgs e)
             {
-                SelectMainTab(false);
+                SelectMainTab(1);
             };
 
             libraryTabButton = new ThemedTabButton();
@@ -444,11 +446,21 @@ namespace NshReader
             libraryTabButton.Size = new Size(142, 32);
             libraryTabButton.Click += delegate(object sender, EventArgs e)
             {
-                SelectMainTab(true);
+                SelectMainTab(0);
+            };
+
+            epromTabButton = new ThemedTabButton();
+            epromTabButton.Text = "EPROM Burning";
+            epromTabButton.Location = new Point(298, 4);
+            epromTabButton.Size = new Size(160, 32);
+            epromTabButton.Click += delegate(object sender, EventArgs e)
+            {
+                SelectMainTab(2);
             };
 
             tabStrip.Controls.Add(libraryTabButton);
             tabStrip.Controls.Add(inspectorTabButton);
+            tabStrip.Controls.Add(epromTabButton);
 
             tabContentHost = new Panel();
             tabContentHost.Dock = DockStyle.Fill;
@@ -468,26 +480,36 @@ namespace NshReader
             libraryTabPage.Padding = new Padding(0);
             BuildLibraryPanel(libraryTabPage);
 
+            epromTabPage = new Panel();
+            epromTabPage.Dock = DockStyle.Fill;
+            epromTabPage.BackColor = palette.AppBackground;
+            epromTabPage.Padding = new Padding(0);
+            BuildEpromTab(epromTabPage);
+
+            tabContentHost.Controls.Add(epromTabPage);
             tabContentHost.Controls.Add(inspectorTabPage);
             tabContentHost.Controls.Add(libraryTabPage);
             tabsRoot.Controls.Add(tabStrip, 0, 0);
             tabsRoot.Controls.Add(tabContentHost, 0, 1);
-            libraryTabSelected = true;
-            SelectMainTab(true);
+            SelectMainTab(0);
         }
 
-        private void SelectMainTab(bool library)
+        private void SelectMainTab(int tabIndex)
         {
-            libraryTabSelected = library;
-            if (inspectorTabPage != null)
-            {
-                inspectorTabPage.Visible = !library;
-            }
+            selectedTabIndex = tabIndex;
             if (libraryTabPage != null)
             {
-                libraryTabPage.Visible = library;
+                libraryTabPage.Visible = tabIndex == 0;
             }
-            if (!library && splitContainer != null)
+            if (inspectorTabPage != null)
+            {
+                inspectorTabPage.Visible = tabIndex == 1;
+            }
+            if (epromTabPage != null)
+            {
+                epromTabPage.Visible = tabIndex == 2;
+            }
+            if (tabIndex == 1 && splitContainer != null)
             {
                 splitContainer.PerformLayout();
                 try
@@ -504,7 +526,7 @@ namespace NshReader
 
         private void SelectInspectorTab()
         {
-            SelectMainTab(false);
+            SelectMainTab(1);
         }
 
         private void ApplyTabStripTheme()
@@ -530,8 +552,13 @@ namespace NshReader
             {
                 libraryTabPage.BackColor = palette.AppBackground;
             }
-            ApplyTabButtonTheme(inspectorTabButton, !libraryTabSelected);
-            ApplyTabButtonTheme(libraryTabButton, libraryTabSelected);
+            if (epromTabPage != null)
+            {
+                epromTabPage.BackColor = palette.AppBackground;
+            }
+            ApplyTabButtonTheme(inspectorTabButton, selectedTabIndex == 1);
+            ApplyTabButtonTheme(libraryTabButton, selectedTabIndex == 0);
+            ApplyTabButtonTheme(epromTabButton, selectedTabIndex == 2);
         }
 
         private void ApplyTabButtonTheme(ThemedTabButton button, bool selected)
@@ -645,68 +672,71 @@ namespace NshReader
             ApplySecondaryButtonState(cleanRomButton);
             headerBody.Controls.Add(cleanRomButton);
             left.Controls.Add(headerCard);
+        }
 
+        private void BuildEpromTab(Panel page)
+        {
             Label prepTitle;
             Panel prepBody;
-            Panel prepCard = CreateCard("PREP FOR EPROM BURNING", 274, out prepTitle, out prepBody);
-            prepCard.Location = new Point(10, 276);
-            prepCard.Size = new Size(316, 274);
+            Panel prepCard = CreateCard("PREP FOR EPROM BURNING", 280, out prepTitle, out prepBody);
+            prepCard.Location = new Point(10, 10);
+            prepCard.Size = new Size(380, 280);
             prepCard.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 
             StyleCheckBox(remove16byteHeaderCheckBox);
-            remove16byteHeaderCheckBox.Location = new Point(4, 4);
+            remove16byteHeaderCheckBox.Location = new Point(14, 6);
             remove16byteHeaderCheckBox.AutoSize = false;
-            remove16byteHeaderCheckBox.Size = new Size(298, 20);
+            remove16byteHeaderCheckBox.Size = new Size(330, 20);
             remove16byteHeaderCheckBox.Text = "Remove 16 Byte Nes Header";
             prepBody.Controls.Add(remove16byteHeaderCheckBox);
 
             StyleCheckBox(outputCHRPRGCheckBox);
-            outputCHRPRGCheckBox.Location = new Point(22, 28);
+            outputCHRPRGCheckBox.Location = new Point(32, 30);
             outputCHRPRGCheckBox.AutoSize = false;
-            outputCHRPRGCheckBox.Size = new Size(276, 20);
+            outputCHRPRGCheckBox.Size = new Size(304, 20);
             outputCHRPRGCheckBox.Text = "Output CHR / PRG";
             prepBody.Controls.Add(outputCHRPRGCheckBox);
 
             StyleRadio(autoSplitChrPrgRadioButton);
-            autoSplitChrPrgRadioButton.Location = new Point(34, 54);
+            autoSplitChrPrgRadioButton.Location = new Point(46, 56);
             autoSplitChrPrgRadioButton.AutoSize = false;
-            autoSplitChrPrgRadioButton.Size = new Size(264, 20);
+            autoSplitChrPrgRadioButton.Size = new Size(296, 20);
             autoSplitChrPrgRadioButton.Text = "Auto Split CHR / PRG";
             prepBody.Controls.Add(autoSplitChrPrgRadioButton);
 
             StyleRadio(manualSplitPrgChrRadioButton);
-            manualSplitPrgChrRadioButton.Location = new Point(34, 80);
+            manualSplitPrgChrRadioButton.Location = new Point(46, 82);
             manualSplitPrgChrRadioButton.AutoSize = false;
-            manualSplitPrgChrRadioButton.Size = new Size(264, 20);
+            manualSplitPrgChrRadioButton.Size = new Size(296, 20);
             manualSplitPrgChrRadioButton.Text = "Manual Split CHR / PRG";
             prepBody.Controls.Add(manualSplitPrgChrRadioButton);
 
             StyleRadio(eightKBSplitPrgChrRadioButton);
-            eightKBSplitPrgChrRadioButton.Location = new Point(34, 106);
+            eightKBSplitPrgChrRadioButton.Location = new Point(46, 108);
             eightKBSplitPrgChrRadioButton.AutoSize = false;
-            eightKBSplitPrgChrRadioButton.Size = new Size(264, 20);
+            eightKBSplitPrgChrRadioButton.Size = new Size(296, 20);
             eightKBSplitPrgChrRadioButton.Text = "8KB Chunks (Vs. Hardware)";
             prepBody.Controls.Add(eightKBSplitPrgChrRadioButton);
 
             StyleSmallLabel(prgSizeSplitLabel);
             prgSizeSplitLabel.Text = "PRG ROM:";
-            prgSizeSplitLabel.Location = new Point(12, 137);
+            prgSizeSplitLabel.Location = new Point(14, 143);
             prgSizeSplitLabel.Size = new Size(88, 20);
             prepBody.Controls.Add(prgSizeSplitLabel);
 
             StyleSplitTextBox(prgSizeSplitTextBox);
-            prgSizeSplitTextBox.Location = new Point(202, 134);
+            prgSizeSplitTextBox.Location = new Point(266, 140);
             prgSizeSplitTextBox.Size = new Size(96, 22);
             prepBody.Controls.Add(prgSizeSplitTextBox);
 
             StyleSmallLabel(chrSizeSplitLabel);
             chrSizeSplitLabel.Text = "CHR ROM:";
-            chrSizeSplitLabel.Location = new Point(12, 163);
+            chrSizeSplitLabel.Location = new Point(14, 169);
             chrSizeSplitLabel.Size = new Size(88, 20);
             prepBody.Controls.Add(chrSizeSplitLabel);
 
             StyleSplitTextBox(chrSizeSplitTextBox);
-            chrSizeSplitTextBox.Location = new Point(202, 160);
+            chrSizeSplitTextBox.Location = new Point(266, 166);
             chrSizeSplitTextBox.Size = new Size(96, 22);
             prepBody.Controls.Add(chrSizeSplitTextBox);
 
@@ -716,11 +746,11 @@ namespace NshReader
                 ApplyPrimaryButtonState(prepRomButton);
             };
             prepRomButton.Text = "Prep ROM";
-            prepRomButton.Location = new Point(12, 206);
-            prepRomButton.Size = new Size(290, 32);
+            prepRomButton.Location = new Point(14, 212);
+            prepRomButton.Size = new Size(348, 36);
             ApplyPrimaryButtonState(prepRomButton);
             prepBody.Controls.Add(prepRomButton);
-            left.Controls.Add(prepCard);
+            page.Controls.Add(prepCard);
         }
 
         private void BuildRightPanel()
@@ -817,7 +847,7 @@ namespace NshReader
             exampleRomsTextBox.Dock = DockStyle.Fill;
             exampleRomsTextBox.Margin = new Padding(0);
             exampleRomsTextBox.BackColor = palette.FieldBackground;
-            exampleRomsTextBox.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            exampleRomsTextBox.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
             exampleRomsTextBox.Text = "Load an iNES, NES 2.0 or NSH ROM to inspect its header.";
             summaryHost.Controls.Add(exampleRomsTextBox);
             summaryBody.Controls.Add(summaryHost);

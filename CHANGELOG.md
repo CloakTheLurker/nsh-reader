@@ -27,8 +27,10 @@
 - Fixed library grid information disappearing on hover by replacing the
   owner-drawn list with a themed grid control.
 - Removed the program subtitle from the main window header.
-- Updated the About dialog text with the project description, repository link
-  and license details.
+- Updated the About dialog to show its text as a plain label rather than in a
+  text box, with the project description, repository link and license details.
+- Moved the EPROM burning/prep controls into their own **EPROM Burning** tab.
+- Increased the NSH summary font size for readability.
 - Added a dark mode option under View > Dark Mode (`Ctrl+Shift+D`), with
   the selected theme remembered between sessions.
 - Fixed dark mode contrast for disabled checkbox, radio and button labels,
