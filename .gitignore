@@ -45,3 +45,8 @@ $RECYCLE.BIN/
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Test and script build scratch
+__pycache__/
+tests/NshTests/bin/
+tests/NshTests/obj/

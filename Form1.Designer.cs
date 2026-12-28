@@ -902,7 +902,7 @@
             this.MainMenuStrip = this.menuStrip1;
             this.MaximizeBox = false;
             this.Name = "mainForm";
-            this.Text = "NES Mapper Reader / ROM Fixer / ROM Splitter v2.0";
+            this.Text = "NES Mapper Reader / ROM Fixer / ROM Splitter v2.1 (NSH)";
             this.Load += new System.EventHandler(this.mainForm_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();

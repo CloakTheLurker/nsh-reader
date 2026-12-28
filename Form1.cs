@@ -26,6 +26,8 @@ namespace nesmapperprogram
         string openFlagString;
         string filename;
         string path;
+        bool isNshFile = false;
+        NshValidationResult currentNsh = null;
 
         private static readonly Dictionary<char, string> hexCharacterToBinary = new Dictionary<char, string> {
             { '0', "0000" },
@@ -72,7 +74,7 @@ namespace nesmapperprogram
             {
                 OpenFileDialog ofd = new OpenFileDialog();
                 ofd.Title = "Open file...";
-                ofd.Filter = "NES files (*.nes)|*.nes|BIN files(*.bin)|*.bin|All files (*.*)|*.*";
+                ofd.Filter = "NES / NSH files (*.nes;*.nsh)|*.nes;*.nsh|NES files (*.nes)|*.nes|NSH files (*.nsh)|*.nsh|BIN files(*.bin)|*.bin|All files (*.*)|*.*";
                 ofd.Multiselect = false;
                  
                 if (ofd.ShowDialog() == DialogResult.OK)
@@ -214,6 +216,12 @@ namespace nesmapperprogram
 
         private void prepRomButton_Click(object sender, EventArgs e)
         {
+            if (isNshFile)
+            {
+                prepNshRom();
+                return;
+            }
+
             // TODO: Convert to "using" for the streams
 
             if (remove16byteHeaderCheckBox.Checked)
@@ -631,6 +639,429 @@ namespace nesmapperprogram
             analyzeRom();
         }
 
+        private bool currentFileHasNshMagic()
+        {
+            if (string.IsNullOrEmpty(path) || !File.Exists(path))
+            {
+                return false;
+            }
+            try
+            {
+                using (FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+                {
+                    byte[] magic = new byte[4];
+                    int read = stream.Read(magic, 0, magic.Length);
+                    return read == magic.Length && NshFormat.HasMagic(magic);
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private void clearNes20Fields()
+        {
+            submapperTextBox.Text = "";
+            submapperInfoTextBox.Text = "";
+            planeTextBox.Text = "";
+            prgExtendedTextBox.Text = "";
+            chrExtendedTextBox.Text = "";
+            prgRAMTextBox.Text = "";
+            batteryBackedPRGRAMTextBox.Text = "";
+            chrRAMTextBox.Text = "";
+            batteryBackedCHRRAMTextBox.Text = "";
+            tvSystemTextBox.Text = "";
+            vsPPUTextBox.Text = "";
+            vsModeTextBox.Text = "";
+        }
+
+        private void analyzeNshFile(NshValidationResult result)
+        {
+            isNshFile = true;
+            currentNsh = result;
+            prgSizeSplitTextBox.MaxLength = 12;
+            chrSizeSplitTextBox.MaxLength = 12;
+
+            exampleRomsGroupBox.Text = "NSH Summary";
+            exampleRomsTextBox.ScrollBars = ScrollBars.Vertical;
+            exampleRomsTextBox.Text = NshFormatValidator.BuildSummary(result);
+
+            nes20GroupBox.Text = "NSH Header Details";
+            subMapperLabel.Text = "Variant:";
+            planeLabel.Text = "Old Format:";
+            prgExtendedLabel.Text = "PRG (Exact):";
+            chrExtendedLabel.Text = "CHR (Exact):";
+            clearNes20Fields();
+
+            NshHeader header = result.Header;
+            if (header == null)
+            {
+                mapperTextBox.Text = "NSH header could not be parsed";
+                mirroringTextBox.Text = "";
+                prgSizeTextBox.Text = "";
+                chrSizeTextBox.Text = "";
+                trainerTextBox.Text = "";
+                batteryTextBox.Text = "";
+                textBoxFourScreenMode.Text = "";
+                textBoxVSUnisystem.Text = "";
+                textBoxPlayChoice10.Text = "";
+                prgSizeSplitTextBox.Text = "";
+                chrSizeSplitTextBox.Text = "";
+                remove16byteHeaderCheckBox.Text = "Remove NSH Header";
+                remove16byteHeaderCheckBox.Enabled = false;
+                remove16byteHeaderCheckBox.Checked = false;
+                cleanRomButton.Enabled = false;
+                cleanRomLabel.Text = "NSH header is malformed.";
+                return;
+            }
+
+            string boardText;
+            if (result.Entry != null)
+            {
+                boardText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "NSH lane {0} - {1} (id 0x{2:X4}, variant {3})",
+                    header.Status,
+                    result.Entry.Name,
+                    header.MapperId,
+                    header.Variant);
+                submapperInfoTextBox.Text = result.Entry.Name;
+            }
+            else if (header.Version == NshFormat.Version1 && header.Status == 7)
+            {
+                boardText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "NSH legacy escape - mapper {0}.{1}",
+                    header.MapperId,
+                    header.Variant);
+                submapperInfoTextBox.Text = "Legacy escape";
+            }
+            else
+            {
+                boardText = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "NSH lane {0} - unknown board (id 0x{1:X4}, variant {2})",
+                    header.Status,
+                    header.MapperId,
+                    header.Variant);
+                submapperInfoTextBox.Text = "Unknown registry key";
+            }
+            mapperTextBox.Text = boardText;
+
+            string mirroringText;
+            if ((header.CartFlags & NshFormat.CartMirroring) == 0)
+            {
+                mirroringText = "Vertical arrangement / mapper-controlled";
+            }
+            else
+            {
+                mirroringText = "Horizontal arrangement";
+            }
+            if (header.HasHardwiredMirroring)
+            {
+                mirroringText += ", hardwired";
+            }
+            mirroringTextBox.Text = mirroringText;
+
+            prgSizeTextBox.Text = NshFormat.FormatBytes(header.PrgRomSize);
+            chrSizeTextBox.Text = NshFormat.FormatBytes(header.ChrRomSize);
+            trainerTextBox.Text = header.HasTrainer ? "YES" : "NO";
+            batteryTextBox.Text = header.HasBattery ? "YES" : "NO";
+            textBoxFourScreenMode.Text = header.HasFourScreen ? "YES" : "NO";
+            textBoxVSUnisystem.Text = header.ConsoleType == 1 ? "YES" : "NO";
+            textBoxPlayChoice10.Text = header.ConsoleType == 2 ? "YES" : "NO";
+
+            if (header.Version == NshFormat.Version1)
+            {
+                prgSizeSplitTextBox.Text = header.PrgRomSize.ToString(CultureInfo.InvariantCulture);
+                chrSizeSplitTextBox.Text = header.ChrRomSize.ToString(CultureInfo.InvariantCulture);
+            }
+            else
+            {
+                prgSizeSplitTextBox.Text = "";
+                chrSizeSplitTextBox.Text = "";
+            }
+
+            submapperTextBox.Text = header.Variant.ToString(CultureInfo.InvariantCulture);
+            planeTextBox.Text = NshFormat.OldFormatName(header.OldFormat);
+            prgExtendedTextBox.Text = header.PrgRomSize.ToString(CultureInfo.InvariantCulture);
+            chrExtendedTextBox.Text = header.ChrRomSize.ToString(CultureInfo.InvariantCulture);
+            prgRAMTextBox.Text = NshFormat.DecodeRamSize(header.PrgRamSizes & 0x0F).ToString(CultureInfo.InvariantCulture);
+            batteryBackedPRGRAMTextBox.Text = NshFormat.DecodeRamSize((header.PrgRamSizes >> 4) & 0x0F).ToString(CultureInfo.InvariantCulture);
+            chrRAMTextBox.Text = NshFormat.DecodeRamSize(header.ChrRamSizes & 0x0F).ToString(CultureInfo.InvariantCulture);
+            batteryBackedCHRRAMTextBox.Text = NshFormat.DecodeRamSize((header.ChrRamSizes >> 4) & 0x0F).ToString(CultureInfo.InvariantCulture);
+            if (header.Timing == 0)
+            {
+                tvSystemTextBox.Text = "NTSC";
+            }
+            else if (header.Timing == 1)
+            {
+                tvSystemTextBox.Text = "PAL";
+            }
+            else if (header.Timing == 2)
+            {
+                tvSystemTextBox.Text = "NTSC/PAL";
+            }
+            else if (header.Timing == 3)
+            {
+                tvSystemTextBox.Text = "Dendy";
+            }
+            else
+            {
+                tvSystemTextBox.Text = "Invalid";
+            }
+            vsPPUTextBox.Text = NshFormatValidator.BuildVsPpuText(header.ConsoleType, header.ConsoleFlags);
+            vsModeTextBox.Text = NshFormatValidator.BuildVsModeText(header.ConsoleType, header.ConsoleFlags);
+
+            if (result.CanPrepCartridge)
+            {
+                remove16byteHeaderCheckBox.Text = "Remove 32 Byte NSH Header";
+                remove16byteHeaderCheckBox.Enabled = true;
+                cleanRomButton.Enabled = false;
+                cleanRomLabel.Text = "NSH header is read-only.";
+            }
+            else
+            {
+                remove16byteHeaderCheckBox.Enabled = false;
+                remove16byteHeaderCheckBox.Checked = false;
+                cleanRomButton.Enabled = false;
+                if (header.Version == NshFormat.Version2)
+                {
+                    remove16byteHeaderCheckBox.Text = "NSH v2 system image (no EPROM split)";
+                    cleanRomLabel.Text = "NSH v2 is read-only.";
+                }
+                else
+                {
+                    remove16byteHeaderCheckBox.Text = "Remove NSH Header";
+                    cleanRomLabel.Text = "Fix NSH errors first.";
+                }
+            }
+        }
+
+        private void resetNshViewForInes()
+        {
+            isNshFile = false;
+            currentNsh = null;
+            exampleRomsGroupBox.Text = "Example ROMs";
+            exampleRomsTextBox.ScrollBars = ScrollBars.None;
+            nes20GroupBox.Text = "NES 2.0";
+            subMapperLabel.Text = "Submapper:";
+            planeLabel.Text = "Plane:";
+            prgExtendedLabel.Text = "PRG (Extended):";
+            chrExtendedLabel.Text = "CHR (Extended):";
+            remove16byteHeaderCheckBox.Text = "Remove 16 Byte Nes Header";
+            cleanRomLabel.Text = "Clean Rom Bytes 7 through 15:";
+            cleanRomButton.Enabled = true;
+            clearNes20Fields();
+        }
+
+        private char getCharForVsUnisystemPRGNamingLong(long prgSize)
+        {
+            char c = 'a';
+            if (prgSize == 16384)
+            {
+                c = 'b';
+            }
+            else if (prgSize == 24576)
+            {
+                c = 'c';
+            }
+            else if (prgSize >= 32768)
+            {
+                c = 'd';
+            }
+            return c;
+        }
+
+        private void prepNshRom()
+        {
+            if (!remove16byteHeaderCheckBox.Checked)
+            {
+                return;
+            }
+            NshValidationResult result = currentNsh;
+            if (result == null || !result.CanPrepCartridge)
+            {
+                MessageBox.Show(
+                    "This NSH file cannot be prepared. Only structurally valid version 1 NSH cartridges can be split.",
+                    "Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            NshHeader header = result.Header;
+            bool errorHandler = false;
+            bool wasPRGRipped = false;
+            bool wasCHRRipped = false;
+            bool was8KBPRGChunked = false;
+            bool was8KBCHRChunked = false;
+
+            try
+            {
+                NshFileTools.StripHeader(path, path + ".bin", header.HeaderSize);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to remove the NSH header:\r\n" + ex.Message,
+                    "Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                errorHandler = true;
+            }
+
+            if (!errorHandler && outputCHRPRGCheckBox.Checked)
+            {
+                long prgSize;
+                long chrSize;
+                if (!long.TryParse(prgSizeSplitTextBox.Text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out prgSize) ||
+                    !long.TryParse(chrSizeSplitTextBox.Text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out chrSize) ||
+                    prgSize < 0 ||
+                    chrSize < 0)
+                {
+                    MessageBox.Show(
+                        "PRG or CHR value was invalid.",
+                        "Failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    errorHandler = true;
+                }
+                else
+                {
+                    long prgStart = result.PrgOffset;
+                    long chrStart = prgStart + prgSize;
+
+                    if (eightKBSplitPrgChrRadioButton.Checked)
+                    {
+                        if (prgSize > 32768 || chrSize > 16384)
+                        {
+                            StringBuilder warning = new StringBuilder();
+                            warning.Append("Vs. Unisystem are meant to use up to four 8K PRG ROMs and up to two 8K CHR ROMs.\r\n\r\n");
+                            warning.Append("Warning:\r\n\r\n");
+                            if (prgSize > 32768)
+                            {
+                                warning.Append("PRG size exceeds the maximum size for a Vs. Unisystem without a daughter board.\r\n");
+                                warning.Append("Only the first four 8K chunks will be extracted.\r\n\r\n");
+                            }
+                            if (chrSize > 16384)
+                            {
+                                warning.Append("CHR size exceeds the maximum size for a Vs. Unisystem without a daughter board.\r\n");
+                                warning.Append("Only the first two 8K chunks will be extracted.\r\n\r\n");
+                            }
+                            MessageBox.Show(warning.ToString(), "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+
+                        try
+                        {
+                            if (prgSize > 0)
+                            {
+                                long totalPrg = Math.Min(prgSize, 32768L);
+                                int chunks = (int)((totalPrg + 8191L) / 8192L);
+                                char c = getCharForVsUnisystemPRGNamingLong(prgSize);
+                                long consumed = 0;
+                                for (int chunk = 0; chunk < chunks; chunk++)
+                                {
+                                    long chunkLength = Math.Min(8192L, totalPrg - consumed);
+                                    NshFileTools.CopyRangeToTwoFiles(
+                                        path,
+                                        prgStart + consumed,
+                                        chunkLength,
+                                        path + ".prg.1" + c + ".bin",
+                                        path + ".prg.6" + c + ".bin");
+                                    consumed += chunkLength;
+                                    c--;
+                                }
+                                was8KBPRGChunked = true;
+                            }
+                            if (chrSize > 0)
+                            {
+                                long totalChr = Math.Min(chrSize, 16384L);
+                                int chunks = (int)((totalChr + 8191L) / 8192L);
+                                char c = 'b';
+                                long consumed = 0;
+                                for (int chunk = 0; chunk < chunks; chunk++)
+                                {
+                                    long chunkLength = Math.Min(8192L, totalChr - consumed);
+                                    NshFileTools.CopyRangeToTwoFiles(
+                                        path,
+                                        chrStart + consumed,
+                                        chunkLength,
+                                        path + ".chr.2" + c + ".bin",
+                                        path + ".chr.8" + c + ".bin");
+                                    consumed += chunkLength;
+                                    c--;
+                                }
+                                was8KBCHRChunked = true;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show(
+                                "The NSH ROM did not split correctly (incorrect PRG/CHR size?):\r\n" + ex.Message,
+                                "Failed",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                            errorHandler = true;
+                        }
+                    }
+                    else
+                    {
+                        try
+                        {
+                            if (prgSize > 0)
+                            {
+                                NshFileTools.CopyRange(path, prgStart, prgSize, path + ".prg.bin");
+                                wasPRGRipped = true;
+                            }
+                            if (chrSize > 0)
+                            {
+                                NshFileTools.CopyRange(path, chrStart, chrSize, path + ".chr.bin");
+                                wasCHRRipped = true;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show(
+                                "The NSH ROM did not split correctly (incorrect PRG/CHR size?):\r\n" + ex.Message,
+                                "Failed",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                            errorHandler = true;
+                        }
+                    }
+                }
+            }
+
+            if (!errorHandler)
+            {
+                StringBuilder message = new StringBuilder();
+                message.Append("Un-headered ROM saved as: " + filename + ".bin\r\n");
+                if (wasPRGRipped)
+                {
+                    message.Append("\r\nPRG Bin saved as: " + filename + ".prg.bin\r\n");
+                }
+                if (wasCHRRipped)
+                {
+                    message.Append("\r\nCHR Bin saved as: " + filename + ".chr.bin\r\n");
+                }
+                if (was8KBPRGChunked)
+                {
+                    message.Append("\r\nVs. Unisystem PRG Bins saved as:\r\n" + filename + ".prg.1a.bin, .prg.1b.bin, .prg.1c.bin, ...\r\n" + filename + ".prg.6a.bin, .prg.6b.bin, .prg.6c.bin, ...\r\n");
+                }
+                if (was8KBCHRChunked)
+                {
+                    message.Append("\r\nVs. Unisystem CHR Bins saved as:\r\n" + filename + ".chr.2a.bin, .chr.2b.bin, .chr.2c.bin, ...\r\n" + filename + ".chr.8a.bin, .chr.8b.bin, .chr.8c.bin, ...\r\n");
+                }
+                MessageBox.Show(
+                    "Operation Successfully Completed!\r\n\r\n" + message.ToString(),
+                    "Success!",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+        }
+
         private char getCharForVsUnisystemPRGNaming(int prgSize)
         {
             // 8kb/8kb
@@ -682,6 +1113,13 @@ namespace nesmapperprogram
 
         private void analyzeRom()
         {
+            if (currentFileHasNshMagic())
+            {
+                analyzeNshFile(NshFormatValidator.AnalyzeFile(path));
+                return;
+            }
+            resetNshViewForInes();
+
             #region variables
             bool nes20Supported = false;
 
@@ -3066,6 +3504,15 @@ namespace nesmapperprogram
 
         private void cleanRomButton_Click(object sender, EventArgs e)
         {
+            if (isNshFile)
+            {
+                MessageBox.Show(
+                    "NSH headers are read-only in this utility and cannot be cleaned.",
+                    "Not Supported",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
             try
             {
                 string s = "\0\0\0\0\0\0\0\0\0";
