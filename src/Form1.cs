@@ -10,8 +10,9 @@ using System.IO;
 using System.Globalization;
 using System.Collections.Generic;
 
-// NES ROM UTILITY 2.0
-// Programmed by: Shawn M. Crawford
+// NSH READER
+// Original NES ROM UTILITY by: Shawn M. Crawford
+// NSH Reader fork and NSH support by: CloakTheLurker
 
 namespace NshReader
 {
@@ -20,6 +21,7 @@ namespace NshReader
         public mainForm()
         {
             InitializeComponent();
+            BuildRomVaultLayout();
         }
 
         #region global variables
@@ -683,11 +685,33 @@ namespace NshReader
             prgSizeSplitTextBox.MaxLength = 12;
             chrSizeSplitTextBox.MaxLength = 12;
 
-            exampleRomsGroupBox.Text = "NSH Summary";
+            summarySectionTitle.Text = "NSH SUMMARY";
             exampleRomsTextBox.ScrollBars = ScrollBars.Vertical;
             exampleRomsTextBox.Text = NshFormatValidator.BuildSummary(result);
+            if (result.Errors.Count > 0 || result.Warnings.Count > 0)
+            {
+                exampleRomsTextBox.SelectionStart = exampleRomsTextBox.TextLength;
+                exampleRomsTextBox.ScrollToCaret();
+                exampleRomsTextBox.SelectionLength = 0;
+            }
+            if (!result.IsValid)
+            {
+                SetStatus("NSH validation failed - " + result.Errors.Count + " error(s)", StatusError);
+            }
+            else if (result.Warnings.Count > 0)
+            {
+                SetStatus("NSH valid with " + result.Warnings.Count + " warning(s)", StatusWarning);
+            }
+            else if (result.Header != null)
+            {
+                SetStatus(
+                    result.Header.Version == NshFormat.Version2
+                        ? "NSH v2 standalone system - VALID"
+                        : "NSH v1 cartridge - VALID",
+                    StatusSuccess);
+            }
 
-            nes20GroupBox.Text = "NSH Header Details";
+            detailsSectionTitle.Text = "NSH HEADER DETAILS";
             subMapperLabel.Text = "Variant:";
             planeLabel.Text = "Old Format:";
             prgExtendedLabel.Text = "PRG (Exact):";
@@ -843,9 +867,9 @@ namespace NshReader
         {
             isNshFile = false;
             currentNsh = null;
-            exampleRomsGroupBox.Text = "Example ROMs";
-            exampleRomsTextBox.ScrollBars = ScrollBars.None;
-            nes20GroupBox.Text = "NES 2.0";
+            summarySectionTitle.Text = "EXAMPLE ROMS";
+            exampleRomsTextBox.ScrollBars = ScrollBars.Vertical;
+            detailsSectionTitle.Text = "NES 2.0 / NSH HEADER DETAILS";
             subMapperLabel.Text = "Submapper:";
             planeLabel.Text = "Plane:";
             prgExtendedLabel.Text = "PRG (Extended):";
@@ -3489,6 +3513,7 @@ namespace NshReader
                 submapperInfoTextBox.Text = "NES 2.0 Header was not found.";
             }
             #endregion
+            SetStatus("iNES / NES 2.0 header analyzed - " + filename, AccentBlue);
         }
 
         public string hexStringToBinary(string hex)

@@ -13,6 +13,8 @@
 - Added parser/validator tests.
 - Replaced the application icon with a generic power-up icon.
 - Removed repository images and the About box photo.
+- Redesigned the interface with a ROMVault-inspired sidebar and readable
+  information grids, with color-coded validation status in the footer.
 
 ## Previous nesmapperprogram releases
 
