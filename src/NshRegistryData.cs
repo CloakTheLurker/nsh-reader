@@ -478,6 +478,9 @@ namespace NshReader
             new NshRegistryEntry(5, 108, 0, "VT4FFX standalone PnP system (vt4ffx_vibesswap_16mb)", "VT4FFX standalone PnP system", "V.R. Technology", "Asia", "confirmed", "firmware", "mame_vt4ffx_vibesswap_16mb", "15", 0, "board", true),
             new NshRegistryEntry(5, 109, 0, "VT4FFX standalone PnP system (vt4ffx_vibesswap_1mb)", "VT4FFX standalone PnP system", "V.R. Technology", "Asia", "confirmed", "firmware", "mame_vt4ffx_vibesswap_1mb", "15", 0, "board", true),
             new NshRegistryEntry(5, 110, 0, "VT4FFX standalone PnP system (vt4ffx_vibesswap_8mb)", "VT4FFX standalone PnP system", "V.R. Technology", "Asia", "confirmed", "firmware", "mame_vt4ffx_vibesswap_8mb", "15", 0, "board", true),
+            new NshRegistryEntry(5, 111, 0, "SH6578 standalone Famiclone (nes_sh6578)", "SH6578 standalone Famiclone", "UMC", "Asia", "confirmed", "firmware", "mame_nes_sh6578", "11", 0, "board", true),
+            new NshRegistryEntry(5, 112, 0, "SH6578 standalone Famiclone (nes_sh6578_pal)", "SH6578 standalone Famiclone", "UMC", "Asia", "confirmed", "firmware", "mame_nes_sh6578_pal", "11", 0, "board", true),
+            new NshRegistryEntry(5, 113, 0, "NES-clone standalone system (nes_clone_afbm7800)", "NES-clone standalone system", "Atari / Nice Code", "NA/EU", "confirmed", "firmware", "mame_nes_clone_afbm7800", "16", 0, "board", true),
             new NshRegistryEntry(6, 0, 0, "Action 53", "Action 53 homebrew", "Retrotainment / Action 53", "World", "confirmed", "game", "nrs_mapper_028", "any", 0, "board", false),
             new NshRegistryEntry(6, 1, 0, "RET-CUFROM", "Homebrew flash board", "RET", "World", "provisional", "game", "nrs_mapper_029", "any", 0, "board", false),
             new NshRegistryEntry(6, 2, 0, "UNROM-512", "UNROM-512 homebrew", "Homebrew community", "World", "confirmed", "game", "nrs_mapper_030", "any", 0, "board", false),
@@ -601,6 +604,9 @@ namespace NshReader
             new NshSystemProfile(5, 108, 0, "any", "none", "0", "none", "0", "vibesswap_16mb", "none", "vt4ffx_vibesswap_16mb"),
             new NshSystemProfile(5, 109, 0, "any", "none", "0", "none", "0", "vibesswap_1mb", "none", "vt4ffx_vibesswap_1mb"),
             new NshSystemProfile(5, 110, 0, "any", "none", "0", "none", "0", "vibesswap_8mb", "none", "vt4ffx_vibesswap_8mb"),
+            new NshSystemProfile(5, 111, 0, "any", "none", "0", "none", "0", "sh6578", "none", "nes_sh6578"),
+            new NshSystemProfile(5, 112, 0, "any", "none", "0", "none", "0", "sh6578", "none", "nes_sh6578_pal"),
+            new NshSystemProfile(5, 113, 0, "any", "none", "0", "none", "0", "afbm7800", "none", "nes_clone_afbm7800"),
         };
     }
 }

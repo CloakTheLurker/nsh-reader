@@ -101,3 +101,6 @@ status	id	variant	rom_media	boot_rom_roles	boot_rom_sizes	aux_rom_roles	aux_rom_
 5	0x006C	0	any	none	0	none	0	vibesswap_16mb	none	vt4ffx_vibesswap_16mb	MAME src/mame/nintendo/nes_vt369_vtunknown.cpp machine_config vt4ffx_vibesswap_16mb.
 5	0x006D	0	any	none	0	none	0	vibesswap_1mb	none	vt4ffx_vibesswap_1mb	MAME src/mame/nintendo/nes_vt369_vtunknown.cpp machine_config vt4ffx_vibesswap_1mb.
 5	0x006E	0	any	none	0	none	0	vibesswap_8mb	none	vt4ffx_vibesswap_8mb	MAME src/mame/nintendo/nes_vt369_vtunknown.cpp machine_config vt4ffx_vibesswap_8mb.
+5	0x006F	0	any	none	0	none	0	sh6578	none	nes_sh6578	MAME src/mame/nintendo/nes_sh6578.cpp machine_config nes_sh6578.
+5	0x0070	0	any	none	0	none	0	sh6578	none	nes_sh6578_pal	MAME src/mame/nintendo/nes_sh6578.cpp machine_config nes_sh6578_pal.
+5	0x0071	0	any	none	0	none	0	afbm7800	none	nes_clone_afbm7800	MAME src/mame/nintendo/nes_clone.cpp machine_config nes_clone_afbm7800.

@@ -29,6 +29,7 @@ namespace NshReader
         public const int SystemConsoleVt42xx = 13;
         public const int SystemConsoleVt1682 = 14;
         public const int SystemConsoleVt4ffx = 15;
+        public const int SystemConsoleNesClone = 16;
 
         public static readonly string[] StatusNames = new string[]
         {
@@ -59,7 +60,8 @@ namespace NshReader
             "Famicom Network System",
             "V.R. Technology VT42xx (version 2 only)",
             "V.R. Technology VT1682 (version 2 only)",
-            "V.R. Technology VT4FFX (version 2 only)"
+            "V.R. Technology VT4FFX (version 2 only)",
+            "NES-clone console (version 2 only)"
         };
 
         public static readonly string[] TimingNames = new string[]
@@ -199,7 +201,8 @@ namespace NshReader
                 consoleType == 11 ||
                 consoleType == 13 ||
                 consoleType == 14 ||
-                consoleType == 15;
+                consoleType == 15 ||
+                consoleType == SystemConsoleNesClone;
         }
 
         public static string FormatKey(int status, int mapperId, int variant)

@@ -2,6 +2,10 @@
 
 ## 0.9
 
+- Added NSH v2 NES-clone console type (16) and updated the embedded registry
+  tables to 492 mapper entries and 105 standalone system profiles, including
+  the SH6578 and `nes_clone_afbm7800` profiles.
+
 - Renamed the program to **NSH Reader** and the repository to `nsh-reader`.
 - Moved source files to `src/` and Release build output to `build/`.
 - Added NSH (NES Status Header) v1 cartridge analysis and validation.

@@ -300,6 +300,12 @@ internal static class Program
         Check(!badConsoleResult.IsValid, "wrong system console type should fail registry check");
         CheckContains(string.Join(" | ", badConsoleResult.Errors), "does not accept console_type", "console rule error");
 
+        byte[] clone = BuildSystem(0x0071, 0, NshFormat.SystemConsoleNesClone, 0, 0, 0, main, new byte[0]);
+        NshValidationResult cloneResult = NshFormatValidator.Analyze(clone);
+        Check(cloneResult.IsValid, "NES-clone console type 16 system image should validate");
+        Check(cloneResult.SystemProfile != null && cloneResult.SystemProfile.MameConfig == "nes_clone_afbm7800", "NES-clone profile lookup");
+        CheckContains(NshFormatValidator.BuildSummary(cloneResult), "NES-clone console", "NES-clone console name");
+
         byte[] missingBoot = BuildSystem(0x004F, 0, 10, 2, 0, 0, main, new byte[0]);
         NshValidationResult missingBootResult = NshFormatValidator.Analyze(missingBoot);
         Check(!missingBootResult.IsValid, "missing required boot ROM should fail registry check");
