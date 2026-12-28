@@ -69,6 +69,10 @@
     <Compile Include="Form1.Layout.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Form1.Library.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LibraryScanner.cs" />
     <Compile Include="NshRegistry.cs" />
     <Compile Include="NshRegistryData.cs" />
     <Compile Include="NshSupport.cs" />

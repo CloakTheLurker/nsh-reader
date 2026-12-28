@@ -79,8 +79,15 @@ namespace NshReader
         private Panel statusPanel;
         private SplitContainer splitContainer;
         private TableLayoutPanel rightLayout;
+        private TableLayoutPanel tabsRoot;
+        private Panel tabStrip;
+        private Panel tabContentHost;
+        private ThemedTabButton inspectorTabButton;
+        private ThemedTabButton libraryTabButton;
+        private Panel inspectorTabPage;
+        private Panel libraryTabPage;
+        private bool libraryTabSelected;
         private Label appTitleLabel;
-        private Label appSubtitleLabel;
         private Label summarySectionTitle;
         private Label detailsSectionTitle;
         private Label infoValueLabel;
@@ -283,17 +290,9 @@ namespace NshReader
             appTitleLabel.AutoSize = true;
             appTitleLabel.BackColor = palette.HeaderBackground;
             appTitleLabel.ForeColor = palette.HeaderTitle;
-            appTitleLabel.Font = new Font("Segoe UI", 16.5F, FontStyle.Bold);
-            appTitleLabel.Location = new Point(20, 4);
+            appTitleLabel.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+            appTitleLabel.Location = new Point(20, 13);
             appTitleLabel.Text = "NSH READER";
-
-            appSubtitleLabel = new Label();
-            appSubtitleLabel.AutoSize = true;
-            appSubtitleLabel.BackColor = palette.HeaderBackground;
-            appSubtitleLabel.ForeColor = palette.HeaderSubtitle;
-            appSubtitleLabel.Font = new Font("Segoe UI", 8.75F, FontStyle.Regular);
-            appSubtitleLabel.Location = new Point(22, 29);
-            appSubtitleLabel.Text = "Version 0.9  |  NES / Famicom header inspector and EPROM prep";
 
             StyleButton(loadROMButton, true);
             loadROMButton.Text = "Load ROM";
@@ -311,7 +310,6 @@ namespace NshReader
             ApplySecondaryButtonState(analyzeRomButton);
 
             headerPanel.Controls.Add(appTitleLabel);
-            headerPanel.Controls.Add(appSubtitleLabel);
             headerPanel.Controls.Add(loadROMButton);
             headerPanel.Controls.Add(analyzeRomButton);
             headerPanel.Resize += delegate(object sender, EventArgs e)
@@ -334,6 +332,7 @@ namespace NshReader
 
             BuildLeftSidebar();
             BuildRightPanel();
+            BuildMainTabs();
 
             // ------- Status footer -------
             statusPanel = new Panel();
@@ -371,7 +370,7 @@ namespace NshReader
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
             rootLayout.Controls.Add(menuStrip1, 0, 0);
             rootLayout.Controls.Add(headerPanel, 0, 1);
-            rootLayout.Controls.Add(splitContainer, 0, 2);
+            rootLayout.Controls.Add(tabsRoot, 0, 2);
             rootLayout.Controls.Add(statusPanel, 0, 3);
 
             // Remove the original designer containers now that their controls live in the new layout.
@@ -380,7 +379,6 @@ namespace NshReader
 
             splitContainer.SplitterDistance = 350;
             appTitleLabel.BringToFront();
-            appSubtitleLabel.BringToFront();
             loadROMButton.BringToFront();
             analyzeRomButton.BringToFront();
             SetHeaderButtonPositions();
@@ -396,6 +394,138 @@ namespace NshReader
             };
             ApplyTheme();
             this.ResumeLayout(true);
+        }
+
+        private void BuildMainTabs()
+        {
+            tabsRoot = new TableLayoutPanel();
+            tabsRoot.Dock = DockStyle.Fill;
+            tabsRoot.ColumnCount = 1;
+            tabsRoot.RowCount = 2;
+            tabsRoot.BackColor = palette.AppBackground;
+            tabsRoot.Margin = new Padding(0);
+            tabsRoot.Padding = new Padding(0);
+            tabsRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tabsRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            tabsRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            tabStrip = new Panel();
+            tabStrip.Dock = DockStyle.Fill;
+            tabStrip.BackColor = palette.AppBackground;
+            tabStrip.Margin = new Padding(0);
+            tabStrip.Paint += delegate(object sender, PaintEventArgs e)
+            {
+                using (Pen border = new Pen(palette.CardBorder))
+                {
+                    e.Graphics.DrawLine(border, 0, tabStrip.Height - 1, tabStrip.Width, tabStrip.Height - 1);
+                }
+            };
+
+            inspectorTabButton = new ThemedTabButton();
+            inspectorTabButton.Text = "Inspector";
+            inspectorTabButton.Location = new Point(10, 4);
+            inspectorTabButton.Size = new Size(142, 32);
+            inspectorTabButton.Click += delegate(object sender, EventArgs e)
+            {
+                SelectMainTab(false);
+            };
+
+            libraryTabButton = new ThemedTabButton();
+            libraryTabButton.Text = "Library";
+            libraryTabButton.Location = new Point(154, 4);
+            libraryTabButton.Size = new Size(142, 32);
+            libraryTabButton.Click += delegate(object sender, EventArgs e)
+            {
+                SelectMainTab(true);
+            };
+
+            tabStrip.Controls.Add(inspectorTabButton);
+            tabStrip.Controls.Add(libraryTabButton);
+
+            tabContentHost = new Panel();
+            tabContentHost.Dock = DockStyle.Fill;
+            tabContentHost.BackColor = palette.AppBackground;
+            tabContentHost.Margin = new Padding(0);
+            tabContentHost.Padding = new Padding(0);
+
+            inspectorTabPage = new Panel();
+            inspectorTabPage.Dock = DockStyle.Fill;
+            inspectorTabPage.BackColor = palette.AppBackground;
+            inspectorTabPage.Padding = new Padding(0);
+            inspectorTabPage.Controls.Add(splitContainer);
+
+            libraryTabPage = new Panel();
+            libraryTabPage.Dock = DockStyle.Fill;
+            libraryTabPage.BackColor = palette.AppBackground;
+            libraryTabPage.Padding = new Padding(0);
+            BuildLibraryPanel(libraryTabPage);
+
+            tabContentHost.Controls.Add(inspectorTabPage);
+            tabContentHost.Controls.Add(libraryTabPage);
+            tabsRoot.Controls.Add(tabStrip, 0, 0);
+            tabsRoot.Controls.Add(tabContentHost, 0, 1);
+            SelectMainTab(false);
+        }
+
+        private void SelectMainTab(bool library)
+        {
+            libraryTabSelected = library;
+            if (inspectorTabPage != null)
+            {
+                inspectorTabPage.Visible = !library;
+            }
+            if (libraryTabPage != null)
+            {
+                libraryTabPage.Visible = library;
+            }
+            ApplyTabStripTheme();
+        }
+
+        private void SelectInspectorTab()
+        {
+            SelectMainTab(false);
+        }
+
+        private void ApplyTabStripTheme()
+        {
+            if (tabsRoot != null)
+            {
+                tabsRoot.BackColor = palette.AppBackground;
+            }
+            if (tabStrip != null)
+            {
+                tabStrip.BackColor = palette.AppBackground;
+                tabStrip.Invalidate();
+            }
+            if (tabContentHost != null)
+            {
+                tabContentHost.BackColor = palette.AppBackground;
+            }
+            if (inspectorTabPage != null)
+            {
+                inspectorTabPage.BackColor = palette.AppBackground;
+            }
+            if (libraryTabPage != null)
+            {
+                libraryTabPage.BackColor = palette.AppBackground;
+            }
+            ApplyTabButtonTheme(inspectorTabButton, !libraryTabSelected);
+            ApplyTabButtonTheme(libraryTabButton, libraryTabSelected);
+        }
+
+        private void ApplyTabButtonTheme(ThemedTabButton button, bool selected)
+        {
+            if (button == null)
+            {
+                return;
+            }
+            button.SelectedTab = selected;
+            button.NormalBackColor = selected ? palette.CardBackground : palette.AppBackground;
+            button.HoverBackColor = selected ? palette.CardBackground : palette.FieldBackground;
+            button.TextColor = selected ? palette.AccentText : palette.TextMuted;
+            button.BorderColor = palette.CardBorder;
+            button.AccentColor = palette.AccentText;
+            button.Invalidate();
         }
 
         private void BuildViewMenu()
@@ -430,9 +560,9 @@ namespace NshReader
 
             Label fileTitle;
             Panel fileBody;
-            Panel fileCard = CreateCard("FILE", 124, out fileTitle, out fileBody);
+            Panel fileCard = CreateCard("FILE", 122, out fileTitle, out fileBody);
             fileCard.Location = new Point(10, 8);
-            fileCard.Size = new Size(316, 124);
+            fileCard.Size = new Size(316, 122);
             fileCard.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 
             StyleSmallLabel(nesFileNameLabel);
@@ -460,9 +590,9 @@ namespace NshReader
 
             Label headerTitle;
             Panel headerBody;
-            Panel headerCard = CreateCard("ROM HEADER", 132, out headerTitle, out headerBody);
-            headerCard.Location = new Point(10, 140);
-            headerCard.Size = new Size(316, 132);
+            Panel headerCard = CreateCard("ROM HEADER", 130, out headerTitle, out headerBody);
+            headerCard.Location = new Point(10, 138);
+            headerCard.Size = new Size(316, 130);
             headerCard.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 
             StyleHexTextBox(hexTextBox);
@@ -497,9 +627,9 @@ namespace NshReader
 
             Label prepTitle;
             Panel prepBody;
-            Panel prepCard = CreateCard("PREP FOR EPROM BURNING", 276, out prepTitle, out prepBody);
-            prepCard.Location = new Point(10, 280);
-            prepCard.Size = new Size(316, 276);
+            Panel prepCard = CreateCard("PREP FOR EPROM BURNING", 274, out prepTitle, out prepBody);
+            prepCard.Location = new Point(10, 276);
+            prepCard.Size = new Size(316, 274);
             prepCard.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 
             StyleCheckBox(remove16byteHeaderCheckBox);
@@ -586,18 +716,19 @@ namespace NshReader
             rightLayout.Margin = new Padding(0);
             rightLayout.Padding = new Padding(0);
             rightLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            rightLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 200F));
-            rightLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 200F));
-            rightLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 184F));
-            rightLayout.Height = 584;
+            rightLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 190F));
+            rightLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 190F));
+            rightLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 168F));
+            rightLayout.Padding = new Padding(0, 6, 0, 0);
+            rightLayout.Height = 554;
             right.Controls.Add(rightLayout);
 
             Label romInfoTitle;
             Panel romInfoBody;
-            Panel romInfoCard = CreateCard("ROM INFORMATION", 192, out romInfoTitle, out romInfoBody);
+            Panel romInfoCard = CreateCard("ROM INFORMATION", 184, out romInfoTitle, out romInfoBody);
             romInfoCard.Dock = DockStyle.Fill;
-            romInfoCard.Margin = new Padding(10, 6, 10, 8);
-            romInfoBody.Padding = new Padding(12, 8, 12, 8);
+            romInfoCard.Margin = new Padding(10, 0, 10, 6);
+            romInfoBody.Padding = new Padding(12, 5, 12, 5);
 
             TableLayoutPanel romInfoGrid = CreateInfoGrid(6);
             AddInfoPair(romInfoGrid, 0, 0, mapperLabel, mapperTextBox, 3, false);
@@ -615,10 +746,10 @@ namespace NshReader
 
             Label detailsTitle;
             Panel detailsBody;
-            Panel detailsCard = CreateCard("NES 2.0 / NSH HEADER DETAILS", 192, out detailsTitle, out detailsBody);
+            Panel detailsCard = CreateCard("NES 2.0 / NSH HEADER DETAILS", 184, out detailsTitle, out detailsBody);
             detailsCard.Dock = DockStyle.Fill;
-            detailsCard.Margin = new Padding(10, 0, 10, 8);
-            detailsBody.Padding = new Padding(12, 8, 12, 8);
+            detailsCard.Margin = new Padding(10, 0, 10, 6);
+            detailsBody.Padding = new Padding(12, 5, 12, 5);
             detailsSectionTitle = detailsTitle;
 
             TableLayoutPanel detailsGrid = CreateInfoGrid(6);
@@ -642,10 +773,10 @@ namespace NshReader
 
             Label summaryTitle;
             Panel summaryBody;
-            Panel summaryCard = CreateCard("EXAMPLE ROMS / SUMMARY", 176, out summaryTitle, out summaryBody);
+            Panel summaryCard = CreateCard("EXAMPLE ROMS / SUMMARY", 162, out summaryTitle, out summaryBody);
             summaryCard.Dock = DockStyle.Fill;
-            summaryCard.Margin = new Padding(10, 0, 10, 8);
-            summaryBody.Padding = new Padding(12, 8, 12, 8);
+            summaryCard.Margin = new Padding(10, 0, 10, 6);
+            summaryBody.Padding = new Padding(12, 5, 12, 5);
             summarySectionTitle = summaryTitle;
 
             summaryHost = new Panel();
@@ -694,7 +825,7 @@ namespace NshReader
             shell.Margin = new Padding(0);
             shell.Padding = new Padding(0);
             shell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            shell.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
+            shell.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             shell.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             cardShells.Add(shell);
 
@@ -981,11 +1112,7 @@ namespace NshReader
                 appTitleLabel.BackColor = palette.HeaderBackground;
                 appTitleLabel.ForeColor = palette.HeaderTitle;
             }
-            if (appSubtitleLabel != null)
-            {
-                appSubtitleLabel.BackColor = palette.HeaderBackground;
-                appSubtitleLabel.ForeColor = palette.HeaderSubtitle;
-            }
+            ApplyTabStripTheme();
 
             ApplyMenuTheme();
 
@@ -1075,6 +1202,7 @@ namespace NshReader
             {
                 statusLabel.BackColor = palette.StatusBackground;
             }
+            ApplyLibraryTheme();
             ApplyStatusTone();
             this.Invalidate(true);
         }

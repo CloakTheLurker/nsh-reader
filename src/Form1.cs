@@ -90,7 +90,7 @@ namespace NshReader
             if (nesFileNameTextBox.Text != "")
             {
                 path = nesFileNameTextBox.Text;
-                filename = nesFileNameTextBox.Text.Substring(nesFileNameTextBox.Text.LastIndexOf('\\') + 1);
+                filename = Path.GetFileName(nesFileNameTextBox.Text);
 
                 //enable the options after rom is loaded
                 remove16byteHeaderCheckBox.Enabled = true;
@@ -3673,6 +3673,25 @@ namespace NshReader
         private void loadROMButton_Click(object sender, EventArgs e)
         {
             openToolStripMenuItem_Click(sender, e);
+        }
+
+        private void OpenRomInInspector(string filePath)
+        {
+            if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
+            {
+                return;
+            }
+            nesFileNameTextBox.Text = filePath;
+            openFlagString = "1";
+            try
+            {
+                openToolStripMenuItem_Click(this, EventArgs.Empty);
+            }
+            finally
+            {
+                openFlagString = "0";
+            }
+            SelectInspectorTab();
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)

@@ -313,4 +313,83 @@ namespace NshReader
             Invalidate();
         }
     }
+
+    /// <summary>
+    /// Custom tab strip button so tabs match the light/dark palette without
+    /// relying on the system TabControl paint.
+    /// </summary>
+    public sealed class ThemedTabButton : Button
+    {
+        public Color NormalBackColor { get; set; }
+        public Color HoverBackColor { get; set; }
+        public Color TextColor { get; set; }
+        public Color BorderColor { get; set; }
+        public Color AccentColor { get; set; }
+        public bool SelectedTab { get; set; }
+
+        private bool hovered;
+
+        public ThemedTabButton()
+        {
+            NormalBackColor = SystemColors.Control;
+            HoverBackColor = SystemColors.ControlLight;
+            TextColor = SystemColors.ControlText;
+            BorderColor = SystemColors.ControlDark;
+            AccentColor = SystemColors.Highlight;
+            Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            Cursor = Cursors.Hand;
+            SetStyle(
+                ControlStyles.UserPaint |
+                ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.OptimizedDoubleBuffer |
+                ControlStyles.ResizeRedraw,
+                true);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            Color backColor = hovered ? HoverBackColor : NormalBackColor;
+            g.Clear(backColor);
+            using (Pen border = new Pen(BorderColor, 1F))
+            {
+                g.DrawLine(border, 0, 0, ClientSize.Width - 1, 0);
+                g.DrawLine(border, 0, 0, 0, ClientSize.Height - 1);
+                g.DrawLine(border, ClientSize.Width - 1, 0, ClientSize.Width - 1, ClientSize.Height - 1);
+                if (!SelectedTab)
+                {
+                    g.DrawLine(border, 0, ClientSize.Height - 1, ClientSize.Width - 1, ClientSize.Height - 1);
+                }
+            }
+            if (SelectedTab)
+            {
+                using (Pen accent = new Pen(AccentColor, 2F))
+                {
+                    g.DrawLine(accent, 1, ClientSize.Height - 2, ClientSize.Width - 2, ClientSize.Height - 2);
+                }
+            }
+            TextRenderer.DrawText(
+                g,
+                Text,
+                Font,
+                ClientRectangle,
+                TextColor,
+                backColor,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+        }
+
+        protected override void OnMouseEnter(EventArgs e)
+        {
+            base.OnMouseEnter(e);
+            hovered = true;
+            Invalidate();
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            hovered = false;
+            Invalidate();
+        }
+    }
 }

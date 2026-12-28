@@ -10,6 +10,7 @@
     <Compile Include="..\..\src\NshRegistry.cs" Link="NshRegistry.cs" />
     <Compile Include="..\..\src\NshRegistryData.cs" Link="NshRegistryData.cs" />
     <Compile Include="..\..\src\NshSupport.cs" Link="NshSupport.cs" />
+    <Compile Include="..\..\src\LibraryScanner.cs" Link="LibraryScanner.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 </Project>

@@ -153,6 +153,7 @@ internal static class Program
         TestErrors();
         TestSystemImages();
         TestFileTools();
+        TestLibraryScanner();
         Console.WriteLine(checks + " checks, " + failures + " failure(s)");
         return failures == 0 ? 0 : 1;
     }
@@ -319,6 +320,88 @@ internal static class Program
         Array.Copy(valid, truncatedSystem, truncatedSystem.Length);
         NshValidationResult truncatedResult = NshFormatValidator.Analyze(truncatedSystem);
         Check(!truncatedResult.IsValid, "truncated system payload should fail");
+    }
+
+    private static byte[] BuildInes(byte[] header, int prgSize, int chrSize, int trailingBytes)
+    {
+        byte[] data = new byte[header.Length + prgSize + chrSize + trailingBytes];
+        Array.Copy(header, 0, data, 0, header.Length);
+        for (int index = header.Length; index < data.Length; index++) data[index] = (byte)(index & 0xFF);
+        return data;
+    }
+
+    private static void TestLibraryScanner()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "nsh-library-tests-" + Guid.NewGuid().ToString("N"));
+        string sub = Path.Combine(folder, "sub");
+        Directory.CreateDirectory(sub);
+        try
+        {
+            File.WriteAllBytes(Path.Combine(folder, "good.nsh"), new CartSpec().Build());
+
+            byte[] inesHeader = new byte[16];
+            inesHeader[0] = 0x4E; inesHeader[1] = 0x45; inesHeader[2] = 0x53; inesHeader[3] = 0x1A;
+            inesHeader[4] = 1; inesHeader[5] = 1; inesHeader[6] = 0x01; inesHeader[7] = 0x00;
+            File.WriteAllBytes(Path.Combine(folder, "game.nes"), BuildInes(inesHeader, 16384, 8192, 0));
+            File.WriteAllBytes(Path.Combine(folder, "trailing.nes"), BuildInes(inesHeader, 16384, 8192, 3));
+
+            byte[] nes20Header = new byte[16];
+            nes20Header[0] = 0x4E; nes20Header[1] = 0x45; nes20Header[2] = 0x53; nes20Header[3] = 0x1A;
+            nes20Header[4] = 1; nes20Header[5] = 1; nes20Header[6] = 0x40; nes20Header[7] = 0x08;
+            nes20Header[8] = 0x50; nes20Header[9] = 0;
+            File.WriteAllBytes(Path.Combine(folder, "nes20.nes"), BuildInes(nes20Header, 16384, 8192, 0));
+
+            File.WriteAllBytes(Path.Combine(folder, "bad.nes"), BuildInes(inesHeader, 1000, 0, 0));
+            File.WriteAllBytes(Path.Combine(folder, "weird.nsh"), new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 });
+            File.WriteAllBytes(Path.Combine(sub, "nested.nsh"), new CartSpec().Build());
+
+            LibraryScanResult recursive = RomLibraryScanner.Scan(folder, true);
+            Check(recursive.Entries.Count == 7, "library recursive scan finds seven ROM files");
+            Check(recursive.ValidCount == 4, "library counts valid NSH, iNES and NES 2.0 files");
+            Check(recursive.WarningCount == 1, "library counts trailing-byte iNES as warning");
+            Check(recursive.InvalidCount == 2, "library counts truncated and bad-magic files as invalid");
+
+            LibraryRomEntry good = FindLibraryEntry(recursive, "good.nsh");
+            Check(good != null && good.Format == "NSH v1" && good.Status == LibraryStatusLevel.Valid, "library classifies valid NSH v1");
+            Check(good != null && good.PrgSizeText == "16 KiB" && good.ChrSizeText == "8 KiB", "library formats NSH sizes compactly");
+            Check(good != null && good.MapperBoard.Contains("NROM"), "library shows NSH board name");
+
+            LibraryRomEntry game = FindLibraryEntry(recursive, "game.nes");
+            Check(game != null && game.Format == "iNES 1.0" && game.Status == LibraryStatusLevel.Valid, "library classifies iNES 1.0");
+            Check(game != null && game.MapperBoard == "Mapper 0.0", "library shows iNES mapper");
+
+            LibraryRomEntry nes20 = FindLibraryEntry(recursive, "nes20.nes");
+            Check(nes20 != null && nes20.Format == "NES 2.0" && nes20.Status == LibraryStatusLevel.Valid, "library classifies NES 2.0");
+            Check(nes20 != null && nes20.MapperBoard == "Mapper 4.5", "library shows NES 2.0 mapper and submapper");
+
+            LibraryRomEntry trailing = FindLibraryEntry(recursive, "trailing.nes");
+            Check(trailing != null && trailing.Status == LibraryStatusLevel.Warning, "library marks trailing iNES bytes as warning");
+
+            LibraryRomEntry bad = FindLibraryEntry(recursive, "bad.nes");
+            Check(bad != null && bad.Status == LibraryStatusLevel.Invalid && bad.StatusDetail.Contains("truncated"), "library marks truncated ROM invalid");
+
+            LibraryRomEntry weird = FindLibraryEntry(recursive, "weird.nsh");
+            Check(weird != null && weird.Status == LibraryStatusLevel.Invalid && weird.StatusDetail.Contains("Unrecognized"), "library marks bad magic invalid");
+
+            LibraryScanResult topOnly = RomLibraryScanner.Scan(folder, false);
+            Check(topOnly.Entries.Count == 6 && FindLibraryEntry(topOnly, "nested.nsh") == null, "library non-recursive scan skips subfolders");
+        }
+        finally
+        {
+            try { Directory.Delete(folder, true); } catch { }
+        }
+    }
+
+    private static LibraryRomEntry FindLibraryEntry(LibraryScanResult result, string relativePath)
+    {
+        foreach (LibraryRomEntry entry in result.Entries)
+        {
+            if (string.Equals(entry.RelativePath.Replace('\\', '/'), relativePath, StringComparison.OrdinalIgnoreCase))
+            {
+                return entry;
+            }
+        }
+        return null;
     }
 
     private static void TestFileTools()
