@@ -1,55 +1,94 @@
-# Windows image file caches
+# Standard ignore rules for the NSH Reader C# WinForms project and Python tools.
+# Note: /build contains the tracked Release executable/symbols and /examples
+# contains the tracked sample ROMs. Do not ignore those directories.
+
+# Visual Studio / .NET user files
+.vs/
+*.suo
+*.user
+*.rsuser
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build and intermediate output
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Bb]in/
+[Oo]bj/
+bld/
+artifacts/
+
+# Visual Studio cache, profiler and IntelliSense files
+*.cache
+*.psess
+*.vsp
+*.vspx
+*.sap
+*.tlog
+*.log
+*.vspscc
+*.vssscc
+.buildlog
+*.svclog
+*.scc
+
+# ReSharper / Roslyn
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+*.ruleset.cache
+
+# NuGet
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Test results and coverage
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+.coverage
+coveralls/
+TestResults/
+
+# User-specific publication and local settings
+*.user.config
+*.application
+*.pubxml.user
+*.publishproj
+*.publishsettings
+
+# Python tools
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+tools/build/
+tools/dist/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Windows and macOS OS files
 Thumbs.db
 ehthumbs.db
-
-# Folder config file
 Desktop.ini
-
-# Recycle Bin used on file shares
 $RECYCLE.BIN/
-
-# Windows Installer files
-*.cab
-*.msi
-*.msm
-*.msp
-
-# Windows shortcuts
-*.lnk
-
-# =========================
-# Operating System Files
-# =========================
-
-# OSX
-# =========================
-
 .DS_Store
-.AppleDouble
-.LSOverride
-
-# Thumbnails
 ._*
-
-# Files that might appear in the root of a volume
-.DocumentRevisions-V100
-.fseventsd
-.Spotlight-V100
-.TemporaryItems
-.Trashes
-.VolumeIcon.icns
-
-# Directories potentially created on remote AFP share
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
-
-# Test, script and local build scratch
-__pycache__/
-src/bin/
-src/obj/
-build/Debug/
-tests/NshTests/bin/
-tests/NshTests/obj/
