@@ -63,6 +63,7 @@ build/      Compiled Release executable (NSHReader.exe) and symbols
 registry/   NSH mapper and standalone-system source tables
 tools/      NSH registry table generator
 tests/      Parser, validator and file-tool tests
+examples/   Sample NES/NSH homebrew ROMs and license notes
 CHANGELOG.md
 ```
 

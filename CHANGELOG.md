@@ -29,6 +29,8 @@
 - Removed the program subtitle from the main window header.
 - Updated the About dialog to show its text as a plain label rather than in a
   text box, with the project description, repository link and license details.
+- Added the `examples/` folder with sample NES/NSH homebrew ROMs and their
+  license notes.
 - Moved the EPROM burning/prep controls into their own **EPROM Burning** tab.
 - Increased the NSH summary font size for readability.
 - Added a dark mode option under View > Dark Mode (`Ctrl+Shift+D`), with
