@@ -40,7 +40,8 @@ Header) version 1 and version 2 images.
 ## NSH support
 
 NSH files use the `NSH\x1A` magic. Files are detected by content, so both
-`.nsh` and `.nes` paths work.
+`.nsh` and `.nes` paths work. See [NSH-SPEC.md](NSH-SPEC.md) for the format
+layout, status lanes, validation rules and worked header examples.
 
 - **Analysis:** shows the NSH lane, canonical board/key, handler, legacy alias,
   exact PRG/CHR sizes, RAM sizes, cartridge flags, timing, console type,
@@ -64,6 +65,7 @@ registry/   NSH mapper and standalone-system source tables
 tools/      NSH registry table generator
 tests/      Parser, validator and file-tool tests
 examples/   Sample NES/NSH homebrew ROMs and license notes
+NSH-SPEC.md NSH header layout, validation rules and worked examples
 CHANGELOG.md
 ```
 

@@ -29,6 +29,8 @@
 - Removed the program subtitle from the main window header.
 - Updated the About dialog to show its text as a plain label rather than in a
   text box, with the project description, repository link and license details.
+- Added `NSH-SPEC.md` with the NSH v1/v2 layout, lanes, validation rules and
+  worked examples adapted from the NesStatusHeader repository.
 - Added the `examples/` folder with sample NES/NSH homebrew ROMs and their
   license notes.
 - Moved the EPROM burning/prep controls into their own **EPROM Burning** tab.
