@@ -6,8 +6,10 @@ Header) version 1 and version 2 images.
 
 - **Version:** 0.9
 - **Runtime:** .NET Framework 3.5 (WinForms)
-- **Original program:** Shawn M. Crawford (`sleepy`)
-- **NSH fork:** CloakTheLurker
+- **Original program:** Shawn M. Crawford (`sleepy`), MIT License
+- **NSH fork:** CloakTheLurker (NSH project contributor)
+- **NSH project materials:** format specification, registry tables and Python
+  `nsh` tools contributed by CloakTheLurker and NSH project contributors
 
 ## Features
 
@@ -60,7 +62,9 @@ layout, status lanes, validation rules and worked header examples.
 
 The `nsh/` package provides the NSH codec, registry checks, converters and
 command-line tools. It needs **Python 3.10 or newer** and uses only the
-standard library. Run the commands from the repository root:
+standard library. The package is part of the NSH project, contributed by
+CloakTheLurker and NSH project contributors. Run the commands from the
+repository root:
 
 ```sh
 python -m nsh inspect game.nsh
@@ -94,6 +98,8 @@ tools/      C# registry table generator
 tests/      Parser, validator and file-tool tests
 examples/   Sample NES/NSH homebrew ROMs and license notes
 NSH-SPEC.md NSH header layout, validation rules and worked examples
+LICENSE.txt MIT License
+NOTICE.md   Attribution and licensing notes
 CHANGELOG.md
 ```
 
@@ -142,10 +148,20 @@ header and locates PRG/CHR after the optional 512-byte trainer.
 
 ## Credits
 
-- Original `nesmapperprogram` by Shawn M. Crawford (`sleepy`).
+- Original `nesmapperprogram` by Shawn M. Crawford (`sleepy`) — MIT License.
+- NSH Reader fork, NSH support, NSH format specification, registry tables and
+  Python `nsh` tools by CloakTheLurker and NSH project contributors — MIT
+  License.
+- Example homebrew ROMs retain their own licenses; see
+  [examples/GAME-LICENSES.txt](examples/GAME-LICENSES.txt).
 - Ben Foster — testing Vs. Unisystem features.
 - NESdev Wiki and NESdev BBS — documentation and hardware information.
+- NewRisingSun's NintendulatorNRS and Quietust's Nintendulator — mapper
+  behavior and board reference material.
+- MAME — standalone system machine configurations and ROM layouts.
+- No-Intro and TOSEC — DAT metadata references.
 - ROMHacking.net — original hosting.
-- NSH format, registry and reference tools — NSH project contributors.
 
-See [CHANGELOG.md](CHANGELOG.md) for version history.
+See [LICENSE.txt](LICENSE.txt) for license terms and [NOTICE.md](NOTICE.md)
+for full attribution and example-ROM licensing notes. See
+[CHANGELOG.md](CHANGELOG.md) for version history.

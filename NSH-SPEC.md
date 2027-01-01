@@ -2,8 +2,9 @@
 
 Status: version 1 cartridge layout is frozen; version 2 standalone
 plug-and-play system images are implemented. This document condenses the
-format, registry and validation rules from `docs/SPEC.md` in the
-NesStatusHeader repository and describes how NSH Reader applies them.
+format, registry and validation rules from the NSH project specification
+in the NesStatusHeader repository, contributed by CloakTheLurker and NSH
+project contributors, and describes how NSH Reader applies them.
 
 ## 1. Identification and file layout
 

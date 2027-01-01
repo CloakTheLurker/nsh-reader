@@ -42,6 +42,9 @@
 - Increased the NSH summary font size for readability.
 - Replaced the application icon with a generic power-up icon.
 - Removed repository images and the About box photo.
+- Clarified attribution and licensing notes in `NOTICE.md`, `LICENSE.txt`,
+  `README.md` and the About dialog for NSH project contributors and
+  third-party example ROMs.
 
 ## Previous nesmapperprogram releases
 

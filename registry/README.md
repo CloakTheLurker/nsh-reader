@@ -2,7 +2,8 @@
 
 These TSV files are copied from the NSH (NES Status Header) format project
 and are the source of truth for the NSH keys used by the utility and the
-Python tools:
+Python tools. The tables are contributed by CloakTheLurker and NSH project
+contributors; see `NOTICE.md` for attribution and licensing notes.
 
 - `mappers.tsv`: canonical lane 0-6 board keys and loader capabilities.
 - `systems.tsv`: lane-5 standalone system profiles for NSH version 2 images.

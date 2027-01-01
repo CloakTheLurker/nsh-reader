@@ -16,7 +16,8 @@ namespace NshReader
                 "a fork of NES Mapper Reader/nesmapperprogram\r\n" +
                 "https://github.com/CloakTheLurker/nsh-reader\r\n" +
                 "Licensed under the MIT License\r\n" +
-                "\u00A9 2008-2019 Shawn M. Crawford";
+                "\u00A9 2008-2019 Shawn M. Crawford\r\n" +
+                "\u00A9 2026 CloakTheLurker and NSH project contributors";
         }
 
         public void ApplyTheme(bool darkMode)

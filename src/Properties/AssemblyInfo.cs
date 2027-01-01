@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Shawn M. Crawford")]
 [assembly: AssemblyProduct("NSH Reader")]
-[assembly: AssemblyCopyright("Copyright ©  2008-2017+ Shawn M. Crawford; NSH Reader 2026 CloakTheLurker")]
+[assembly: AssemblyCopyright("Copyright © 2008-2019 Shawn M. Crawford; NSH Reader 2026 CloakTheLurker and NSH project contributors")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
