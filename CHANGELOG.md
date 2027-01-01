@@ -6,6 +6,9 @@
 - Added NSH v2 standalone system image inspection and profile validation.
 - Added NSH v1 header removal and PRG/CHR splitting (normal and 8 KiB Vs.
   chunks).
+- Included the end-user NSH Python tools (`nsh/`) for inspection, validation,
+  conversion, batch conversion, standalone system packing/unpacking and
+  registry checks.
 - Added a folder library scanner showing format, validation status,
   mapper/board, sizes and error details for `.nes` and `.nsh` files, with
   double-click / Open in Inspector handoff.

@@ -56,13 +56,41 @@ layout, status lanes, validation rules and worked header examples.
   Trainer bytes are skipped when locating PRG/CHR. Invalid NSH files and
   version 2 system images are inspection-only.
 
+## NSH Python tools (end users)
+
+The `nsh/` package provides the NSH codec, registry checks, converters and
+command-line tools. It needs **Python 3.10 or newer** and uses only the
+standard library. Run the commands from the repository root:
+
+```sh
+python -m nsh inspect game.nsh
+python -m nsh validate game.nsh
+python -m nsh validate --strict game.nsh
+python -m nsh to-nsh old.nes new.nsh
+python -m nsh batch-to-nsh roms-folder --output-dir converted
+python -m nsh to-ines game.nsh game.nes
+python -m nsh pack-system mainrom.bin system.nsh --mame-config vt36x_1mb --boot-rom internal.bin
+python -m nsh unpack-system system.nsh --main mainrom.bin --boot internal.bin
+python -m nsh registry-check
+python -m nsh generate-cpp
+```
+
+`to-ines` exports only when the board has an exact NES 2.0 alias; firmware,
+misc-tail mismatches and version 2 system images are refused with a named
+error. `batch-to-nsh` converts `.nes` files recursively by default (`--no-recursive`
+stops at the selected folder). `registry-check` verifies the tables and the
+checked-in `generated/nsh_registry_tables.hpp`; `generate-cpp` rewrites that
+header.
+
 ## Project layout
 
 ```text
 src/        C# WinForms source, project file, resources and power-up icon
 build/      Compiled Release executable (NSHReader.exe) and symbols
-registry/   NSH mapper and standalone-system source tables
-tools/      NSH registry table generator
+nsh/        Python codec, converters, registry checks and CLI (Python 3.10+)
+registry/   NSH mapper, legacy alias, firmware and standalone-system TSV tables
+generated/  Generated C++ registry tables checked by the Python tools
+tools/      C# registry table generator
 tests/      Parser, validator and file-tool tests
 examples/   Sample NES/NSH homebrew ROMs and license notes
 NSH-SPEC.md NSH header layout, validation rules and worked examples

@@ -1,0 +1,16 @@
+status	id	variant	source	payload_size	payload_sha256	notes
+2	0x0031	0	no-intro-headerless-20251003	524288	87d0930e1f58dc362397c48b05e802452c0b4d4a49eec761632b34bdd6b339b6	Sharp Famicom Titler (Japan) BIOS payload from No-Intro Headerless DAT; headered .nes uses old mapper 1.0/SXROM.
+3	0x0011	0	no-intro-headerless-20251003	4096	503ed886914c5ae1ec0b256515a6b0248f4b27cf78cb7b86fc438410420cdb87	Galoob Game Genie (USA, Europe) V1.5A 4 KiB BIOS payload from No-Intro Headerless DAT (CRC32 1a3a22a1).
+3	0x0011	0	ines-mirrored-v1.5a	24576	04b82d6c0b1f24d1316d9ab2d07534ca50983c3d255ecea7cdcb0cbb167a5ca6	Common Game Genie (Unl) (V1.5A) .nes payload: 16 KiB PRG (4 KiB BIOS mirrored 4x) plus 8 KiB CHR pattern data.
+0	0x0015	0	local-goodnes-mirrored	24576	ea503dda678da92b82aa0e34d0b3bd08569f2b49f657094310c97471495f886b	Local Demo Vision (USA) (Rev 2) (Program).nes payload: 16 KiB mirrored PRG plus 8 KiB CHR ROM.
+0	0x0015	0	no-intro-headerless-20251003	16384	ef949171e298eaa7e0c7fc87a2e24b70da3f92d0c443b925dd0d2ffa13a5810e	No-Intro Demo Vision (USA) (Rev 2) BIOS payload: 8 KiB PRG plus 8 KiB CHR ROM.
+0	0x0014	0	local-goodnes-mirrored	16384	815ff1bf2266b18e3a58f6e3b8323277f89dc28bfba1314f6b6d59f59fe84c0e	Local [BIOS] Wide Boy (World) (Rev 1).nes payload: 16 KiB mirrored PRG.
+0	0x0014	0	no-intro-headerless-20251003	8192	8a2d951480d41bb346044a17734cc4be8076d3bae59123d70902f41f491a5352	No-Intro [BIOS] Wide Boy (World) (Rev 1).nes BIOS payload: 8 KiB PRG.
+0	0x0014	1	local-goodnes-mirrored	16384	04de43f1c2252b900917f9f0eb02ca419355827c104b0ad7add3b75e4b54869b	Local [BIOS] Wide Boy-3 (Japan).nes payload: 16 KiB mirrored PRG.
+0	0x0014	1	no-intro-headerless-20251003	8192	c279b4393e2475a937c367c16ad1ed80c97672e6c56a3cb3ea1627cd5e634ab9	No-Intro [BIOS] Wide Boy-3 (Japan).nes BIOS payload: 8 KiB PRG.
+1	0x0001	0	local-goodnes-ines	40960	ba21bfcb9fcb6d1de16ce3238ac196be64e7140ea03701f5b8f8f43d38cad921	Local Famicom Disk System BIOS (J).nes payload: 32 KiB PRG (BIOS at +0x6000) plus 8 KiB CHR.
+1	0x0001	0	raw-disksys-rom	8192	99c18490ed9002d9c6d999b9d8d15be5c051bdfa7cc7e73318053c9a994b0178	Raw 8 KiB FDS DISKSYS.ROM BIOS payload (NRS reference dump).
+2	0x0032	0	no-intro-headerless-20251003	16384	2da4eb7ca46b98ed713ed98058b2e06968c1deda1fa89cb879d23f4de548bcd8	No-Intro Sharp My Computer TV C1 (Japan) BIOS payload: 8 KiB PRG plus 8 KiB CHR.
+3	0x0012	0	no-intro-headerless-20251003	40960	066b581d66ccf9783b42fa1657fe0e454db8d21fc029ff22e18b7f71f07f7264	No-Intro Pro Action Replay (Europe) (Unl).nes BIOS payload: 40 KiB Pro Action Replay BIOS.
+3	0x0012	0	no-intro-headerless-20251003	40960	446900e3255047fe85bddc9de4c6417a007872a4d879c2d4ed5e89c7b2eb4868	No-Intro Pro Action Replay (Europe) (v1.1) (Unl).nes BIOS payload: 40 KiB Pro Action Replay BIOS.
+3	0x0012	0	no-intro-headerless-20251003	40960	8cca6fea20ab22d88981e65d4727b7f31be19b331e3df186a7e4b86c9e4a9cb3	No-Intro Pro Action Replay (Europe) (v1.2) (Unl) BIOS payload: 40 KiB Pro Action Replay BIOS.

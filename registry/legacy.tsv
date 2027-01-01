@@ -1,0 +1,384 @@
+old_mapper	old_submapper	old_format	status	id	variant	primary	confidence	evidence	notes	match_prg_rom	match_chr_rom	match_console
+0	0	2	0	0x0000	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+1	0	2	0	0x0001	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+1	5	2	0	0x0001	5	1	confirmed	NESdev NES 2.0 submappers (001.5); NESdev MMC1	SxROM fixed-PRG boards (SEROM/SHROM/SH1ROM); No-Intro 20251003: 43 ROMs.	any	any	any
+1	7	2	4	0x00A1	7	1	confirmed	NESdev MMC1 (mapper 1 submapper 7); NRS mapper table	Kaiser KS-7058 (KS 203 MMC1 clone); No-Intro 20251003: 1 ROM.	any	any	any
+2	0	2	0	0x0002	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+2	1	2	0	0x0002	1	1	confirmed	NESdev NES 2.0 submappers (002.1); NESdev UxROM	UxROM without bus conflicts; No-Intro 20251003: 30 ROMs.	any	any	any
+2	2	2	0	0x0002	2	1	confirmed	NESdev NES 2.0 submappers (002.2)	UxROM with AND bus conflicts; No-Intro 20251003: 636 ROMs.	any	any	any
+3	0	2	0	0x0003	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+3	1	2	0	0x0003	1	1	confirmed	NESdev NES 2.0 submappers (003.1); NESdev CNROM	CNROM without bus conflicts; No-Intro 20251003: 19 ROMs.	any	any	any
+3	2	2	0	0x0003	2	1	confirmed	NESdev NES 2.0 submappers (003.2)	CNROM with AND bus conflicts; No-Intro 20251003: 279 ROMs.	any	any	any
+4	0	2	0	0x0004	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+4	1	2	0	0x0004	1	1	confirmed	NESdev NES 2.0 submappers (004.1); NESdev MMC3	MMC6; No-Intro 20251003: 6 ROMs.	any	any	any
+4	2	2	0	0x0004	2	1	confirmed	NESdev NES 2.0 submappers (004.2); NESdev MMC3; NRS mapper table	MMC3C with hard-wired mirroring (TFROM configuration); No-Intro 20251003: 1 ROM.	any	any	any
+4	3	2	0	0x0004	3	1	confirmed	NESdev NES 2.0 submappers (004.3); NESdev MMC3	Acclaim MC-ACC second-source MMC3; No-Intro 20251003: 15 ROMs.	any	any	any
+4	4	2	0	0x0004	4	1	confirmed	NESdev NES 2.0 submappers (004.4); NESdev MMC3; NRS mapper table	NEC MMC3 (alternate zero-reload behavior); used by SuperGame's Aladdin (mapper 4 version); No-Intro 20251003: 1 ROM.	any	any	any
+4	5	2	0	0x0004	5	1	confirmed	NESdev NES 2.0 submappers (004.5); NESdev T9552	TxROM with T9552 ROM scrambling chip; No-Intro 20251003: 5 ROMs.	any	any	any
+4	6	2	0	0x0004	6	1	provisional	NintendulatorNRS mapper 004 (submapper 6)	FCEUX-compatible MMC3 behavior used by Dikki Painguin; NESdev does not define 004:6; No-Intro 20251003: 1 ROM.	any	any	any
+5	0	2	0	0x0005	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+7	0	2	0	0x0006	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+7	1	2	0	0x0006	1	1	confirmed	NESdev NES 2.0 submappers (007.1); NESdev AxROM	AxROM without bus conflicts (ANROM/AN1ROM); No-Intro 20251003: 39 ROMs.	any	any	any
+7	2	2	0	0x0006	2	1	confirmed	NESdev NES 2.0 submappers (007.2)	AxROM with AND bus conflicts; No-Intro 20251003: 51 ROMs.	any	any	any
+9	0	2	0	0x0007	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+10	0	2	1	0x0000	0	1	confirmed	NRS mapper table; NESdev mapper list	Japan-only first-party board.	any	any	any
+11	0	2	3	0x0000	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+12	0	2	4	0x0086	0	1	confirmed	NESdev INES Mapper 012 (submapper 0); NRS mapper table	Gouder SL-5020B (Dragon Ball Z 5); No-Intro 20251003: 1 ROM.	any	any	any
+13	0	2	0	0x0008	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+14	0	2	4	0x00A3	0	1	confirmed	NESdev INES Mapper 014; NRS mapper table	Gouder SL-1632; No-Intro 20251003: 1 ROM.	any	any	any
+15	0	2	4	0x004A	0	1	confirmed	NESdev INES Mapper 015; NRS mapper table	K-1029 / K-1030P multicart; No-Intro 20251003: 3 ROMs.	any	any	any
+16	0	2	2	0x0000	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+16	4	2	2	0x0000	4	1	confirmed	NESdev NES 2.0 submappers (016.4); NESdev mapper 16	Bandai FCG-1/2; No-Intro 20251003: 10 ROMs.	any	any	any
+16	5	2	2	0x0000	5	1	confirmed	NESdev NES 2.0 submappers (016.5); NESdev mapper 16	Bandai LZ93D50 (24C02); No-Intro 20251003: 8 ROMs.	any	any	any
+18	0	2	2	0x0001	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+19	0	2	2	0x0002	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+19	2	2	2	0x0002	2	1	confirmed	NESdev NES 2.0 submappers (019.2); NESdev Namco 163	Namco 163 without expansion sound; No-Intro 20251003: 13 ROMs.	any	any	any
+19	3	2	2	0x0002	3	1	confirmed	NESdev NES 2.0 submappers (019.3); NESdev Namco 163	Namco 163 with 11.0-13.0 dB expansion sound; No-Intro 20251003: 8 ROMs.	any	any	any
+19	4	2	2	0x0002	4	1	confirmed	NESdev NES 2.0 submappers (019.4); NESdev Namco 163	Namco 163 with 16.0-17.0 dB expansion sound; No-Intro 20251003: 2 ROMs.	any	any	any
+19	5	2	2	0x0002	5	1	confirmed	NESdev NES 2.0 submappers (019.5); NESdev Namco 163	Namco 163 with 18.0-19.5 dB expansion sound; No-Intro 20251003: 9 ROMs.	any	any	any
+21	0	2	2	0x0003	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+21	1	2	2	0x0003	1	1	confirmed	NESdev NES 2.0 submappers (021.1); NESdev VRC2/VRC4	VRC4a (PCB 352398); No-Intro 20251003: 2 ROMs.	any	any	any
+21	2	2	2	0x0003	2	1	confirmed	NESdev NES 2.0 submappers (021.2); NESdev VRC2/VRC4	VRC4c (PCB 352889); No-Intro 20251003: 1 ROM.	any	any	any
+22	0	2	2	0x0004	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+23	0	2	2	0x0005	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+23	1	2	2	0x0005	1	1	confirmed	NESdev NES 2.0 submappers (023.1); NESdev VRC2/VRC4	VRC4f; No-Intro 20251003: 3 ROMs.	any	any	any
+23	2	2	2	0x0005	2	1	confirmed	NESdev NES 2.0 submappers (023.2); NESdev VRC2/VRC4	VRC4e (PCB 352396); No-Intro 20251003: 6 ROMs.	any	any	any
+23	3	2	2	0x0005	3	1	confirmed	NESdev NES 2.0 submappers (023.3); NESdev VRC2/VRC4	VRC2b on PCB 350926 (single-bit RAM at $6000-$6FFF); No-Intro 20251003: 16 ROMs.	any	any	any
+24	0	2	2	0x0006	0	1	confirmed	NRS mapper table; NESdev mapper list	Akumajou Densetsu (Japan).	any	any	any
+24	3	2	2	0x0006	0	0	provisional	NESdev VRC6; NRS mapper table	Old mapper 24 submapper 3: DENDY Compo II aftermarket header; NESdev defines no mapper 24 submappers and NRS treats it as VRC6a, same behavior as 24.0; No-Intro 20251003: 2 ROMs.	any	any	any
+25	0	2	2	0x0007	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+25	1	2	2	0x0007	1	1	confirmed	NESdev NES 2.0 submappers (025.1); NESdev VRC2/VRC4	VRC4b (PCB 351406); No-Intro 20251003: 6 ROMs.	any	any	any
+25	2	2	2	0x0007	2	1	confirmed	NESdev NES 2.0 submappers (025.2); NESdev VRC2/VRC4	VRC4d (PCB 352400); No-Intro 20251003: 7 ROMs.	any	any	any
+25	3	2	2	0x0007	3	1	confirmed	NESdev NES 2.0 submappers (025.3); NESdev VRC2/VRC4	VRC2c (PCB 351948); No-Intro 20251003: 3 ROMs.	any	any	any
+26	0	2	2	0x0008	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+27	0	2	4	0x0050	0	1	confirmed	NESdev INES Mapper 027; NRS mapper table	CC-21 / Mi Hun Che simple mapper; No-Intro 20251003: 3 ROMs.	any	any	any
+28	0	2	6	0x0000	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+29	0	2	6	0x0001	0	1	provisional	NRS mapper table; NESdev mapper list	NESdev classifies as homebrew.	any	any	any
+30	0	2	6	0x0002	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+30	1	2	6	0x0002	1	1	confirmed	NESdev UNROM 512 (submapper 1); NESdev NES 2.0 submappers	UNROM-512 without bus conflicts; No-Intro 20251003: 23 ROMs.	any	any	any
+30	4	2	6	0x0002	4	1	confirmed	NESdev UNROM 512 (submapper 4); NRS mapper table	UNROM-512 with cartridge LED register (8-BIT XMAS 2013/2014); No-Intro 20251003: 2 ROMs.	any	any	any
+31	0	2	6	0x0003	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+32	0	2	2	0x0009	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+32	1	2	2	0x0009	1	1	confirmed	NESdev NES 2.0 submappers (032.1); NESdev INES Mapper 032; NRS mapper table	Irem G-101 Major League (fixed one-screen mirroring and PRG banking); No-Intro 20251003: 1 ROM.	any	any	any
+33	0	2	2	0x000A	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+34	1	2	3	0x000C	0	1	confirmed	NESdev INES Mapper 034 (NINA-001/NINA-002); NESdev NES 2.0 submappers; NRS mapper table	AVE NINA-001/NINA-002 board (Impossible Mission II); No-Intro 20251003: 2 ROMs.	any	any	any
+34	2	2	0	0x0013	0	1	confirmed	NESdev INES Mapper 034 (BNROM); NESdev NES 2.0 submappers (034.2)	BNROM/I-IM (submapper 2); No-Intro 20251003: 32 ROMs.	any	any	any
+35	0	2	4	0x0043	0	0	confirmed	NESdev J.Y. Company ASIC (INES Mapper 209/35); NRS mapper table	Old mapper 35 was a duplicate of mapper 209 with explicit 8 KiB WRAM; with NES 2.0 PRG-RAM size field same behavior as 209.0; No-Intro 20251003: 1 ROM.	any	any	any
+36	0	2	4	0x0000	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+37	0	2	0	0x000F	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+38	0	2	4	0x0068	0	1	confirmed	NESdev INES Mapper 038; NRS mapper table	Bit Corp PCI556 (Crime Busters); No-Intro 20251003: 1 ROM.	any	any	any
+40	0	2	4	0x0001	0	1	provisional	NRS mapper table; NESdev mapper list	NRS names NTDEC 2722; NESdev icon is Whirlwind Manu.	any	any	any
+41	0	2	4	0x0002	0	1	confirmed	NRS mapper table; NESdev mapper list	Caltron 6-in-1 (USA) (Unl).	any	any	any
+42	0	2	4	0x004C	0	1	confirmed	NESdev INES Mapper 042; NRS mapper table	FDS conversion AC08/LH09; No-Intro 20251003: 3 ROMs.	any	any	any
+42	2	2	4	0x004C	2	1	confirmed	NESdev INES Mapper 042; NRS mapper table	Kaiser KS-018 FDS conversion (Green Beret); No-Intro 20251003: 2 ROMs.	any	any	any
+43	0	2	4	0x0062	0	1	confirmed	NESdev INES Mapper 043; NRS mapper table	TONY-I / YS-612 SMB2j FDS conversion; No-Intro 20251003: 2 ROMs.	any	any	any
+45	0	2	4	0x001D	0	1	confirmed	NESdev INES Mapper 045; NRS mapper table	TC3294 / GA23C multicart; No-Intro 20251003: 13 ROMs.	any	any	any
+46	0	2	3	0x0002	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+47	0	2	0	0x000A	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+48	0	2	2	0x000B	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+48	1	2	2	0x000B	1	1	confirmed	NESdev INES Mapper 048; NRS mapper table	Taito TC0690 Jetsons IRQ timing; No-Intro 20251003: 1 ROM.	any	any	any
+50	0	2	4	0x009F	0	1	confirmed	NESdev INES Mapper 050; NRS mapper table	N-32 (761214) SMB2j FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+56	0	2	4	0x0003	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+57	0	2	4	0x004B	0	1	confirmed	NESdev INES Mapper 057; NRS mapper table	GK 47-in-1 / SuperGK multicart; No-Intro 20251003: 3 ROMs.	any	any	any
+58	0	2	4	0x001E	0	1	confirmed	NESdev INES Mapper 058; NRS mapper table	GK-192 / NROM-CNROM multicarts; No-Intro 20251003: 12 ROMs.	any	any	any
+59	0	2	4	0x0027	0	1	confirmed	NESdev INES Mapper 059; NRS mapper table	BMC-T3H53 / D1038 multicart; No-Intro 20251003: 8 ROMs.	any	any	any
+60	0	2	4	0x0037	0	1	confirmed	NESdev INES Mapper 060; NRS mapper table	Reset-based NROM-128 4-in-1; No-Intro 20251003: 5 ROMs.	any	any	any
+61	0	2	4	0x00B2	0	1	confirmed	NESdev INES Mapper 061; NRS mapper table	GS-2017 CHR-RAM multicart variant (15-in-1 DIGITALezLG patched dump); No-Intro 20251003: 1 ROM.	any	zero	any
+61	0	2	4	0x00C1	0	1	confirmed	NESdev INES Mapper 061; NRS mapper table	NTDEC 0324 CHR-ROM variant (HQ 15-in-1); header-matched by CHR-ROM; No-Intro 20251003: not present in DAT.	any	nonzero	any
+62	0	2	4	0x0073	0	1	confirmed	NESdev INES Mapper 062; NRS mapper table	K-1016/N-190B address-latch multicart; No-Intro 20251003: 1 ROM.	any	any	any
+63	0	2	4	0x0004	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+64	0	2	3	0x0003	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+65	0	2	2	0x000C	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+66	0	2	0	0x0009	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+67	0	2	2	0x000D	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+68	0	2	2	0x000E	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+68	1	2	2	0x000E	1	1	confirmed	NESdev NES 2.0 submappers (068.1); NRS mapper table	Sunsoft-4 Dual Cartridge System; No-Intro 20251003: 4 ROMs.	any	any	any
+69	0	2	2	0x000F	0	1	confirmed	NRS mapper table; NESdev mapper list	Used in Western Sunsoft releases too.	any	any	any
+70	0	2	2	0x002E	0	1	confirmed	NESdev INES Mapper 070; NRS mapper table	Bandai UOROM; No-Intro 20251003: 4 ROMs.	any	any	any
+71	0	2	3	0x0001	0	1	confirmed	NRS mapper table; NESdev mapper list	Firehawk (USA).	any	any	any
+71	1	2	3	0x0001	1	1	confirmed	NESdev NES 2.0 submappers (071.1); NESdev INES Mapper 071; NRS mapper table	Fire Hawk BF9097 single-screen mirroring; No-Intro 20251003: 2 ROMs.	any	any	any
+72	0	2	2	0x0010	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+73	0	2	2	0x0011	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+75	0	2	2	0x0012	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+76	0	2	2	0x0013	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+77	0	2	2	0x0014	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+78	0	2	2	0x0015	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+78	1	2	2	0x0015	1	1	confirmed	NESdev NES 2.0 submappers (078.1); NESdev INES Mapper 078; NRS mapper table	Uchuusen Cosmo Carrier (single-screen mirroring); No-Intro 20251003: 1 ROM.	any	any	any
+78	3	2	2	0x0015	3	1	confirmed	NESdev NES 2.0 submappers (078.3); NESdev INES Mapper 078; NRS mapper table	Holy Diver (mapper-controlled H/V mirroring); No-Intro 20251003: 1 ROM.	any	any	any
+79	0	2	3	0x0004	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+74	0	2	4	0x003C	0	1	confirmed	NESdev INES Mapper 074; NRS mapper table	Waixing 43-393 / 860908C; No-Intro 20251003: 5 ROMs.	any	any	any
+80	0	2	2	0x0016	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+81	0	2	4	0x0005	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+82	0	2	2	0x0017	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+83	0	2	4	0x0006	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+83	1	2	4	0x0006	1	1	confirmed	NESdev INES Mapper 083 (submapper 1); NRS mapper table	Cony NC-24/82-07-17J (large CHR); No-Intro 20251003: 3 ROMs.	any	any	any
+85	0	2	2	0x0018	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+85	1	2	2	0x0018	1	1	confirmed	NESdev NES 2.0 submappers (085.1); NRS mapper table	VRC7b; No-Intro 20251003: 3 ROMs.	any	any	any
+85	2	2	2	0x0018	2	1	confirmed	NESdev NES 2.0 submappers (085.2); NRS mapper table	VRC7a (Lagrange Point); No-Intro 20251003: 1 ROM.	any	any	any
+86	0	2	2	0x0019	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+86	1	2	4	0x00AE	1	1	provisional	NESdev NES 2.0 submappers proposals (086.1); NRS mapper 086 implementation	Bootleg JF-13 with UM5100 DPCM speech; No-Intro 20251003: 1 ROM.	any	any	any
+87	0	2	2	0x002C	0	1	confirmed	NESdev INES Mapper 087 (J87); NRS mapper table	J87 (Jaleco/Konami/Taito); old mapper 101 is the CHR bit-reversed variant; No-Intro 20251003: 16 ROMs.	any	any	any
+88	0	2	2	0x001A	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+89	0	2	2	0x001B	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+90	0	2	4	0x0007	0	1	provisional	NRS mapper table; NESdev mapper list	NRS board code EL861226C.	any	any	any
+91	0	2	4	0x0008	0	1	confirmed	NESdev INES Mapper 091 (submapper 0); NRS mapper table	JY Company 91 board (JY830623C/YY840238C); No-Intro 20251003: 10 ROMs.	any	any	any
+91	1	2	4	0x0008	1	1	confirmed	NESdev INES Mapper 091 (submapper 1); NRS mapper table	EJ-006-1 original Super Fighter III board; No-Intro 20251003: 1 ROM.	any	any	any
+92	0	2	2	0x001C	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+93	0	2	2	0x001D	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+94	0	2	0	0x0011	0	1	provisional	NRS mapper table	NRS names old mapper 94 Nintendo UN1ROM; NESdev icon is Capcom.	any	any	any
+95	0	2	2	0x001E	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+96	0	2	2	0x001F	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+97	0	2	2	0x0020	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+99	0	2	0	0x0010	0	1	confirmed	NRS mapper table; NESdev mapper list	Console type field carries Vs. details.	any	any	any
+103	0	2	4	0x00B0	0	1	confirmed	NESdev INES Mapper 103; NRS mapper table	Whirlwind Manu LH30 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+104	0	2	3	0x000E	0	1	confirmed	NESdev PEGASUS 5 IN 1; NRS mapper table	Pegasus 5-in-1 (Golden Five); No-Intro 20251003: 1 ROM.	any	any	any
+105	0	2	0	0x000D	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+106	0	2	4	0x00BF	0	1	confirmed	NESdev INES Mapper 106; NRS mapper table	890418 Super Mario Bros. 3 bootleg; No-Intro 20251003: 1 ROM.	any	any	any
+107	0	2	4	0x0094	0	1	confirmed	NESdev INES Mapper 107; NRS mapper table	Magic Dragon (Magicseries); No-Intro 20251003: 1 ROM.	any	any	any
+108	1	2	4	0x004F	1	1	confirmed	NESdev INES Mapper 108 (submapper 1); NRS mapper table	DH-08 Bubble Bobble CHR-RAM release; No-Intro 20251003: 1 ROM.	any	any	any
+108	2	2	4	0x004F	2	1	confirmed	NESdev INES Mapper 108 (submapper 2); NRS mapper table	Whirlwind Manu Bubble Bobble CHR-ROM release; No-Intro 20251003: 1 ROM.	any	any	any
+108	3	2	4	0x004F	0	1	confirmed	NESdev INES Mapper 108 (submapper 3); NRS mapper table	DH-08 FDS conversion with full-range PRG bank switch (Falsion, Meikyuu Jiin Dababa); No-Intro 20251003: 3 ROMs.	any	any	any
+108	4	2	4	0x004F	4	1	confirmed	NESdev INES Mapper 108 (submapper 4); NRS mapper table	LE05 Pro Wrestling FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+111	0	2	6	0x0004	0	1	confirmed	NRS mapper table; NESdev mapper list	NRS description GTROM/Chinese MMC1.	any	any	any
+112	0	2	4	0x0009	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+113	0	2	3	0x0005	0	1	confirmed	NRS mapper table; NESdev mapper list	NESdev icon AVE; HES 6-Pak (Australia).	any	any	any
+114	0	2	4	0x0039	0	1	confirmed	NESdev INES Mapper 114 (submapper 0); NRS mapper table	Sugar Softec 114 (fixed scramble); No-Intro 20251003: 5 ROMs.	any	any	any
+114	1	2	4	0x0039	1	1	confirmed	NESdev INES Mapper 114 (submapper 1); NESdev NES 2.0 submappers (114.1); NRS mapper table	Sugar Softec 114 Boogerman scramble; No-Intro 20251003: 1 ROM.	any	any	any
+115	0	2	4	0x0024	0	1	confirmed	NESdev INES Mapper 115; NRS mapper table	Kashin SFC-02B/-03/-004; No-Intro 20251003: 9 ROMs.	any	any	any
+116	0	2	4	0x0034	0	1	confirmed	NESdev INES Mapper 116 (submapper 0); NRS mapper table	Gouder SOMARI-P (Huang-1); No-Intro 20251003: 5 ROMs.	any	any	any
+116	2	2	4	0x0034	2	1	confirmed	NESdev INES Mapper 116; NRS mapper table	Gouder SOMARI-P (Huang-2); No-Intro 20251003: 1 ROM.	any	any	any
+117	0	2	4	0x005C	0	1	confirmed	NESdev INES Mapper 117; NRS mapper table	Future Media 117 board; No-Intro 20251003: 2 ROMs.	any	any	any
+118	0	2	0	0x000B	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+119	0	2	0	0x000C	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+120	0	2	4	0x000A	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description is FDS Tobidase Daisakusen; example cites LH15.	any	any	any
+121	0	2	4	0x0020	0	1	confirmed	NESdev INES Mapper 121; NRS mapper table	Kashin A9711/A9713; No-Intro 20251003: 10 ROMs.	any	any	any
+122	0	2	4	0x00A2	0	1	confirmed	NESdev INES Mapper 122; NRS mapper table	JY043; No-Intro 20251003: 1 ROM.	any	any	any
+123	0	2	4	0x005A	0	1	confirmed	NESdev INES Mapper 123; NRS mapper table	Kashin H2288; No-Intro 20251003: 2 ROMs.	any	any	any
+125	0	2	4	0x0098	0	1	confirmed	NESdev INES Mapper 125; NRS mapper table	Whirlwind Manu LH32 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+127	0	2	4	0x0084	0	1	confirmed	NESdev INES Mapper 127; NRS mapper table	Double Dragon II pirate board; No-Intro 20251003: 1 ROM.	any	any	any
+132	0	2	4	0x000B	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+133	0	2	4	0x0049	0	1	confirmed	NESdev INES Mapper 133; NRS mapper table	Sachen 3009 / 72008; No-Intro 20251003: 3 ROMs.	any	any	any
+134	0	2	4	0x0053	0	1	confirmed	NESdev INES Mapper 134; NRS mapper table	WX-KB4K / T4A54A / BS-5652 / A9716 multicart; No-Intro 20251003: 3 ROMs.	any	any	any
+136	0	2	4	0x0040	0	1	confirmed	NESdev INES Mapper 136; NRS mapper table	Sachen 3011 / Joy Van JV001; No-Intro 20251003: 4 ROMs.	any	any	any
+137	0	2	4	0x000C	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description SA8259D; example The Great Wall (Asia).	any	any	any
+138	0	2	4	0x000D	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description SA8259B.	any	any	any
+139	0	2	4	0x000E	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description SA8259C.	any	any	any
+140	0	2	2	0x0021	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+141	0	2	4	0x000F	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description 2M-RAM-COB.	any	any	any
+142	0	2	4	0x003B	0	1	confirmed	NESdev INES Mapper 142; NRS mapper table	Kaiser KS7032 (KS202); No-Intro 20251003: 5 ROMs.	any	any	any
+143	0	2	4	0x0010	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description TC-A001-72P/SA-014.	any	any	any
+144	0	2	3	0x0006	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+145	0	2	4	0x0011	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description SA-72007.	any	any	any
+147	0	2	4	0x0055	0	1	confirmed	NESdev INES Mapper 147; NRS mapper table	Sachen 3012 / 3018 (JV001); No-Intro 20251003: 2 ROMs.	any	any	any
+148	0	2	4	0x0012	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description SA-008-A.	any	any	any
+149	0	2	4	0x0013	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description SA-0036; example Taiwan Mahjong 16 (Sachen).	any	any	any
+150	0	2	4	0x0014	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description SA-015/SA-630.	any	any	any
+152	0	2	2	0x002D	0	1	confirmed	NESdev INES Mapper 152; NRS mapper table	Bandai UOROM 1SM; No-Intro 20251003: 6 ROMs.	any	any	any
+153	0	2	2	0x0000	3	1	confirmed	NESdev INES Mapper 153; NESdev NES 2.0 submappers (016.3); NRS mapper table	Bandai LZ93D50 with 8 KiB PRG-RAM (Famicom Jump II); No-Intro 20251003: 1 ROM.	any	any	any
+156	0	2	4	0x002F	0	1	confirmed	NESdev INES Mapper 156; NRS mapper table	Daou DIS23C01 (DAOU 245); No-Intro 20251003: 5 ROMs.	any	any	any
+163	0	2	4	0x0017	0	1	confirmed	NESdev INES Mapper 163; NRS mapper table	Nanjing FC-001; No-Intro 20251003: 70 ROMs.	any	any	any
+164	0	2	4	0x003D	0	1	confirmed	NESdev INES Mapper 164; NRS mapper table	Yancheng cy2000-3 / PEC-9588; No-Intro 20251003: 5 ROMs.	any	any	any
+165	0	2	4	0x002E	0	1	confirmed	NESdev INES Mapper 165; NRS mapper table	Mapper 165 MMC2+MMC3 hybrid; No-Intro 20251003: 6 ROMs.	any	any	any
+167	0	2	4	0x009D	0	1	confirmed	NESdev INES Mapper 167; NRS mapper table	Subor Learning Machine IV; No-Intro 20251003: 1 ROM.	any	any	any
+168	0	2	3	0x0009	0	1	confirmed	NESdev INES Mapper 168; NRS mapper table	Racermate Challenge II board; No-Intro 20251003: 6 ROMs.	any	any	any
+169	0	2	4	0x0067	0	1	confirmed	NESdev INES Mapper 169; NRS mapper table	Yuxing Educational Computer; No-Intro 20251003: 2 ROMs.	any	any	any
+170	0	2	4	0x008B	0	1	confirmed	NESdev INES Mapper 170; NRS mapper table	Fujiya NROM (Thinking Game Collection); No-Intro 20251003: 1 ROM.	any	any	any
+172	0	2	4	0x0048	0	1	confirmed	NESdev INES Mapper 172; NRS mapper table	Super Mega P-4070 (JV001); No-Intro 20251003: 3 ROMs.	any	any	any
+173	0	2	4	0x0029	0	1	confirmed	NESdev INES Mapper 173; NRS mapper table	Idea-Tek ET-xx; No-Intro 20251003: 7 ROMs.	any	any	any
+176	0	2	4	0x0032	0	1	confirmed	NESdev INES Mapper 176 (submapper 0); NRS mapper table	8025 multicart (LP-8002KB/SFC-12B); No-Intro 20251003: 5 ROMs.	any	any	any
+176	1	2	4	0x0044	0	1	confirmed	NESdev INES Mapper 176 (submapper 1); NESdev NES 2.0 submappers	FK23C / BS-xxx multicart; No-Intro 20251003: 4 ROMs.	any	any	any
+176	2	2	4	0x0015	0	1	confirmed	NESdev INES Mapper 176 (submapper 2); NESdev NES 2.0 submappers	Waixing FS005/FS006; No-Intro 20251003: 87 ROMs.	any	any	any
+154	0	2	2	0x0022	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+155	0	2	0	0x0001	3	1	confirmed	NESdev INES Mapper 155 / MMC1; NESdev NES 2.0 submappers (001.3); NRS mapper table	Nintendo MMC1A revision (SxROM/MMC1A); No-Intro 20251003: 2 ROMs.	any	any	any
+157	0	2	2	0x0023	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+158	0	2	3	0x000D	0	1	confirmed	NESdev INES Mapper 158; NRS mapper table	Tengen 800037 (RAMBO-1 extended mirroring); No-Intro 20251003: 1 ROM.	any	any	any
+159	0	2	2	0x0024	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+162	0	2	4	0x0021	0	1	confirmed	NESdev INES Mapper 162; NRS mapper table	Waixing FS304; No-Intro 20251003: 10 ROMs.	any	any	any
+177	0	2	4	0x001B	0	1	confirmed	NESdev INES Mapper 177; NRS mapper table	Hengge Dianzi; No-Intro 20251003: 14 ROMs.	any	any	any
+178	0	2	4	0x0018	0	1	confirmed	NESdev INES Mapper 178; NRS mapper table	Waixing FS305 / Nanjing NJ0430; No-Intro 20251003: 30 ROMs.	any	any	any
+178	1	2	4	0x0018	1	1	confirmed	NESdev INES Mapper 178 (submapper 1); NESdev NES 2.0 submappers; NRS mapper table	Gameinis infrared sensor variant (Boxing + Soccer, Ping Pong); No-Intro 20251003: 3 ROMs.	any	any	any
+178	2	2	4	0x0018	2	1	confirmed	NESdev INES Mapper 178 (submapper 2); NRS mapper table	TMS5220 LPC speech variant (Sistema Cyber); No-Intro 20251003: 1 ROM.	any	any	any
+178	3	2	4	0x0018	3	1	confirmed	NESdev INES Mapper 178 (submapper 3); NRS mapper table	PB030703-1x1 solder-pad read-out variant (42-in-1 Y2K); No-Intro 20251003: 1 ROM.	any	any	any
+180	0	2	2	0x0025	0	1	provisional	NRS mapper table; NESdev mapper list	NESdev icon Nichibutsu; NRS description Inverse UNROM.	any	any	any
+183	0	2	4	0x0079	0	1	confirmed	NESdev INES Mapper 183; NRS mapper table	09035 Shui Guan Pipe VRC4 clone; No-Intro 20251003: 1 ROM.	any	any	any
+184	0	2	2	0x0026	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+185	0	2	0	0x0012	0	1	confirmed	NRS mapper table; NESdev mapper list	B-Wings (Japan).	any	any	any
+185	4	2	0	0x0012	4	1	confirmed	NESdev NES 2.0 submappers (185.4); NESdev CNROM	CNROM+Security enable value 0; No-Intro 20251003: 1 ROM.	any	any	any
+185	5	2	0	0x0012	5	1	confirmed	NESdev NES 2.0 submappers (185.5); NESdev CNROM	CNROM+Security enable value 1; No-Intro 20251003: 3 ROMs.	any	any	any
+185	6	2	0	0x0012	6	1	confirmed	NESdev NES 2.0 submappers (185.6); NESdev CNROM	CNROM+Security enable value 2; No-Intro 20251003: 5 ROMs.	any	any	any
+185	7	2	0	0x0012	7	1	confirmed	NESdev NES 2.0 submappers (185.7); NESdev CNROM	CNROM+Security enable value 3; No-Intro 20251003: 2 ROMs.	any	any	any
+176	5	2	4	0x00AA	5	1	confirmed	NESdev INES Mapper 176 (submapper 5); NRS mapper table	HST-162 (Game 500-in-1); No-Intro 20251003: 1 ROM.	any	any	any
+186	0	2	2	0x0030	0	1	confirmed	NESdev INES Mapper 186; NRS mapper table	Fukutake Study Box SBX-01 BIOS; No-Intro 20251003: 1 ROM.	any	any	any
+187	0	2	4	0x005B	0	1	confirmed	NESdev INES Mapper 187; NRS mapper table	Kashin A98402; No-Intro 20251003: 2 ROMs.	any	any	any
+188	0	2	2	0x0027	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+189	0	2	4	0x0025	0	1	confirmed	NESdev INES Mapper 189; NRS mapper table	TXC 189 / PT8154; No-Intro 20251003: 9 ROMs.	any	any	any
+190	0	2	4	0x006F	0	1	confirmed	NESdev INES Mapper 190; NRS mapper table	Zemina 190 (Magic Kid Googoo); No-Intro 20251003: 1 ROM.	any	any	any
+191	0	2	4	0x005E	0	1	confirmed	NESdev INES Mapper 191; NRS mapper table	Xianfeng 191 (Dushen 4-in-1), submapper 0; No-Intro 20251003: 2 ROMs.	any	any	any
+192	0	2	4	0x0041	0	1	confirmed	NESdev INES Mapper 192; NRS mapper table	Waixing FS308; No-Intro 20251003: 4 ROMs.	any	any	any
+193	0	2	4	0x003F	0	1	confirmed	NESdev INES Mapper 193; NRS mapper table	NTDEC TC-112; No-Intro 20251003: 4 ROMs.	any	any	any
+194	0	2	4	0x0046	0	1	confirmed	NESdev INES Mapper 194; NRS mapper table	Waixing 194 (MMC3 mixed CHR); No-Intro 20251003: 4 ROMs.	any	any	any
+195	0	2	4	0x0028	0	1	confirmed	NESdev INES Mapper 195; NRS mapper table	Waixing FS303; No-Intro 20251003: 8 ROMs.	any	any	any
+196	0	2	4	0x002A	2	1	confirmed	NESdev INES Mapper 196 (submapper 0); NRS mapper table	MRCM 196 (submapper 0 heuristic); No-Intro 20251003: 1 ROM.	any	any	any
+196	1	2	4	0x002A	1	1	confirmed	NESdev INES Mapper 196 (submapper 1); NRS mapper table	MRCM 196 (A0=A1); No-Intro 20251003: 3 ROMs.	any	any	any
+196	2	2	4	0x002A	0	1	confirmed	NESdev INES Mapper 196 (submapper 2); NRS mapper table	MRCM 196 (A0=A2); No-Intro 20251003: 7 ROMs.	any	any	any
+196	3	2	4	0x002A	3	1	confirmed	NESdev INES Mapper 196 (submapper 3); NRS mapper table	MRCM 196 (A0=A1, mapper 189 PRG); No-Intro 20251003: 1 ROM.	any	any	any
+197	0	2	4	0x0060	0	1	confirmed	NESdev INES Mapper 197 (submapper 0); NRS mapper table	Kashin TLROM-512 (submapper 0); No-Intro 20251003: 2 ROMs.	any	any	any
+197	1	2	4	0x0060	1	1	confirmed	NESdev INES Mapper 197 (submapper 1); NRS mapper table	Kashin TLROM-512 (submapper 1); No-Intro 20251003: 1 ROM.	any	any	any
+197	2	2	4	0x0060	2	1	confirmed	NESdev INES Mapper 197 (submapper 2); NRS mapper table	Kashin TLROM-512 (submapper 2); No-Intro 20251003: 2 ROMs.	any	any	any
+198	0	2	4	0x0052	0	1	confirmed	NESdev INES Mapper 198; NRS mapper table	Xianfeng BJ-0026 (Tunshi Tiandi); No-Intro 20251003: 3 ROMs.	any	any	any
+199	0	2	4	0x002C	0	1	confirmed	NESdev INES Mapper 199; NRS mapper table	Waixing FS309; No-Intro 20251003: 6 ROMs.	any	any	any
+205	0	2	4	0x00B3	0	1	confirmed	NESdev INES Mapper 205; NRS mapper table	JC-016-2 multicart; No-Intro 20251003: 1 ROM.	any	any	any
+206	0	2	2	0x0028	0	1	confirmed	NRS mapper table; NESdev mapper list	Western releases such as Tengen-published Fantasy Zone used this Namco board.	any	any	any
+206	1	2	2	0x0028	1	1	confirmed	NESdev NES 2.0 submappers (206.1); NRS mapper table	Namco N118 with unbanked 32 KiB PRG (Namcot 3407/3417/3451); No-Intro 20251003: 9 ROMs.	any	any	any
+207	0	2	2	0x0029	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+208	0	2	4	0x0078	0	1	confirmed	NESdev INES Mapper 208 (submapper 0); NRS mapper table	SL-37017 Street Fighter IV; No-Intro 20251003: 1 ROM.	any	any	any
+208	1	2	4	0x0078	1	1	confirmed	NESdev INES Mapper 208 (submapper 1); NRS mapper table	SL-37017 Mortal Kombat (JJ-01); No-Intro 20251003: 1 ROM.	any	any	any
+209	0	2	4	0x0043	0	1	confirmed	NESdev J.Y. Company ASIC (INES Mapper 209); NRS mapper table	J.Y. Company ASIC (mapper 209); No-Intro 20251003: 4 ROMs.	any	any	any
+210	0	2	2	0x002A	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+210	1	2	2	0x002A	1	1	confirmed	NESdev NES 2.0 submappers (210.1); NRS mapper table	Namco 175; No-Intro 20251003: 5 ROMs.	any	any	any
+210	2	2	2	0x002A	2	1	confirmed	NESdev NES 2.0 submappers (210.2); NRS mapper table	Namco 340; No-Intro 20251003: 9 ROMs.	any	any	any
+211	0	2	4	0x0043	0	0	confirmed	NESdev J.Y. Company ASIC (INES Mapper 209/211); NRS mapper table	Old mapper 211 was a duplicate of mapper 209 defined before $D001.3 was known; same behavior as 209.0; No-Intro 20251003: 3 ROMs.	any	any	any
+212	0	2	4	0x0038	0	1	confirmed	NESdev INES Mapper 212; NRS mapper table	CS669 / Super HiK 300-in-1 multicart; No-Intro 20251003: 5 ROMs.	any	any	any
+215	0	2	4	0x001C	0	1	confirmed	NESdev INES Mapper 215; NESdev NES 2.0 submappers; NRS mapper table	Sugar Softec UNL-8237; No-Intro 20251003: 14 ROMs.	any	any	any
+216	0	2	4	0x0030	0	1	confirmed	NESdev INES Mapper 216; NRS mapper table	Mapper 216 (Bonza / RCM); No-Intro 20251003: 5 ROMs.	any	any	any
+218	0	2	6	0x0007	0	1	confirmed	NESdev INES Mapper 218; NRS mapper table	Magic Floor / Starfight single-chip cartridge; No-Intro 20251003: 2 ROMs.	any	any	any
+219	0	2	4	0x007A	0	1	confirmed	NESdev INES Mapper 219; NRS mapper table	Kashin A9746/A9461 (Toy Story); No-Intro 20251003: 1 ROM.	any	any	any
+221	0	2	4	0x00B4	0	1	confirmed	NESdev INES Mapper 221; NRS mapper table	NTDEC N625092; No-Intro 20251003: 1 ROM.	any	any	any
+222	1	2	4	0x0061	1	1	confirmed	NESdev INES Mapper 222; NRS mapper table	CTC-31 (Dragon Ninja); No-Intro 20251003: 1 ROM.	any	any	any
+222	2	2	4	0x0061	2	1	confirmed	NESdev INES Mapper 222; NRS mapper table	CTC 810343-C (Super Bros. 8); No-Intro 20251003: 2 ROMs.	any	any	any
+224	0	2	4	0x0016	1	1	confirmed	NESdev INES Mapper 224; NESdev NES 2.0 Mapper 268 (submapper 1); NRS mapper table	Jncota KT-008 (Mindkids AA6023); No-Intro 20251003: 41 ROMs.	any	any	any
+225	0	2	4	0x0033	0	1	confirmed	NESdev INES Mapper 225; NRS mapper table	ET-4310 / K-1010 multicart; No-Intro 20251003: 5 ROMs.	any	any	any
+226	0	2	4	0x002B	0	1	confirmed	NESdev INES Mapper 226; NRS mapper table	0380/910307 multicart; No-Intro 20251003: 6 ROMs.	any	any	any
+227	0	2	4	0x001F	0	1	confirmed	NESdev INES Mapper 227; NRS mapper table	FW-01 / 810449-C-A1 multicart; No-Intro 20251003: 11 ROMs.	any	any	any
+228	0	2	3	0x000A	0	1	confirmed	NESdev INES Mapper 228; NRS mapper table	Active Enterprises Action 52 board; No-Intro 20251003: 4 ROMs.	any	any	any
+229	0	2	4	0x0075	0	1	confirmed	NESdev INES Mapper 229; NRS mapper table	BMC 31-in-1 multicart; No-Intro 20251003: 1 ROM.	any	any	any
+232	0	2	3	0x0007	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+232	1	2	3	0x0007	1	1	confirmed	NESdev NES 2.0 submappers (232.1); NESdev mapper 232	Aladdin Deck Enhancer variant; No-Intro 20251003: 7 ROMs.	any	any	any
+234	0	2	3	0x000B	0	1	confirmed	NESdev INES Mapper 234; NRS mapper table	Maxi 15 multicart; No-Intro 20251003: 4 ROMs.	any	any	any
+235	0	2	4	0x0042	0	1	confirmed	NESdev INES Mapper 235; NRS mapper table	Golden Game 235 multicart; No-Intro 20251003: 4 ROMs.	any	any	any
+238	0	2	4	0x0077	0	1	confirmed	NESdev INES Mapper 238; NRS mapper table	Sakano MMC3 (Contra Fighter); No-Intro 20251003: 1 ROM.	any	any	any
+240	0	2	4	0x0031	0	1	confirmed	NESdev INES Mapper 240; NRS mapper table	GNROM-like 240 board; No-Intro 20251003: 5 ROMs.	any	any	any
+241	0	2	4	0x0019	0	1	confirmed	NESdev INES Mapper 241; NRS mapper table	BxROM with WRAM (Hengge/educational); No-Intro 20251003: 21 ROMs.	any	any	any
+242	0	2	4	0x0026	0	1	confirmed	NESdev INES Mapper 242; NRS mapper table	43-272 / ET-113 multicart; No-Intro 20251003: 9 ROMs.	any	any	any
+242	1	2	4	0x0026	1	1	confirmed	NESdev INES Mapper 242; NRS mapper table	43-272 / ET-113 multicart with CHR-RAM write-protected in NROM modes; No-Intro 20251003: 3 ROMs.	any	any	any
+243	0	2	4	0x0014	1	1	confirmed	NESdev INES Mapper 243; NRS mapper table	Sachen SA-020A; No-Intro 20251003: 1 ROM.	any	any	any
+244	0	2	4	0x0069	0	1	confirmed	NESdev INES Mapper 244; NRS mapper table	C&E Decathlon; No-Intro 20251003: 1 ROM.	any	any	any
+245	0	2	4	0x0063	0	1	confirmed	NESdev INES Mapper 245; NRS mapper table	Waixing F003 (Dragon Quest VI/VII); No-Intro 20251003: 2 ROMs.	any	any	any
+246	0	2	4	0x0056	0	1	confirmed	NESdev INES Mapper 246; NRS mapper table	G0151-1 (Fengshenbang); No-Intro 20251003: 2 ROMs.	any	any	any
+249	0	2	4	0x004E	0	1	confirmed	NESdev INES Mapper 249 (T9552); NRS mapper table	T9552 43-319 board with mapper 249 file bank order; No-Intro 20251003: 3 ROMs.	any	any	any
+250	0	2	4	0x0058	0	1	confirmed	NESdev INES Mapper 250; NRS mapper table	Nitra L4015; No-Intro 20251003: 2 ROMs.	any	any	any
+252	0	2	4	0x009C	0	1	confirmed	NESdev INES Mapper 252; NRS mapper table	Waixing 252 (Sangokushi Chuugen no Hasha); No-Intro 20251003: 1 ROM.	any	any	any
+253	0	2	4	0x002D	0	1	confirmed	NESdev INES Mapper 253; NRS mapper table	Waixing 253 (VRC4e clone); No-Intro 20251003: 6 ROMs.	any	any	any
+256	0	2	5	0x0000	0	1	confirmed	NRS mapper table; NESdev mapper list	NRS description OneBus.	any	any	any
+258	0	2	4	0x005F	0	1	confirmed	NESdev NES 2.0 Mapper 258; NRS mapper table	Shanghai Paradise 158B; No-Intro 20251003: 2 ROMs.	any	any	any
+262	0	2	4	0x0070	0	1	confirmed	NESdev NES 2.0 Mapper 262; NRS mapper table	Sachen Street Heroes (MMC3 mixed CHR/VRAM); No-Intro 20251003: 1 ROM.	any	any	any
+263	0	2	4	0x0059	0	1	confirmed	NESdev NES 2.0 Mapper 263; NRS mapper table	Rex Soft UNL-KOF97 (scrambled MMC3); No-Intro 20251003: 2 ROMs.	any	any	any
+264	0	2	4	0x0006	2	1	confirmed	NESdev INES Mapper 083 / NES 2.0 Mapper 264; NRS mapper table	Yoko NC-14/82-05-26J 2-in-1; No-Intro 20251003: 2 ROMs.	any	any	any
+266	0	2	4	0x0083	0	1	confirmed	NESdev NES 2.0 Mapper 266; NRS mapper table	City Fighter IV; No-Intro 20251003: 1 ROM.	any	any	any
+268	0	2	4	0x0016	0	1	confirmed	NESdev NES 2.0 Mapper 268 (submapper 0); NRS mapper table	Coolboy/Mindkids AA6023; No-Intro 20251003: 79 ROMs.	any	any	any
+268	1	2	4	0x0016	1	0	confirmed	NESdev NES 2.0 Mapper 268 (submapper 1); NESdev NES 2.0 submappers	Mindkids AA6023 at $5000-$5FFF, same behavior as old mapper 224.0; No-Intro 20251003: 13 ROMs.	any	any	any
+268	3	2	4	0x0016	3	1	confirmed	NESdev NES 2.0 Mapper 268 (submapper 3); NESdev NES 2.0 submappers	AA6023B later revision ($5000); No-Intro 20251003: 4 ROMs.	any	any	any
+268	8	2	4	0x0016	8	1	confirmed	NESdev NES 2.0 Mapper 268 (submapper 8); NESdev NES 2.0 submappers	SMD72A_V5S_V01 board ($6000) with write-protectable CHR-RAM; No-Intro 20251003: 3 ROMs.	any	any	any
+270	0	2	5	0x0001	0	1	provisional	NRS mapper table; NESdev mapper list	NRS description VT42xx; NESdev icon is generic pirate.	any	any	any
+272	0	2	4	0x0076	0	1	confirmed	NESdev NES 2.0 Mapper 272; NRS mapper table	J-2012-II Boku Dracula-kun bootleg; No-Intro 20251003: 1 ROM.	any	any	any
+284	0	2	6	0x0006	0	1	confirmed	NESdev NES 2.0 Mapper 284; NRS mapper table	DripGame (UNL-DRIPGAME); No-Intro 20251003: 4 ROMs.	any	any	any
+254	0	2	4	0x00BD	0	1	confirmed	NESdev INES Mapper 254; NRS mapper table	Pikachu Y2K; No-Intro 20251003: 1 ROM.	any	any	any
+260	0	2	4	0x00BA	0	1	confirmed	NESdev NES 2.0 Mapper 260; NRS mapper table	HP10xx-HP20xx multicart; No-Intro 20251003: 1 ROM.	any	any	any
+285	1	2	4	0x008E	1	1	confirmed	NESdev NES 2.0 Mapper 285 (submapper 1); NRS mapper table	JY-066 / GF-401CD Highway Star bootleg; No-Intro 20251003: 1 ROM.	any	any	any
+286	0	2	4	0x0023	0	1	confirmed	NESdev NES 2.0 Mapper 286; NRS mapper table	Benshieng BS-5 multicart; No-Intro 20251003: 10 ROMs.	any	any	any
+289	0	2	4	0x0065	0	1	confirmed	NESdev NES 2.0 Mapper 289; NRS mapper table	BMC-60311C / N76A-1 multicart; No-Intro 20251003: 2 ROMs.	any	any	any
+290	0	2	4	0x0071	0	1	confirmed	NESdev NES 2.0 Mapper 290; NRS mapper table	Asder 20-in-1 (BMC-NTD-03); No-Intro 20251003: 1 ROM.	any	any	any
+292	0	2	4	0x0087	0	1	confirmed	NESdev NES 2.0 Mapper 292; NRS mapper table	BMW8544 (Dragon Fighter); No-Intro 20251003: 1 ROM.	any	any	any
+296	0	2	5	0x0002	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+298	0	2	4	0x0092	0	1	confirmed	NESdev NES 2.0 Mapper 298; NRS mapper table	NTDEC 1201 (Lethal Weapon); No-Intro 20251003: 1 ROM.	any	any	any
+299	0	2	4	0x00B1	0	1	confirmed	NESdev NES 2.0 Mapper 299; NRS mapper table	TXC 6-in-1 (MGC-023); No-Intro 20251003: 1 ROM.	any	any	any
+301	0	2	4	0x007C	0	1	provisional	NRS mapper 301 (K-3003); NESdev UNIF to NES 2.0 Mapping (BMC-8157); MAME BMC_8157	BMC-8157 / K-3003 multicart; No-Intro 20251003: 1 ROM.	any	any	any
+302	0	2	4	0x008C	0	1	confirmed	NESdev NES 2.0 Mapper 302; NRS mapper table	Kaiser KS-7057 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+303	0	2	4	0x004D	0	1	confirmed	NESdev NES 2.0 Mapper 303; NRS mapper table	Kaiser KS-7017 FDS conversion (Almana no Kiseki); No-Intro 20251003: 3 ROMs.	any	any	any
+304	0	2	4	0x0051	0	1	confirmed	NESdev NES 2.0 Mapper 304; NRS mapper table	09-034A FDS conversion (Super Mario Bros. 2, Volleyball, Zanac); No-Intro 20251003: 3 ROMs.	any	any	any
+305	0	2	4	0x0085	0	1	confirmed	NESdev NES 2.0 Mapper 305; NRS mapper table	Kaiser KS-7031 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+306	0	2	4	0x0088	0	1	confirmed	NESdev NES 2.0 Mapper 306; NRS mapper table	Kaiser KS-7016 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+307	0	2	4	0x0091	0	1	confirmed	NESdev NES 2.0 Mapper 307; NRS mapper table	Kaiser KS-7037 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+308	0	2	4	0x0081	0	1	confirmed	NESdev NES 2.0 Mapper 308; NRS mapper table	NTDEC 2131 / UNL-TH2131-1 Batman bootleg; No-Intro 20251003: 1 ROM.	any	any	any
+309	0	2	4	0x00A8	0	1	confirmed	NESdev NES 2.0 Mapper 309; NRS mapper table	Whirlwind Manu LH51 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+312	0	2	4	0x008D	0	1	confirmed	NESdev NES 2.0 Mapper 312; NRS mapper table	Kaiser KS-7013B Highway Star bootleg; No-Intro 20251003: 1 ROM.	any	any	any
+313	0	2	4	0x007B	0	1	confirmed	NESdev NES 2.0 Mapper 313 (submapper 0); NRS mapper table	Reset-based TKROM multicart; No-Intro 20251003: 1 ROM.	any	any	any
+313	3	2	4	0x007B	3	1	confirmed	NESdev NES 2.0 Mapper 313 (submapper 3); NRS mapper table	Reset-based TKROM multicart (256 KiB PRG/CHR); No-Intro 20251003: 1 ROM.	any	any	any
+314	0	2	4	0x00B5	0	1	confirmed	NESdev NES 2.0 Mapper 314; NRS mapper table	PB011003-3x1 (64-in-1 No Repeat); No-Intro 20251003: 1 ROM.	any	any	any
+319	0	2	4	0x001A	0	1	confirmed	NESdev NES 2.0 Mapper 319; NRS mapper table	HP-898F / KD-7/9-E multicart; No-Intro 20251003: 17 ROMs.	any	any	any
+326	0	2	4	0x00A9	0	1	confirmed	NESdev NES 2.0 Mapper 326; NRS mapper table	Gryzor Bootleg; No-Intro 20251003: 1 ROM.	any	any	any
+328	0	2	3	0x000F	0	1	confirmed	NESdev NES 2.0 Mapper 328; NRS mapper table	RT-01 test cartridge; No-Intro 20251003: 1 ROM.	any	any	any
+330	0	2	4	0x009B	0	1	confirmed	NESdev NES 2.0 Mapper 330; NRS mapper table	Sangokushi II bootleg (Namco 163 subset); No-Intro 20251003: 1 ROM.	any	any	any
+332	0	2	4	0x003A	0	1	confirmed	NESdev NES 2.0 Mapper 332; NRS mapper table	BMC-WS multicart (mapper 332); No-Intro 20251003: 5 ROMs.	any	any	any
+334	0	2	4	0x007D	0	1	confirmed	NESdev NES 2.0 Mapper 334; NRS mapper table	821202C 5/20-in-1 1993 multicart; No-Intro 20251003: 1 ROM.	any	any	any
+346	0	2	4	0x00A5	0	1	confirmed	NESdev NES 2.0 Mapper 346; NRS mapper table	Kaiser KS-7012 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+347	0	2	4	0x00A4	0	1	confirmed	NESdev NES 2.0 Mapper 347; NRS mapper table	Kaiser KS-7030 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+351	0	2	4	0x0066	0	1	confirmed	NESdev NES 2.0 Mapper 351; NRS mapper table	Techline XB-xxx multicart; No-Intro 20251003: 2 ROMs.	any	any	any
+355	0	2	4	0x0054	0	1	confirmed	NESdev NES 2.0 Mapper 355; NRS mapper table	Hwang Shinwei 3D-BLOCK board with PIC16C54 protection; No-Intro 20251003: 2 ROMs.	any	any	any
+368	0	2	4	0x009E	0	1	confirmed	NESdev NES 2.0 Mapper 368; NRS mapper table	YUNG-08 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+374	0	2	4	0x00A7	0	1	confirmed	NESdev NES 2.0 Mapper 374; NRS mapper table	Reset-based SLROM multicart; No-Intro 20251003: 1 ROM.	any	any	any
+380	0	2	4	0x00A6	0	1	confirmed	NESdev NES 2.0 Mapper 380 (submapper 0); NRS mapper table	970630C multicart; No-Intro 20251003: 1 ROM.	any	any	any
+389	0	2	4	0x0072	0	1	confirmed	NESdev NES 2.0 Mapper 389; NRS mapper table	Caltron 9-in-1; No-Intro 20251003: 1 ROM.	any	any	any
+394	0	2	4	0x00B6	0	1	confirmed	NESdev NES 2.0 Mapper 394 (submapper 0); NRS mapper table	HSK007 shared PRG/CHR A18 variant (Golden Card 5-in-1); No-Intro 20251003: 1 ROM.	any	any	any
+394	1	2	4	0x00B6	1	1	confirmed	NESdev NES 2.0 Mapper 394 (submapper 1); NRS mapper table	HSK007 independent CHR A18 variant (6-in-1); No-Intro 20251003: 1 ROM.	any	any	any
+396	0	2	4	0x0074	0	1	confirmed	NESdev NES 2.0 Mapper 396; NRS mapper table	YY850437C / GN-51 multicart; No-Intro 20251003: 1 ROM.	any	any	any
+396	3	2	4	0x0074	3	1	confirmed	NESdev NES 2.0 Mapper 396 (submapper 3); NRS mapper table	Realtec 8030 multicart; No-Intro 20251003: 1 ROM.	any	any	any
+399	0	2	6	0x000B	0	1	confirmed	NESdev NES 2.0 Mapper 399; NRS mapper table	BATMAP-000 (Star Versus); No-Intro 20251003: 1 ROM.	any	any	any
+400	0	2	6	0x0009	0	1	confirmed	NESdev NES 2.0 Mapper 400; NRS mapper table	retroUSB 8-BIT XMAS 2017 (LCD); No-Intro 20251003: 1 ROM.	any	any	any
+405	0	2	5	0x0003	0	1	confirmed	NRS mapper table; NESdev mapper list	NRS description UMC UM6578; NESdev icon is Bandai.	any	any	any
+407	0	2	5	0x0004	0	1	provisional	NRS mapper table; NESdev mapper list	NESdev icon VRT; NRS table names mapper 407 Win, Lose & Draw.	any	any	any
+412	0	2	4	0x003E	0	1	confirmed	NESdev NES 2.0 Mapper 412; NRS mapper table	MMC3+NROM multicart (mapper 412); No-Intro 20251003: 5 ROMs.	any	any	any
+413	0	2	6	0x000A	0	1	confirmed	NESdev NES 2.0 Mapper 413; NRS mapper table	BATMAP-SRR-X (Super Russian Roulette); No-Intro 20251003: 1 ROM.	any	any	any
+415	0	2	4	0x0093	0	1	confirmed	NESdev NES 2.0 Mapper 415; NRS mapper table	0353 (Lucky Rabbit FDS conversion); No-Intro 20251003: 1 ROM.	any	any	any
+417	0	2	4	0x0080	0	1	confirmed	NESdev NES 2.0 Mapper 417 (submapper 0); NRS mapper table	Fine Studio Happy New Years 1990 Batman bootleg; No-Intro 20251003: 1 ROM.	any	any	any
+418	0	2	4	0x008F	0	1	confirmed	NESdev NES 2.0 Mapper 418; NRS mapper table; MAME LH42 implementation	820106-C / 821007C Highway Star LH42 bootleg; No-Intro 20251003: 1 ROM.	any	any	any
+419	0	2	5	0x0005	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+422	0	2	4	0x0064	0	1	confirmed	NESdev NES 2.0 Mapper 534 (mappers 126/422/534); NRS mapper table	TEC9719 / ING003C multicart (mapper 422); No-Intro 20251003: 2 ROMs.	any	any	any
+425	0	2	5	0x0006	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+426	0	2	5	0x0007	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+436	0	2	5	0x0008	0	1	provisional	NRS mapper table; NESdev mapper list	NESdev icon VRT.	any	any	any
+446	0	2	6	0x0008	0	1	confirmed	NESdev NES 2.0 Mapper 446; NRS mapper table	Mindkids SMD172B_FPGA (SKROM); No-Intro 20251003: 2 ROMs.	any	any	any
+468	0	2	4	0x00B8	0	1	confirmed	NESdev NES 2.0 Mapper 468; NRS mapper table	BlazePro FPGA (852-in-1); No-Intro 20251003: 1 ROM.	any	any	any
+487	0	2	3	0x0008	0	1	provisional	NRS mapper table; NESdev mapper list		any	any	any
+493	0	2	3	0x0010	0	1	confirmed	NESdev NES 2.0 Mapper 493; NRS mapper table	AVE-NTDEC 30-in-1 (Maxivision 30-in-1 prototype); No-Intro 20251003: 1 ROM.	any	any	any
+512	0	2	4	0x006B	0	1	confirmed	NESdev NES 2.0 Mapper 512; NRS mapper table	Zhongguo Daheng (MMC3 mixed CHR/VRAM); No-Intro 20251003: 1 ROM.	any	any	any
+513	0	2	4	0x0096	0	1	confirmed	NESdev NES 2.0 Mapper 513; NRS mapper table	Sachen SA-9602B (Mei Shaonu Meng Gongchang III); No-Intro 20251003: 1 ROM.	any	any	any
+515	0	2	4	0x0035	0	1	confirmed	NESdev NES 2.0 Mapper 515; NRS mapper table	Family Noraebang (K-663A); No-Intro 20251003: 5 ROMs.	any	any	any
+516	0	2	4	0x0057	0	1	confirmed	NESdev NES 2.0 Mapper 516; NRS mapper table	EduBank COCOMA (AX5202P + PAL); No-Intro 20251003: 2 ROMs.	any	any	any
+517	0	2	4	0x006E	0	1	confirmed	NESdev NES 2.0 Mapper 517; NRS mapper table	Kkachi-wa Nolae Chingu (karaoke ADC); No-Intro 20251003: 1 ROM.	any	any	any
+518	0	2	4	0x00C0	0	1	confirmed	NESdev NES 2.0 Mapper 518; NRS mapper table	Tiaowu Tianshi (Subor 518 / Dance 2000); No-Intro 20251003: 1 ROM.	any	any	any
+519	0	2	4	0x0045	0	1	confirmed	NESdev NES 2.0 Mapper 519; NRS mapper table	UNL-EH8813A multicart (mapper 519); No-Intro 20251003: 4 ROMs.	any	any	any
+521	0	2	4	0x006D	0	1	confirmed	NESdev NES 2.0 Mapper 521; NRS mapper table	Dreamtech 01 (Korean Igo); No-Intro 20251003: 1 ROM.	any	any	any
+522	0	2	4	0x008A	0	1	confirmed	NESdev NES 2.0 Mapper 522; NRS mapper table	Whirlwind Manu LH10 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+446	2	2	6	0x0008	2	1	confirmed	NESdev NES 2.0 Mapper 446 (submapper 2); NRS mapper table	SMD172B_FPGA multicart fusemap set 2; No-Intro 20251003: 1 ROM.	any	any	any
+446	3	2	6	0x0008	3	1	confirmed	NESdev NES 2.0 Mapper 446 (submapper 3); NRS mapper table	SMD172B_FPGA H3001 fusemap; No-Intro 20251003: 1 ROM.	any	any	any
+470	0	2	6	0x000C	0	1	confirmed	NESdev NES 2.0 Mapper 470; NRS mapper table	INX_007T_V01; No-Intro 20251003: 1 ROM.	any	any	any
+523	0	2	4	0x0089	0	1	confirmed	NESdev NES 2.0 Mapper 523; NRS mapper table	Jncota Fengshenbang (Waixing FS005 variant); No-Intro 20251003: 1 ROM.	any	any	any
+525	0	2	4	0x00AB	0	1	confirmed	NESdev NES 2.0 Mapper 525; NRS mapper table	Kaiser KS-7021A; No-Intro 20251003: 1 ROM.	any	any	any
+526	0	2	4	0x0099	0	1	confirmed	NESdev NES 2.0 Mapper 526; NRS mapper table	BJ-56 (Sangokushi bootleg); No-Intro 20251003: 1 ROM.	any	any	any
+529	0	2	4	0x005D	0	1	confirmed	NESdev NES 2.0 Mapper 529; NRS mapper table	YY0807 / J-2148 / T-230 (VRC4 clone); No-Intro 20251003: 2 ROMs.	any	any	any
+530	0	2	4	0x00AF	0	1	confirmed	NESdev NES 2.0 Mapper 530; NRS mapper table	AX5705; No-Intro 20251003: 1 ROM.	any	any	any
+533	0	2	4	0x006C	0	1	confirmed	NESdev NES 2.0 Mapper 533; NRS mapper table	Sachen 3014; No-Intro 20251003: 1 ROM.	any	any	any
+534	0	2	4	0x0036	0	1	confirmed	NESdev NES 2.0 Mapper 534; NRS mapper table	TEC9719/ING-022 multicart (mapper 534); No-Intro 20251003: 5 ROMs.	any	any	any
+535	0	2	4	0x00AD	0	1	confirmed	NESdev NES 2.0 Mapper 535; NRS mapper table	Whirlwind Manu LH53 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+538	0	2	4	0x00A0	0	1	confirmed	NESdev NES 2.0 Mapper 538; NRS mapper table	60-1064-16L Exciting Soccer FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+539	0	2	4	0x0090	0	1	confirmed	NESdev NES 2.0 Mapper 539; NRS mapper table	Parthena no Kagami bootleg (FDS conversion); No-Intro 20251003: 1 ROM.	any	any	any
+540	0	2	4	0x0095	0	1	confirmed	NESdev NES 2.0 Mapper 540; NRS mapper table	82112C (Master Fighter VI' Super Boy hack); No-Intro 20251003: 1 ROM.	any	any	any
+541	0	2	4	0x00B7	0	1	confirmed	NESdev NES 2.0 Mapper 541; NRS mapper table	LittleCom 160-in-1 (64-in-1 - 64Games for Game Station); No-Intro 20251003: 1 ROM.	any	any	any
+544	0	2	4	0x0082	0	1	confirmed	NESdev NES 2.0 Mapper 544; NRS mapper table	Waixing FS306 (Bawang de Dalu); No-Intro 20251003: 1 ROM.	any	any	any
+547	0	2	2	0x002F	0	1	confirmed	NESdev NES 2.0 Mapper 547; NRS mapper table	Konami Q-Ta adapter (VRC5); No-Intro 20251003: 4 ROMs.	any	any	any
+548	0	2	4	0x007F	0	1	confirmed	NESdev NES 2.0 Mapper 548; NRS mapper table	Co Tung CTC-15 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+549	0	2	4	0x00AC	0	1	confirmed	NESdev NES 2.0 Mapper 549; NRS mapper table	Kaiser KS-7016B FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+551	0	2	4	0x0047	0	1	confirmed	NESdev NES 2.0 Mapper 551; NRS mapper table	Jncota 551 (mapper 178 variant); No-Intro 20251003: 4 ROMs.	any	any	any
+552	0	2	2	0x002B	0	1	confirmed	NRS mapper table; NESdev mapper list		any	any	any
+553	0	2	4	0x006A	0	1	confirmed	NESdev NES 2.0 Mapper 553; NRS mapper table	Sachen 3013; No-Intro 20251003: 1 ROM.	any	any	any
+554	0	2	4	0x007E	0	1	confirmed	NESdev NES 2.0 Mapper 554; NRS mapper table	Kaiser KS-7010 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+555	0	2	0	0x000E	0	1	provisional	NRS mapper table; NESdev mapper list		any	any	any
+557	0	2	4	0x0097	0	1	confirmed	NESdev NES 2.0 Mapper 557; NRS mapper table	NTDEC 2718 FDS conversion; No-Intro 20251003: 1 ROM.	any	any	any
+558	0	2	4	0x0022	0	1	confirmed	NESdev NES 2.0 Mapper 558; NRS mapper table	Yancheng YC-03-09 / Waixing; No-Intro 20251003: 10 ROMs.	any	any	any
+559	0	2	4	0x009A	0	1	confirmed	NRS mapper table; NRS mapper 559 implementation	Subor Sango II (VRC4 clone); No-Intro 20251003: 1 ROM.	any	any	any
+563	0	2	4	0x00BB	0	1	confirmed	NRS mapper table; NRS mapper 563 implementation	J-2020/D-26-B TMNT II bootleg; No-Intro 20251003: 1 ROM.	any	any	any
+564	0	2	4	0x00B9	0	1	confirmed	NRS mapper table; NRS mapper 564 implementation	bd23.pcb (NTDEC 22-in-1); No-Intro 20251003: 1 ROM.	any	any	any
+576	0	2	4	0x00BC	0	1	confirmed	NRS mapper table; NRS mapper 576 implementation	J-2096 (100-in-1); No-Intro 20251003: 1 ROM.	any	any	any
+585	0	2	4	0x00BE	0	1	confirmed	NRS mapper table; NRS mapper 585 implementation	FE-01-1 (Super 72-in-1); No-Intro 20251003: 1 ROM.	any	any	any
+682	0	2	6	0x0005	0	1	confirmed	NESdev NES 2.0 Mapper 682; NRS mapper table	Broke Studio Rainbow Mapper; No-Intro 20251003: 8 ROMs.	any	any	any
