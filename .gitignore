@@ -1,6 +1,6 @@
 # Standard ignore rules for the NSH Reader C# WinForms project and Python tools.
-# Note: /build contains the tracked Release executable/symbols and /examples
-# contains the tracked sample ROMs. Do not ignore those directories.
+# Note: /build is local Release output and is intentionally ignored; /examples
+# contains the tracked sample ROMs. Do not ignore /examples.
 
 # Visual Studio / .NET user files
 .vs/
@@ -12,6 +12,7 @@
 *.userprefs
 
 # Build and intermediate output
+/build/
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/

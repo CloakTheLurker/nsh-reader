@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9
+## 0.9 — January 1st, 2027
 
 - Added NSH (NES Status Header) v1 cartridge analysis and validation.
 - Added NSH v2 standalone system image inspection and profile validation.
@@ -42,6 +42,8 @@
 - Increased the NSH summary font size for readability.
 - Replaced the application icon with a generic power-up icon.
 - Removed repository images and the About box photo.
+- Removed the tracked Release build from the repository; Windows binaries
+  are distributed through GitHub Releases.
 - Clarified attribution and licensing notes in `NOTICE.md`, `LICENSE.txt`,
   `README.md` and the About dialog for NSH project contributors and
   third-party example ROMs.

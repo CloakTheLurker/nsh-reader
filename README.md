@@ -90,7 +90,6 @@ header.
 
 ```text
 src/        C# WinForms source, project file, resources and power-up icon
-build/      Compiled Release executable (NSHReader.exe) and symbols
 nsh/        Python codec, converters, registry checks and CLI (Python 3.10+)
 registry/   NSH mapper, legacy alias, firmware and standalone-system TSV tables
 generated/  Generated C++ registry tables checked by the Python tools
@@ -119,7 +118,9 @@ matching Visual Studio Build Tools):
 MSBuild src/NSHReader.csproj /p:Configuration=Release
 ```
 
-The Release build writes `build/NSHReader.exe` and `build/NSHReader.pdb`.
+The Release build writes local ignored output to `build/NSHReader.exe` and
+`build/NSHReader.pdb`. Prebuilt Windows binaries are attached to the GitHub
+Releases page.
 
 ## Testing
 
